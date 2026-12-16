@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Atlas — 디자이너를 위한 프롬프트 도감</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="atlas.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#library">도감으로 이동</a>
+<header><div class="wrap bar">
+<a href="./index.html" class="logo"><img src="mark.svg" width="35" height="35" alt="">Prompt Atlas</a>
+<nav aria-label="메인 메뉴">
+<button data-action="guide" aria-label="활용 가이드"><i data-icon="book"></i><span>활용 가이드</span></button>
+<button data-action="saved" id="saved" aria-label="저장함"><i data-icon="bookmark"></i><span>저장함</span><b id="savedCount">0</b></button>
+<button data-action="mix" class="solid" aria-label="프롬프트 조합"><i data-icon="layers"></i><span>프롬프트 </span>조합<b id="mixCount" hidden></b></button>
+</nav></div></header>
+<main>
+<h1 class="sr">디자이너를 위한 프롬프트 도감</h1>
+<section id="feature" aria-label="추천 프롬프트" aria-roledescription="캐러셀">
+<div class="wrap stage">
+<div id="spot" aria-live="polite"></div>
+<div class="slideNav">
+<span id="num"></span><span class="track"><span></span></span><span>05</span>
+<button aria-label="이전 추천" data-action="prev"><i data-icon="left"></i></button>
+<button aria-label="다음 추천" data-action="next"><i data-icon="right"></i></button>
+</div></div>
+</section>
+<section class="wrap" id="library" aria-label="프롬프트 목록">
+<div class="toolbar">
+<nav id="cats" aria-label="도감 분류"></nav>
+<div class="tools">
+<label class="search"><i data-icon="search"></i><input type="search" autocomplete="off" placeholder="용어, 효과, 프롬프트 검색" id="q" aria-label="도감 검색"><kbd>/</kbd></label>
+<div class="views"><button aria-label="그리드 보기" title="그리드 보기" data-action="grid"><i data-icon="grid"></i></button><button aria-label="목록 보기" title="목록 보기" data-action="list"><i data-icon="list"></i></button></div>
+</div></div>
+<div id="filters"></div>
+<div id="cards"></div>
+<div id="more"></div>
+</section>
+</main>
+<footer class="wrap"><b>Prompt Atlas</b><button data-action="guide" data-id="docs">도판과 출처 ↗</button><a href="#">맨 위로 ↑</a></footer>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<dialog id="zoom" aria-label="도판 확대"></dialog>
+<dialog id="manual" aria-label="수동 복사"><p>아래 문장을 선택해 복사하세요.</p><textarea rows="7"></textarea><form method="dialog"><button class="solid">닫기</button></form></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

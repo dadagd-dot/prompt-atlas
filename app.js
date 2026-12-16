@@ -1,0 +1,323 @@
+'use strict'
+const $ = s => document.querySelector(s)
+const icons = {
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ bookmark:'<path d="M5 4a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 4v17l-7-4.6L5 21Z"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
+ left:'<path d="M21 12H3m8-8-8 8 8 8"/>',right:'<path d="M3 12h18m-8-8 8 8-8 8"/>',
+ arrow:'<path d="M5 19 19 5M5 5h14v14"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ grid:'<path fill="currentColor" stroke="none" d="M2 2h8.6v8.6H2zm11.4 0H22v8.6h-8.6zM2 13.4h8.6V22H2zm11.4 0H22V22h-8.6z"/>',
+ list:'<path stroke-width="2.3" d="M2 5h20M2 12h20M2 19h20"/>',
+ plus:'<path d="M12 4v16M4 12h16"/>',close:'<path d="M5 5l14 14M5 19 19 5"/>',check:'<path d="m3 12 6 6L21 6"/>',
+ zoom:'<path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>'
+}
+const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
+const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const {items,guide}=atlas
+const cats={A:'전체',L:'촬영·조명',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const index = new Map(items.map(a=>[a.id,a]))
+const get = id=>index.get(id)
+const code = id=>id[0]+String(id.slice(1)).padStart(3,'0')
+const clean = s=>s.normalize('NFC').toLowerCase().replace(/[\s·_\-/]/g,'')
+for(const a of items){
+ a.cat=a.id[0]
+ a.search=clean([a.id,code(a.id),a.name,a.en,cats[a.cat],a.group,a.tags,a.mix,a.desc,a.prompt,a.use,a.short,a.how,a.base,a.bands].join(' '))
+}
+function read(key,fallback) {
+ try{return JSON.parse(localStorage.getItem('pa.'+key))??fallback}catch{return fallback}
+}
+function write(key,value){
+ try{localStorage.setItem('pa.'+key,JSON.stringify(value))}catch{notify('현재 화면에서만 변경 사항이 유지됩니다.')}
+}
+const saved=new Set(read('saved',[]).filter(get)), mix=new Set(read('mix',[]).filter(get))
+let view=read('view','grid'), cat='A', group='', onlySaved=false, limit=32, results=[]
+const panel=$('#panel'), zoom=$('#zoom'), query=$('#q')
+const selection='H6 L45 G13 G181 L14 G141 H9 L66 G47 H1 G156 P12 L43 H12 G169 L23 G73 H14 L1 P8 G154 G33 H4 L40 G52 G194 H13 P16 L36 G110 L27 H15'.split(' ')
+const order=Array.from(new Set([...selection.map(get),...items]))
+let slide=0
+const slides=['G154','H6','G148','G13','H15']
+let timer
+function notify(message){
+ clearTimeout(timer)
+ const toast=$('#toast')
+ ;(panel.open?panel:document.body).append(toast)
+ toast.textContent=message
+ toast.classList.add('show')
+ timer=setTimeout(()=>toast.classList.remove('show'),1900)
+}
+async function copy(text){
+ if(!text.trim())return notify('복사할 문장을 입력해주세요.')
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  const box=document.createElement('textarea')
+  box.style.cssText='position:fixed;top:0;opacity:0'
+  ;(panel.open?panel:document.body).append(box)
+  box.value=text;box.select()
+  let ok=false
+  try{ok=document.execCommand('copy')}catch{}
+  box.remove()
+  if(!ok){
+   $('#manual textarea').value=text;$('#manual').showModal();$('#manual textarea').select()
+   return
+  }
+ }
+ notify('프롬프트를 복사했어요.')
+}
+function button(action,id,label,content,cl=''){
+ return `<button class="${cl}" data-action="${action}" data-id="${id}" title="${esc(label)}" aria-label="${esc(label)}">${content}</button>`
+}
+function saveBtn(a){return button('save',a.id,a.name+' 저장',icon('bookmark'),'save icon')}
+function copyBtn(a){return button('copy',a.id,a.name+' 프롬프트 복사',icon('copy'),'copy icon')}
+function addBtn(a,full=false){return button('add',a.id,a.name+' 조합에 담기',icon('plus'),'add '+(full?'full':'icon'))}
+function sync(){
+ $('#savedCount').textContent=saved.size
+ $('#mixCount').hidden=!mix.size;$('#mixCount').textContent=mix.size
+ $('#saved').setAttribute('aria-pressed',onlySaved)
+ for(const b of document.querySelectorAll('.save,.add')){
+  const save=b.classList.contains('save'),id=b.dataset.id,on=(save?saved:mix).has(id)
+  b.setAttribute('aria-pressed',on)
+  b.title=get(id).name+' '+(save?(on?'저장 취소':'저장'):(on?'조합에서 빼기':'조합에 담기'))
+  b.setAttribute('aria-label',b.title)
+  if(!save)b.innerHTML=icon(on?'check':'plus')+(b.classList.contains('full')?(on?'조합에 담김':'조합에 담기'):'')
+ }
+}
+function feature(){
+ const a=get(slides[slide])
+ $('#feature').style.setProperty('--art','url("'+a.src+'")')
+ $('#feature').dataset.slide=slide
+ $('#num').textContent='0'+(slide+1)
+ $('.track span').style.width=(slide+1)*20+'%'
+ $('#spot').innerHTML=`<div class="eyebrow"><i></i>FEATURED PROMPT</div>
+  <h2><button data-action="detail" data-id="${a.id}">${a.id==='H15'?'Seoul 1988':esc(a.en)}</button></h2>
+  <p>${a.name}<span></span>${cats[a.cat]}</p>
+  <div class="actions">${button('copy',a.id,'추천 프롬프트 복사',icon('copy')+'프롬프트 복사','white')}${button('detail',a.id,'추천 자세히 보기','자세히 보기'+icon('arrow'),'outline')}</div>`
+}
+function media(a,alt=a.name,load='lazy'){
+ const img=`<img src="${a.src}" loading="${load}" alt="${esc(alt)}">`
+ if(!a.rows)return img
+ return `<span class="crop ${a.id==='L3'?'medium':''}" style="--rows:${a.rows};--x:${a.pos.startsWith('100')?50:0}%;--y:${parseFloat(a.pos.split(' ')[1])*(a.rows-1)/a.rows}%">${img}</span>`
+}
+function card(a){
+ return `<article class="card ${a.cat}">
+ <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${media(a)}</button>
+ <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
+ <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}</small></div>
+ <div class="quick">${copyBtn(a)}${saveBtn(a)}${addBtn(a)}</div>
+ <p>${esc(a.desc)}</p></article>`
+}
+function matches(a,terms){
+ return terms.every(t=>/^\d+$/.test(t)?Number(a.id.slice(1))===Number(t):a.search.includes(t))
+}
+function render(reset=true){
+ if(reset)limit=32
+ const terms=query.value.trim().split(/\s+/).map(clean)
+ const pool=(onlySaved?[...saved].reverse().map(get):cat==='A'?order:items).filter(a=>matches(a,terms))
+ $('#cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-action="cat" data-id="${k}" aria-pressed="${cat===k}">${v}<sup>${k==='A'?pool.length:pool.filter(a=>a.cat===k).length}</sup></button>`).join('')
+ results=pool.filter(a=>(cat==='A'||a.cat===cat)&&(!group||a.group===group))
+ const groups=Array.from(new Set(items.filter(a=>a.cat===cat).map(a=>a.group)))
+ $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
+ if($('#group'))$('#group').onchange=e=>{group=e.target.value;render();$('#group').focus()}
+ for(const v of ['grid','list'])$('[data-action="'+v+'"]').setAttribute('aria-pressed',view===v)
+ $('#cards').className=view
+ $('#cards').innerHTML=results.length?results.slice(0,limit).map(card).join(''):`<div class="empty"><h2>${onlySaved&&!saved.size?'아직 저장한 항목이 없습니다.':'일치하는 항목이 없습니다.'}</h2><p>${onlySaved&&!saved.size?'도판 아래의 책갈피를 눌러 여기에 모아보세요.':'검색어를 줄이거나 다른 분류를 선택해 보세요.'}</p><button data-action="reset" class="solid">전체 도감 보기</button></div>`
+ $('#more').innerHTML=limit<results.length?`<button data-action="more">더 보기 &nbsp; ${limit} / ${results.length} ${icon('plus')}</button>`:''
+ sync()
+}
+function library(){
+ const top=$('#library').getBoundingClientRect().top
+ if(top>100||top<0)$('#library').scrollIntoView()
+}
+function resetFilters(){
+ onlySaved=false;cat='A';group='';query.value='';render()
+}
+function show(body,title,cl=''){
+ if($('#toast'))document.body.append($('#toast'))
+ panel.className=cl
+ panel.innerHTML=`<div class="top"><h2 id="heading">${title}</h2>${button('close','','닫기',icon('close'),'icon')}</div>${body}`
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+ panel.querySelector('.top button').focus({preventScroll:true})
+ sync()
+}
+const links=list=>list.map(([t,u])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(u)}">${esc(t)} ↗</a>`).join('')
+function notes(rows,canCopy=false){
+ return rows.map(([title,text])=>`<div class="note"><h4>${esc(title)}</h4><p>${esc(text)}</p>${canCopy?button('quote','','문장 복사',icon('copy')+'복사'):''}</div>`).join('')
+}
+function picture(a,alt=a.name){
+ return `<button class="picture" data-action="zoom" data-id="${a.id}" aria-label="${esc(alt)} 크게 보기">${media(a,alt,'eager')}${icon('zoom')}</button>`
+}
+function historyInfo(a){
+ return `<details><summary>사조의 배경과 조형 원리</summary>${notes(a.bands)}</details>
+ <details><summary>대표 작품과 A·B 확대 분석</summary>${a.figure}
+ <button data-action="plate" data-id="${a.id}">작품 전체 확대 ${icon('zoom')}</button>
+ ${notes([[a.analysis[0],a.analysis[1]],['작품 읽기',a.analysis[2].replace(/^작품 읽기/,'')]])}
+ <div class="links">${links(a.links)}</div></details>`
+}
+let detailList=[],current
+function detail(a,sequence){
+ current=a
+ if(sequence)detailList=sequence
+ const i=detailList.indexOf(a)
+ const pair=a.before?`<div class="pair">${[a.before,a.src].map((s,j)=>`<figure>${picture({...a,src:s},a.labels[j])}<figcaption>${a.labels[j]}</figcaption></figure>`).join('')}</div>`:picture(a)
+ let extra=''
+ if(a.base)extra=notes([[a.base[0]+' · '+a.base[1],a.base[2]]],true)
+ if(a.short)extra=notes([['원문 지시문',code(a.id).slice(1)+' '+a.name+' ('+a.en+') — '+a.short]],true)
+ const detailText=`<div class="detailBody"><div class="visual">${pair}
+ ${a.cat==='H'?'<small>응용 예시 · AI 생성 이미지</small>':a.group==='광원 종류'?'<small>제품 촬영 스튜디오 · 공통 예시</small>':'' }
+ ${a.diagram?`<figure class="plan"><img src="${a.diagram}" alt="${a.label}"><figcaption>${esc(a.legend||a.label)}</figcaption></figure>`:''}
+ ${a.cat==='G'&&Number(a.id.slice(1))<=120&&a.group!=='빛깔의 전이'?`<details><summary>효과 적용 전 원화</summary><img src="${guide.original}" alt="석고상 원화"></details>`:''}
+ </div><div class="info">
+ <div class="tag">${cats[a.cat]}　/　${a.group}</div>
+ <h3>${a.name}${saveBtn(a)}</h3><small>${esc(a.en)}</small>
+ <p>${esc(a.desc)}</p>
+ <div class="prompt"><label for="prompt">제작 프롬프트</label>${a.mix?'<span class="added">응용 예문</span>':''}<textarea id="prompt" rows="5">${esc(a.prompt)}</textarea>
+ <div class="actions">${button('edited',a.id,'편집한 프롬프트 복사',icon('copy')+'프롬프트 복사','solid')}${addBtn(a,true)}</div></div>
+ ${a.use||a.how?notes([[a.use||'적용 방법',a.how||'']]):''}${extra}
+ ${a.bands?historyInfo(a):''}
+ ${a.tip?'<div class="note"><h4>도판 읽기</h4><p>'+esc(a.tip)+'</p></div>':''}
+ <div class="links"><button data-action="mix">프롬프트 조합 열기 ↗</button></div>
+ </div></div>`
+ show(detailText,`<span class="serial">${code(a.id)}</span>　${cats[a.cat]}${i>=0&&detailList.length>1?button('back','','이전 항목',icon('left'),'icon')+button('forward','','다음 항목',icon('right'),'icon'):''}`,'detail '+a.cat)
+}
+const chapters={recipes:'실전 예문',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
+function examples(arr){
+ return arr.map(([name,desc,ref,pic])=>`<section class="example">
+ ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
+ ${notes([[name,(pic?ref+'\n':'')+desc]],true)}</section>`).join('')
+}
+let guideTab,guideScroll=0
+function openGuide(tab='recipes'){
+ guideTab=tab
+ const nav=Object.entries(chapters).map(([k,v])=>button('guide',k,v,v,k===tab?'active':'')).join('')
+ let content=''
+ if(tab==='recipes')content='<p>도판의 복사 아이콘을 누르면 제작 문장을 바로 복사할 수 있습니다. 책갈피는 저장함에, + 버튼은 프롬프트 조합에 담습니다. 저장한 내용은 이 브라우저에서만 유지됩니다.</p><p>장면과 피사체를 정하고 원하는 샷과 빛을 더하세요. 문장을 복사한 뒤 작업에 맞게 대상과 비율을 바꿔보세요.</p><h3>촬영과 조명</h3>'+examples(guide.light)+'<h3>그래픽 효과 조합</h3>'+examples(guide.briefs)+'<h3>결과를 보고 다시 요청하기</h3>'+notes(guide.edit,true)
+ if(tab==='compare')content='<p>각 도판을 누르면 해당 기법의 설명과 프롬프트가 열립니다. 다른 도판과 나란히 보고 싶다면 조합에 담으세요.</p>'+examples(guide.compare)+'<h3>제작 메모</h3>'+notes(guide.notes)
+ if(tab==='light')content=notes(guide.start,true)+'<h3>화면 비율</h3><div class="sizes">'+guide.ratios.map(([ratio,desc])=>'<figure><b style="aspect-ratio:'+ratio.replace(':','/')+'"></b>'+ratio+'<figcaption>'+desc+'</figcaption></figure>').join('')+'</div><h3>광원 크기와 거리</h3><p>같은 크기의 조명을 옮기고 제품 밝기를 다시 맞춘 예시입니다.</p><div class="pair">'+guide.distance.map(([src,title,desc])=>'<figure><img src="'+src+'" alt="'+title+'"><figcaption>'+title+' '+desc+'</figcaption></figure>').join('')+'</div><h3>촬영 팁과 지시문</h3>'+notes(guide.tips,true)
+ if(tab==='history')content='<p>'+esc(guide.historyIntro)+'</p><h3>시대별 흐름 · 원본 PDF 쪽수 기준</h3>'+notes(guide.historyoverview)+'<h3>사조별 비교 연구</h3><p>'+esc(guide.historyCompareIntro)+'</p>'+notes(guide.historycompare)+'<h3>자료와 범위</h3>'+notes(guide.historymethod)
+ if(tab==='principle')content=`<p>${esc(guide.principleIntro)}</p><h3>빛의 주름 · 포스터 두 가지로 비교하기</h3><div class="pair">${guide.case.map((src,i)=>`<img src="${src}" alt="포스터 ${i?'B':'A'}">`).join('')}</div>${guide.caseText.map(t=>'<p>'+esc(t)+'</p>').join('')}${notes([['제작 프롬프트','전시 포스터 두 안을 나란히 만들어줘. 푸른 바탕 위에 흰 타원을 조금씩 다르게 반복해 접힌 면을 표현해줘. A는 중앙축에 제목과 장소를 같은 비중으로, B는 영문 제목 FOLD를 크게 두고 한글 전시명 ‘빛의 주름’을 바로 아래 붙여줘.']],true)}`
+ if(tab==='principle')content+='<h3>시안을 검토하는 순서</h3>'+notes(guide.review)
+ if(tab==='docs'){
+  content='<p>그래픽 효과 144판과 216판에 공통으로 수록된 144개 항목은 하나로 묶었습니다. 사조와 원리의 제작 프롬프트는 도판의 해설을 바탕으로 새로 작성했습니다.</p>'
+  content+='<h3>도판과 참고 자료</h3><p>사조별 작품 출처는 각 항목의 대표 작품 분석에서 확인하세요. 사조의 응용 예시와 촬영 도판은 AI 생성 이미지입니다.</p>'
+  for(const [k,v] of Object.entries(guide.refs))content+='<h4>'+cats[k]+'</h4><div class="links">'+links(v)+'</div>'
+ }
+ show(`<nav class="chapters">${nav}</nav><div class="reading">${content}</div>`,'활용 가이드','guide')
+ $('.chapters .active').scrollIntoView({block:'nearest',inline:'nearest'})
+}
+const edits=read('edits',{})
+let subject=read('subject',''),ratio=read('ratio','')
+function built(){
+ const lines=[subject.trim(),ratio?'화면 비율은 '+ratio+'로 맞춰줘.':'']
+ for(const id of mix){
+  const a=get(id)
+  const req=edits[id]??a.mix??a.prompt
+  lines.push(req.startsWith(a.name)?req:'['+a.name+'] '+req)
+ }
+ return lines.filter(Boolean).join('\n\n')
+}
+function updatePreview(){
+ $('#combined').value=built()
+}
+function mixer(){
+ const chosen=[...mix].map(get)
+ const rows=chosen.map(a=>`<section><div class="examplePic">${media(a)}</div><h4>${a.name}${button('drop',a.id,'조합에서 빼기',icon('close'),'icon')}</h4><textarea data-edit="${a.id}" aria-label="${a.name} 지시문" rows="5">${esc(edits[a.id]??a.mix??a.prompt)}</textarea></section>`).join('')
+ const form=`<div class="reading">
+ <p>도판을 나란히 비교하고 각 문장을 수정하세요. 사조와 디자인 원리는 입력한 주제에 맞춰 쓸 수 있도록 조형 지시만 담았습니다.</p>
+ <div class="subject"><input aria-label="작업 주제" id="subject" placeholder="예) 러닝화의 측면을 강조한 광고 포스터를 만들어줘." value="${esc(subject)}"><select id="ratio" aria-label="화면 비율">${['','1:1','4:5','3:2','2:3','16:9','9:16'].map(r=>`<option value="${r}" ${r===ratio?'selected':''}>${r||'화면 비율'}</option>`).join('')}</select></div>
+ <div class="selected">${rows}</div>
+ <label for="combined">최종 프롬프트</label>
+ <textarea rows="7" id="combined">${esc(built())}</textarea>
+ <div class="actions"><button data-action="finish" class="solid">${icon('copy')} 조합 복사</button><button data-action="close">더 담기 ${icon('plus')}</button></div></div>`
+ show(mix.size?form:`<div class="empty"><h3>조합할 도판을 골라보세요.</h3><p>각 항목의 + 버튼을 누르면 이곳에서 도판과 문장을 함께 편집할 수 있습니다.</p><button data-action="close" class="solid">도감으로 돌아가기</button></div>`,'프롬프트 조합　'+mix.size,'mixer')
+}
+function toggle(set,id){
+ if(set.has(id))set.delete(id)
+ else set.add(id)
+ write(set===saved?'saved':'mix',[...set])
+ sync()
+}
+panel.addEventListener('input',e=>{
+ const el=e.target
+ if(el.dataset.edit){
+  edits[el.dataset.edit]=el.value;write('edits',edits)
+ }else if(el.id==='subject'){subject=el.value;write('subject',subject)}
+ else if(el.id==='ratio'){ratio=el.value;write('ratio',ratio)}
+ else return
+ updatePreview()
+})
+function navigate(step){
+ const i=detailList.indexOf(current)
+ detail(detailList[(i+step+detailList.length)%detailList.length])
+}
+function action(b){
+ const key=b.dataset.action,id=b.dataset.id,a=get(id)
+ switch(key){
+ case 'cat':
+  cat=id;group='';render()
+  $('#cats [aria-pressed=true]').focus({preventScroll:true})
+  $('#cats [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+  if($('#library').getBoundingClientRect().top<0)library()
+  break
+ case 'reset':resetFilters();library();break
+ case 'grid':case 'list':view=key;write('view',key);render(false);break
+ case 'more':limit+=32;render(false);$('#cards article:nth-child('+(limit-31)+') button')?.focus({preventScroll:true});break
+ case 'copy':copy(a.prompt);break
+ case 'quote':copy(b.closest('.note').querySelector('p').textContent);break
+ case 'edited':copy($('#prompt').value);break
+ case 'detail':{
+  const fromGuide=panel.open&&panel.classList.contains('guide')
+  const list=fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
+  if(fromGuide)guideScroll=panel.scrollTop
+  else guideTab=null
+  detail(a,list)
+  break
+ }
+ case 'back':case 'forward':navigate(key==='back'?-1:1);break
+ case 'prev':case 'next':slide=(slide+(key==='prev'?4:1))%5;feature();break
+ case 'saved':onlySaved=!onlySaved;cat='A';group='';query.value='';render();library();break
+ case 'save':
+  toggle(saved,id);if(onlySaved)render(false)
+  notify(saved.has(id)?'저장함에 추가했어요.':'저장함에서 뺐어요.');break
+ case 'add':case 'drop':
+  if(!mix.has(id)&&$('#prompt')&&$('#prompt').value!==a.prompt)edits[id]=$('#prompt').value
+  else delete edits[id]
+  write('edits',edits);toggle(mix,id)
+  if(key==='drop')mixer()
+  else notify(mix.has(id)?'조합에 담았어요.':'조합에서 뺐어요.')
+  break
+ case 'mix':mixer();break
+ case 'finish':copy($('#combined').value);break
+ case 'guide':openGuide(id||'recipes');break
+ case 'close':
+  if(panel.classList.contains('detail')&&guideTab){openGuide(guideTab);panel.scrollTop=guideScroll}
+  else panel.close()
+  break
+ case 'zoom':case 'plate':{
+  const src=key==='plate'?a.plate:b.querySelector('img').getAttribute('src')
+  zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+media({...a,src},a.name,'eager')
+  zoom.showModal();break
+ }
+ case 'shrink':zoom.close();break
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]')
+ if(b)action(b)
+ else if(e.target===zoom||e.target.closest('#zoom'))zoom.close()
+ else if(e.target===panel){
+  const r=panel.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()
+ }
+})
+panel.addEventListener('close',()=>{document.body.append($('#toast'));panel.replaceChildren()})
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,textarea,select')||zoom.open||$('#manual').open)return
+ if(e.key==='/'&&!panel.open){e.preventDefault();query.focus();library()}
+ if(panel.open&&panel.classList.contains('detail')&&['ArrowLeft','ArrowRight'].includes(e.key))navigate(e.key==='ArrowLeft'?-1:1)
+})
+query.addEventListener('input',()=>{group='';render();if($('#library').getBoundingClientRect().top<0)library()})
+feature()
+render()
