@@ -1041,3 +1041,37 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .J .drawingControls .colorSwitch,.igLab .colorSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  .J .drawingControls .colorSwitch button,.igLab .colorSwitch button{min-height:36px;padding:0 1px}
 }
+
+/* Presentation studies */
+.S{--dot:#5542c4}
+.grid .card.S .art,.list .card.S .art,.slLab .igCompareFig,#slDisplay{aspect-ratio:16/9;box-shadow:0 0 0 1px #0002}
+.S .igSheet,.slLab .igSheet{width:100%}
+#slDisplay{position:relative;display:block;width:100%;cursor:zoom-in}
+#slDisplay>svg{position:absolute;right:8px;bottom:8px;background:#161616bf;color:white;padding:5px;width:28px;height:28px;border-radius:4px}
+#slHint,.S .igSide h4 small,.slMetric,.slLab small{display:block;color:var(--gray);font-size:13px;font-weight:400;line-height:1.5;margin-top:6px}
+.slideStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+.slideStrip button{display:block;text-align:left;align-self:start;font-size:13px;line-height:1.4;word-break:keep-all}
+.slideStrip small{display:block;margin:6px 0 3px;color:var(--gray);font:12px var(--mono)}
+.slideStrip img{aspect-ratio:16/9;width:100%;outline:1px solid #0002}
+.slideStrip button:hover img,.slideStrip button[aria-pressed=true] img{outline:2px solid var(--ink);outline-offset:2px}
+.slideStrip button[aria-pressed=true] small{color:var(--dot);font-weight:bold}
+.S .webNotes section:last-child{grid-column:auto}
+.S .drawingControls .colorSwitch{flex-wrap:wrap}
+.S section button:hover{text-decoration:underline}
+@media(max-width:620px){
+ .S .drawingControls .colorSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .S .drawingControls .colorSwitch button{font-size:12px;padding-inline:1px}
+ .slideStrip{gap:8px}
+ .slideStrip button{font-size:12px}
+ .S .webSwatches code{font-size:11px}
+}
+
+.slKorean{margin:20px 0 24px}
+.slKorean ol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;margin:10px 0 0}
+.slKorean li{border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px;padding:10px 0;font-size:15px;line-height:1.5;word-break:keep-all}
+.slKorean .slMain{border-color:var(--dot);color:var(--dot);font-weight:600}
+.slKorean small{font:12px var(--mono)}
+.slKorean button{font-size:13px;min-height:32px}
+.slKorean button svg{width:15px}
+.slKorean button:hover{text-decoration:underline}
+@media(max-width:660px){.slKorean ol{grid-template-columns:1fr;gap:0}}

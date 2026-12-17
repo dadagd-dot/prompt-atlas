@@ -47,7 +47,7 @@ function infoOverlay(a,m){
  return ''
 }
 function infoPlate(a,m='original',large=false){
- return `<span class="igStage" style="--ratio:${a.w/a.h};--paper:${a.colors[0]}"><span class="igSheet"><img src="${a.src}" width="${a.w}" height="${a.h}" alt="${esc(a.subject+' · '+a.credit+' · '+infoModes[m])}" loading="${large?'eager':'lazy'}"><span class="igOverlay" aria-hidden="true">${infoOverlay(a,m)}</span></span></span>`
+ return `<span class="igStage" style="--ratio:${a.w/a.h};--paper:${a.colors[0]}"><span class="igSheet"><img src="${a.src}" width="${a.w}" height="${a.h}" alt="${esc(a.subject+' · '+a.credit+' · '+(a.modes||infoModes)[m])}" loading="${large?'eager':'lazy'}"><span class="igOverlay" aria-hidden="true">${infoOverlay(a,m)}</span></span></span>`
 }
 function infoSwatches(a){
  return `<div class="webSwatches">${a.colors.map((hex,j)=>button('chip',hex,hex+' 복사',`<i style="background:${hex}"><b>${j+1}</b></i><code>${hex}</code>`)).join('')}</div>`
@@ -107,8 +107,7 @@ function infoAction(key,id,b){
   if(key==='igJump'||v.getBoundingClientRect().bottom<125)v.scrollIntoView({block:'center'})
  }else if(key==='igZoom'){
   const a=get(id)
-  zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+`<button class="igScale" data-action="igScale" aria-pressed="false">2배 확대</button><figure class="igBig"><div class="igScroll" tabindex="0">${infoPlate(a,b.dataset.mode,true)}</div><figcaption>${a.subject} · ${a.credit}</figcaption></figure>`
-  zoom.showModal()
+  infoZoom(a,b.dataset.mode)
  }else if(key==='igScale'){
   const view=$('.igScroll'),big=view.classList.toggle('double')
   b.setAttribute('aria-pressed',big)
@@ -122,4 +121,9 @@ function infoAction(key,id,b){
   $('#igResult').dataset.mode=id
   infoCompare()
  }else if(key==='igCopy')copy(infoCompare())
+}
+
+function infoZoom(a,m){
+  zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+`<button class="igScale" data-action="igScale" aria-pressed="false">2배 확대</button><figure class="igBig"><div class="igScroll" tabindex="0">${infoPlate(a,m,true)}</div><figcaption>${a.subject} · ${a.credit}</figcaption></figure>`
+  zoom.showModal()
 }
