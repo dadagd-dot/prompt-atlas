@@ -567,3 +567,108 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  .trackSettings{gap:6px 14px}
 }
 .drawingZoom{background:white}
+
+/* Horizontal category and technique navigation */
+.catalogHead{background:white;margin-bottom:22px;position:sticky;top:76px;z-index:3}
+.catalogHead .toolbar{position:static;flex-direction:row;align-items:center;gap:24px;margin:0;padding-top:6px}
+.rail,#titleRow,#techNames{display:flex;align-items:center;min-width:0}
+.rail{flex:1}
+.rail>nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;overscroll-behavior-x:contain}
+.rail>nav,.chapters{user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y pinch-zoom}
+.rail>nav::-webkit-scrollbar{display:none}
+.rail #cats{gap:24px;margin:0;padding:0}
+.rail #cats button{font-size:17px;height:66px;gap:5px}
+.rail nav button,.chapters button{flex:none;outline-offset:-3px}
+.rail.scrollable nav button,.chapters button{cursor:grab}
+.rail nav.dragging,.rail nav.dragging button,.chapters.dragging button{cursor:grabbing}
+.rail>button{display:none;width:32px;flex:none;height:38px;color:var(--ink)}
+.rail.scrollable>button{display:inline-flex}
+.railPrev{margin-right:8px}
+.railNext{margin-left:8px}
+.rail>button:disabled{opacity:.22;cursor:default}
+.rail>button:enabled:hover{background:var(--fog);border-radius:5px}
+.rail>button svg{width:18px}
+#titleRow{gap:18px;border-bottom:1px solid var(--line)}
+#titleRow b{font-weight:600;font-size:13px;white-space:nowrap;flex:none}
+#techNames{gap:0}
+#techNames button{color:#5e5e5b;font-size:14px;min-height:46px;gap:0}
+#techNames button+button::before{content:"";width:3px;height:3px;background:#b2b2ad;border-radius:50%;margin-inline:14px}
+#techNames button:hover,#techNames button:focus-visible{color:#b43912}
+#library article{scroll-margin-top:212px}
+@media(max-width:1000px){
+ .catalogHead{top:68px}
+ .catalogHead .toolbar{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:12px}
+ .rail #cats button{font-size:16px;height:54px}
+ #library article{scroll-margin-top:236px}
+}
+@media(max-width:660px){
+ .catalogHead{top:60px;margin-bottom:16px}
+ .rail #cats{gap:18px}
+ .rail #cats button{font-size:15px;height:48px;gap:4px}
+ .rail>button{width:26px}
+ .railPrev{margin-right:4px}
+ .railNext{margin-left:4px}
+ #titleRow{gap:0}
+ #titleRow b{display:none}
+ #techNames button{font-size:13px;min-height:40px}
+ #techNames button+button::before{margin-inline:10px}
+ #library article{scroll-margin-top:204px}
+}
+
+/* Logo specimens and process studies */
+.B{--dot:#c33327}
+.brandArt{display:block;width:100%;height:auto}
+.card.B .art,.list .card.B .art,.grid .card.B .art{aspect-ratio:1.6;box-shadow:0 0 0 1px #0001}
+.card.B .art:hover{outline:2px solid var(--ink);outline-offset:2px}
+.card.B .art:hover .brandArt{transform:none}
+.brandCompare{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;margin:20px 0}
+.brandCompare section{min-width:0}
+.brandCompare h4{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:18px}
+.brandCompare h4 span{color:var(--gray);font-size:13px;font-weight:400}
+.brandCompare .colorSwitch{margin:12px 0 8px}
+.brandFiles,.brandSwatches{display:flex;align-items:center;gap:2px 16px;flex-wrap:wrap}
+.brandFiles button,.brandSwatches button{font-size:13px;min-height:34px}
+.brandFiles button:hover,.brandSwatches button:hover{text-decoration:underline}
+.brandSwatches{margin:12px 0;gap:0 12px}
+.brandSwatches i{width:20px;height:20px;box-shadow:inset 0 0 0 1px #0001;border-radius:50%}
+.brandSwatches code{font:12px var(--mono)}
+.process button{display:grid;width:100%;grid-template-columns:39% 1fr;align-items:center;text-align:left;gap:16px;font-size:15px;line-height:1.62;margin-bottom:10px;cursor:zoom-in}
+.process button:hover .brandArt{outline:1px solid var(--ink)}
+.process b{display:block;font:14px var(--mono);color:#b2391b;margin-bottom:5px}
+.process .brandArt{border-radius:4px}
+.brandInfo{padding-top:18px;border-top:1px solid var(--line)}
+.brandInfo .note{padding:12px 0 0}
+.brandInfo .note p{margin-top:4px}
+.brandInfo .actions{flex-wrap:wrap}
+.brandZoom{width:min(92vw,120vh)}
+.brandZoom figcaption{font-size:15px;text-align:center;line-height:1.6;color:white;margin:14px 0}
+.logoLab select{max-width:100%;font-size:15px}
+.logoCheck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.logoCheck b{font-size:14px;display:block;margin-bottom:6px}
+.logoCheck>div>div{display:flex;align-items:center;justify-content:center;min-height:154px;overflow:auto;padding:20px;box-shadow:inset 0 0 0 1px #0002}
+.logoCheck svg{flex:none;max-width:none;overflow:visible}
+.logoLab input{width:100%;display:block;margin:8px 0 16px;accent-color:var(--ink)}
+.logoLab output{float:right;font:14px var(--mono)}
+.logoLab .actions{gap:16px;font-size:14px}
+@media(max-width:1000px){
+ .brandCompare{grid-template-columns:1fr;gap:16px;margin:14px 0}
+ .process button{grid-template-columns:32% 1fr}
+ .B .links{margin-top:4px}
+}
+@media(max-width:660px){
+ .process button{font-size:14px;gap:12px;line-height:1.5}
+ .process b{font-size:13px;margin-bottom:2px}
+ .brandCompare .colorSwitch{gap:4px}
+ .brandCompare .colorSwitch button{font-size:13px;padding:0 5px;flex:1 0 auto}
+ .brandFiles{gap:0 10px}
+ .brandFiles button{font-size:12px}
+ .B .top h2{font-size:15px}
+ .B .top h2 button:first-of-type{margin-left:6px}
+ .logoCheck{gap:8px}
+ .logoCheck>div>div{min-height:110px;padding:12px}
+ .logoCheck>div>div:has(svg[width]){justify-content:safe center}
+}
+#techNames small{font:11px var(--mono);margin-left:5px;color:#777}
+@media(max-width:460px){
+ .logoCheck>div>div{padding-inline:8px}
+}
