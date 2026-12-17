@@ -71,13 +71,3 @@ function revealTab(nav,active){
  if(box.left<r.left-1||box.right>r.right+1)nav.scrollLeft+=box.left-r.left+(box.width-r.width)/2
 }
 const syncCategories=installRail(document.getElementById('cats'))
-const syncTitles=installRail(document.getElementById('techNames'))
-function renderTitles(reset){
- const nav=$('#techNames')
- $('#titleRow').hidden=!results.length
- const counts=new Map()
- for(const a of results)counts.set(a.name,(counts.get(a.name)||0)+1)
- nav.innerHTML=results.map(a=>`<button data-action="technique" data-id="${a.id}" title="${code(a.id)} · ${esc(a.en)}">${esc(a.name)}${counts.get(a.name)>1?' <small>'+code(a.id)+'</small>':''}</button>`).join('')
- if(reset)nav.scrollLeft=0
- syncCategories();syncTitles()
-}

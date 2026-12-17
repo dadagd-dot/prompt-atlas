@@ -568,10 +568,10 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
 }
 .drawingZoom{background:white}
 
-/* Horizontal category and technique navigation */
+/* Horizontal category navigation */
 .catalogHead{background:white;margin-bottom:22px;position:sticky;top:76px;z-index:3}
 .catalogHead .toolbar{position:static;flex-direction:row;align-items:center;gap:24px;margin:0;padding-top:6px}
-.rail,#titleRow,#techNames{display:flex;align-items:center;min-width:0}
+.rail{display:flex;align-items:center;min-width:0}
 .rail{flex:1}
 .rail>nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;overscroll-behavior-x:contain}
 .rail>nav,.chapters{user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y pinch-zoom}
@@ -588,18 +588,12 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
 .rail>button:disabled{opacity:.22;cursor:default}
 .rail>button:enabled:hover{background:var(--fog);border-radius:5px}
 .rail>button svg{width:18px}
-#titleRow{gap:18px;border-bottom:1px solid var(--line)}
-#titleRow b{font-weight:600;font-size:13px;white-space:nowrap;flex:none}
-#techNames{gap:0}
-#techNames button{color:#5e5e5b;font-size:14px;min-height:46px;gap:0}
-#techNames button+button::before{content:"";width:3px;height:3px;background:#b2b2ad;border-radius:50%;margin-inline:14px}
-#techNames button:hover,#techNames button:focus-visible{color:#b43912}
-#library article{scroll-margin-top:212px}
+#library article{scroll-margin-top:165px}
 @media(max-width:1000px){
  .catalogHead{top:68px}
  .catalogHead .toolbar{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:12px}
  .rail #cats button{font-size:16px;height:54px}
- #library article{scroll-margin-top:236px}
+ #library article{scroll-margin-top:184px}
 }
 @media(max-width:660px){
  .catalogHead{top:60px;margin-bottom:16px}
@@ -608,11 +602,7 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  .rail>button{width:26px}
  .railPrev{margin-right:4px}
  .railNext{margin-left:4px}
- #titleRow{gap:0}
- #titleRow b{display:none}
- #techNames button{font-size:13px;min-height:40px}
- #techNames button+button::before{margin-inline:10px}
- #library article{scroll-margin-top:204px}
+ #library article{scroll-margin-top:165px}
 }
 
 /* Logo specimens and process studies */
@@ -668,7 +658,45 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  .logoCheck>div>div{min-height:110px;padding:12px}
  .logoCheck>div>div:has(svg[width]){justify-content:safe center}
 }
-#techNames small{font:11px var(--mono);margin-left:5px;color:#777}
 @media(max-width:460px){
  .logoCheck>div>div{padding-inline:8px}
 }
+
+/* Packaging plates */
+.packModel,.packNet{display:block;width:100%;height:auto}
+.packNet{background:white}
+.card.K .art,.list .card.K .art,.grid .card.K .art{aspect-ratio:1.6;box-shadow:0 0 0 1px #0001}
+.card.K .art:hover,.packSteps button:hover>svg,.packCanvas:hover{outline:2px solid var(--ink);outline-offset:2px}
+.card.K .art>svg,.packCanvas>svg:first-child{width:100%;height:100%}
+.packCanvas{aspect-ratio:1.6}
+.packSpecs,.packLegend,.packLegend span{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.packSpecs{justify-content:space-between;margin:10px 0 4px;font-size:14px}
+.packLegend{font-size:13px;color:var(--gray)}
+.packLegend span{gap:6px}
+.packLegend span:before{content:"";display:block;width:20px;border-top:2px solid #e72b45}
+.packLegend .fold:before{border-top:dashed 2px #1672ff}
+.packLegend .extra:before{border-top:dotted 2px #9222cd}
+.packLegend .bond:before{border:0;height:10px;background:#ef991fa6}
+.packCopy{margin:14px 0 22px;border-top:1px solid var(--line);padding-top:17px}
+.packCopy p{margin:6px 0 0}
+.packSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0 24px}
+.packSteps button{display:block;width:100%;text-align:left;align-self:start;line-height:1.6;font-size:14px;word-break:keep-all;cursor:zoom-in}
+.packSteps button>svg{aspect-ratio:1.6;box-shadow:0 0 0 1px #0002;border-radius:3px}
+.packSteps b{display:block;font-weight:600;margin:12px 0 4px}
+.packZoom>svg{height:76dvh}
+.packLab{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:25px;margin:24px 0}
+.packLab label{display:block;margin-top:18px;font-size:14px}
+.packLab small{display:block;margin:16px 0 8px}
+#packLabPreview svg{height:270px}
+@media(max-width:720px){
+ .packSteps,.packLab{grid-template-columns:1fr}
+ .packSteps button{display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center;font-size:13px}
+ .packSteps b{margin:0 0 4px}
+ .packPair{gap:10px}
+ .packSpecs,.packLegend{gap:6px 12px;font-size:12px}
+ .packZoom>svg{height:62dvh}
+ .K .drawingControls .colorSwitch{flex-wrap:wrap}
+ .K .drawingControls .colorSwitch button{padding:0 2px;font-size:12px}
+}
+.packCopy a{display:inline-block;font-size:14px;margin-top:9px;text-decoration:underline;text-underline-offset:4px}
+.packCopy a:hover{color:var(--orange)}
