@@ -1268,3 +1268,49 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .chStudy .webSwatches,.chLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
  .chStudy .webSwatches code,.chLab .webSwatches code{font-size:10px}
 }
+
+/* Emoticon studies */
+.card.O .art,.grid .card.O .art,.list .card.O .art{aspect-ratio:5/4}
+.stPlate{display:block;width:100%;height:auto;aspect-ratio:5/4}
+.card.O .art:hover>.stPlate{transform:none}
+.stStudy .colorSwitch,.stLab .colorSwitch{flex-wrap:wrap}
+.stScreen,#stPair button{display:block;width:100%;text-align:left}
+button.stScreen{cursor:zoom-in}
+.stControls input{width:100%;display:block;margin:6px 0;height:24px;accent-color:var(--ink);cursor:pointer}
+.stControls>div,.stProof{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stControls button,.stControls select{font-size:13px;min-height:34px}
+.stControls select{padding:0 6px;width:auto}
+.stControls [data-action=stStep]{min-width:30px}
+.stControls [data-action=stStep]:hover{background:var(--fog)}
+.stControls output,.stFrames button{font:13px var(--mono)}
+.stControls output{margin-left:auto}
+#stPlay{background:var(--ink);color:white;border-radius:5px;width:76px}
+.stFrames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}
+.stFrames button{display:block;min-width:0;font-size:12px}
+.stFrames .stPlate{margin-bottom:6px}
+.stFrames button[aria-pressed=true] .stPlate{outline:2px solid var(--ink);outline-offset:-2px}
+.stStudy .brandFiles a,.stSource{font-size:13px;text-decoration:none}
+.stStudy .brandFiles a:hover,.stSource summary:hover,#stPair button:hover{text-decoration:underline}
+.stStudy .webSwatches,.stLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px}
+.stStudy .webSwatches code,.stLab .webSwatches code{font-size:11px}
+.stProof span{padding:7px;box-shadow:inset 0 0 0 1px var(--line)}
+.stProof span+span{background:#28282b}
+.stProof svg{width:48px;height:48px;aspect-ratio:1}
+.stSource summary{cursor:pointer;padding:10px 0}
+.chLarge .stPlate{width:min(91vw,97dvh);height:auto;margin:0 auto 10px}
+#stPair,#stNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#stPair button{align-self:start;font-size:14px;word-break:keep-all}
+#stPair .stScreen{margin-bottom:6px}
+.stLab .colorSwitch{margin-top:14px}
+.stLab .stControls{margin:8px 0 18px}
+@media(max-width:680px){
+ .stStudy .colorSwitch,.stLab .colorSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .stStudy .colorSwitch button,.stLab .colorSwitch button{font-size:12px;padding:0 3px}
+ .stControls>div{gap:7px}
+ .stControls output,.stControls button,.stControls select,.stStudy .brandFiles a{font-size:12px}
+ #stPlay{width:58px}
+ #stPair,#stNotes{gap:8px}
+ #stNotes p{font-size:13px}
+ .stStudy .webSwatches,.stLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+ .stStudy .webSwatches code,.stLab .webSwatches code{font-size:10px}
+}
