@@ -293,3 +293,40 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
 .plan img{flex:none}
 .plan figcaption{line-height:1.65}
 @media(max-width:660px){.sizes b{height:34px}.plan figcaption{font-size:12px}}
+.I{--dot:#c33877}
+#artIntro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 24px}
+#artIntro strong{font-size:24px;letter-spacing:-.05em}
+#artIntro p,.artSet p{font-size:15px;line-height:1.65;color:#595955;margin-top:4px}
+#artIntro button{font-size:14px;font-weight:600;white-space:nowrap;border-bottom:1px solid;padding-bottom:2px;flex:none}
+#artIntro button svg{width:16px}
+.related{margin-top:20px}
+.related small{font-size:12px}
+.quartet{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;margin:10px 0;gap:8px}
+.quartet button{line-height:1.45;font-size:13px;color:var(--gray)}
+.quartet .frame{position:relative;display:block;overflow:hidden;border-radius:4px;margin:0 0 6px;aspect-ratio:1.5;background:var(--fog)}
+.quartet .frame>img{width:100%;height:100%;object-fit:cover}
+.quartet button:is(:hover,[aria-current]){color:var(--ink)}
+.quartet button[aria-current]{font-weight:bold}
+.quartet button:is(:hover,[aria-current]) .frame{outline:2px solid var(--ink);outline-offset:1px}
+.artSet{padding:12px 0 22px;border-top:1px solid var(--line)}
+.artSet h3{margin:8px 0 16px}
+.artSet p{margin-top:16px}
+.card.I .art,.card.I .crop{aspect-ratio:1.5}
+@media(min-width:1001px) and (max-width:1260px){
+ #cats{gap:1.4vw}
+ #cats button{font-size:15px;gap:4px}
+ .tools{gap:8px}
+ .search{width:210px}
+ .search kbd{display:none}
+}
+@media(max-width:660px){
+ #artIntro{align-items:start;gap:12px}
+ #artIntro strong{font-size:20px}
+ #artIntro p{font-size:13px}
+ #artIntro button{font-size:13px;margin-top:4px}
+ .quartet button{font-size:12px}
+ .artSet .quartet{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid .card.I .art{aspect-ratio:1.5}
+ .related{margin-top:16px}
+ .related h4{font-size:15px}
+}
