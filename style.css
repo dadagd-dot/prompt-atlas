@@ -1134,3 +1134,66 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:759px){
  .cpTrio>div:first-child,.cpTrio #igResult{grid-template-columns:1fr}
 }
+
+/* Motion studies */
+.grid .card.F .art,.list .card.F .art{aspect-ratio:16/9}
+.card.F .art:hover>*{transform:none}
+.mtPoster,.mtScreen{display:block;width:100%;position:relative;aspect-ratio:16/9;overflow:hidden}
+.mtPoster canvas,.mtScreen canvas{display:block;width:100%;height:100%}
+.mtPoster>span{position:absolute;bottom:8px;right:8px;border-radius:50%;background:#111c;color:#fff;font:11px/25px Arial;width:25px;text-align:center;padding-left:2px}
+.mtStudy{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px}
+.mtControls{margin:12px 0 0}
+.mtLine,.mtOptions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mtLine button,.mtLine select,.mtOptions a,.mtOptions button{border:1px solid var(--line);border-radius:5px;min-height:34px;font-size:13px;padding:4px 9px;background:#fff;color:var(--ink)}
+.mtLine .mtPlay,.mtOptions [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.mtLine .mtPlay{min-width:70px}
+#mtTime{margin-left:auto;font:13px var(--mono);white-space:nowrap}
+#mtSeek{width:100%;margin:7px 0 0;cursor:pointer;accent-color:var(--ink);padding:0;display:block;height:24px}
+.mtTicks{display:flex;gap:2px}
+.mtTicks button{height:6px;background:#dcdcd7;border:0;min-width:0;padding:0}
+.mtTicks button[aria-pressed=true]{background:var(--dot)}
+.mtCues{display:flex;flex-wrap:wrap;gap:2px 12px;margin:9px 0 12px}
+.mtCues button{font-size:13px;min-height:28px;white-space:nowrap}
+.mtCues button[aria-pressed=true]{color:var(--dot);font-weight:700}
+.mtCues b{font:12px var(--mono)}
+.mtLine button:hover,.mtOptions button:hover,.mtCues button:hover,.mtSource a:hover,#mtScreens [data-action=detail]:hover{text-decoration:underline}
+.mtStudy small{display:block;color:var(--gray);font-size:12px;line-height:1.6;margin:12px 0;word-break:keep-all}
+.mtNotes section,.mtSource,#mtNotes section{padding:10px 0;border-top:1px solid var(--line)}
+.mtNotes section:first-child{padding-top:0;border:none}
+.mtNotes h4,.mtSource h4,#mtNotes h4{font-size:15px}
+.mtNotes p,.mtSource p,#mtNotes p{font-size:14px;line-height:1.6;word-break:keep-all;margin:4px 0 0}
+.mtSource{margin-top:20px;padding:16px 0 20px}
+.mtSource a{font-weight:500;overflow-wrap:anywhere}
+.mtLab .colorSwitch{flex-wrap:wrap;margin-bottom:10px}
+#mtScreens,#mtTracks,#mtNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#mtScreens{margin-top:14px}
+#mtScreens [data-action=detail]{font-size:14px;margin-top:8px;text-align:left;word-break:keep-all}
+.mtLab #mtSeek{margin-bottom:6px}
+@media(max-width:850px){
+ .mtStudy{grid-template-columns:minmax(0,1fr);gap:12px}
+ .mtNotes section:first-child{padding-top:10px;border-top:1px solid var(--line)}
+ .mtLab .webSwatches{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:590px){
+ .mtLine{gap:4px}
+ .mtLine button,.mtLine select,.mtOptions a,.mtOptions button{padding:4px 6px;font-size:12px}
+ .mtLine .mtPlay{min-width:54px}
+ #mtTime{font-size:11px}
+ #mtScreens,#mtTracks,#mtNotes{gap:8px}
+ .mtCues{gap:1px 8px}
+ .mtCues button,.mtCues b,.mtLab .webSwatches code,.mtStudy .webSwatches code{font-size:11px}
+ .mtLab .colorSwitch button{font-size:12px;padding:0 5px}
+ .mtLab .mtCues{display:grid;justify-items:start}
+ #mtNotes p{font-size:13px}
+ .mtPoster>span{font-size:9px;line-height:20px;width:20px;right:5px;bottom:5px}
+}
+
+.mtLine #mtRate{width:auto}
+.mtOptions a{display:inline-flex;align-items:center;text-decoration:none}
+.mtOptions a:hover{text-decoration:underline}
+.mtLine .mtPlay{min-width:88px}
+@media(max-width:590px){
+ .mtLine .mtPlay{min-width:74px}
+ .mtLine #mtRate{padding-inline:2px}
+ .mtLine #mtTime{font-size:10px}
+}
