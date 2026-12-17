@@ -17,7 +17,7 @@ const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="current
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const {items,guide}=atlas
-const cats={A:'전체',L:'촬영·조명',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
 const inCategory=(a,k)=>k==='A'||(k==='I'?artIDs.has(a.id):k==='T'?typeMap.has(a.id):a.cat===k)
 const index = new Map(items.map(a=>[a.id,a]))
 const get = id=>index.get(id)
@@ -36,7 +36,8 @@ function write(key,value){
 const saved=new Set(read('saved',[]).filter(get)), mix=new Set(read('mix',[]).filter(get))
 let view=read('view','grid'), cat='A', group='', onlySaved=false, limit=32, results=[]
 const panel=$('#panel'), zoom=$('#zoom'), query=$('#q')
-const selection='H6 L45 G13 I6 L14 T1 G141 I9 L66 H9 G181 I4 I16 T12 G47 H1 G156 P12 L43 H12 G169 L23 G73 H14 L1 P8 G154 G33 H4 L40 G52 G194 H13 P16 L36 G110 L27 H15'.split(' ')
+const selection='H6 L45 C1 G13 I6 L14 T1 G141 I9 L66 H9 G181 I4 I16 T12 C24 G47 H1 G156 P12 L43 H12 G169 L23 G73 H14 L1 P8 G154 G33 H4 L40 G52 G194 H13 P16 L36 G110 L27 H15'.split(' ')
+const indexedArt=[...artOrder,...items.filter(a=>!artOrder.includes(a))]
 const order=Array.from(new Set([...selection.map(get),...items]))
 let slide=0
 const slides=['G154','H6','G148','G13','H15']
@@ -49,7 +50,7 @@ function notify(message){
  toast.classList.add('show')
  timer=setTimeout(()=>toast.classList.remove('show'),1900)
 }
-async function copy(text){
+async function copy(text,message='프롬프트를 복사했어요.'){
  if(!text.trim())return notify('복사할 문장을 입력해주세요.')
  try{await navigator.clipboard.writeText(text)}
  catch{
@@ -65,7 +66,7 @@ async function copy(text){
    return
   }
  }
- notify('프롬프트를 복사했어요.')
+ notify(message)
 }
 function button(action,id,label,content,cl=''){
  return `<button class="${cl}" data-action="${action}" data-id="${id}" title="${esc(label)}" aria-label="${esc(label)}">${content}</button>`
@@ -104,18 +105,19 @@ function media(a,alt=a.name,load='lazy'){
 function card(a){
  return `<article class="card ${a.cat}">
  <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${media(a)}</button>
+ ${a.cat==='C'?colorStrip(a):''}
  <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
  <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}</small></div>
  <div class="quick">${copyBtn(a)}${saveBtn(a)}${addBtn(a)}</div>
  <p>${esc(a.desc)}</p></article>`
 }
 function matches(a,terms){
- return terms.every(t=>/^\d+$/.test(t)?Number(a.id.slice(1))===Number(t):a.search.includes(t))
+ return terms.every(t=>/^\d+$/.test(t)?Number(a.id.slice(1))===Number(t)||(a.cat==='C'&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
 }
 function render(reset=true){
  if(reset)limit=32
  const terms=query.value.trim().split(/\s+/).map(clean)
- const pool=(onlySaved?[...saved].reverse().map(get):cat==='A'?order:cat==='I'?[...artOrder,...items.filter(a=>a.cat==='T')]:items).filter(a=>matches(a,terms))
+ const pool=(onlySaved?[...saved].reverse().map(get):cat==='A'?order:cat==='I'?indexedArt:items).filter(a=>matches(a,terms))
  $('#cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-action="cat" data-id="${k}" aria-pressed="${cat===k}">${v}<sup>${k==='A'?pool.length:pool.filter(a=>inCategory(a,k)).length}</sup></button>`).join('')
  results=pool.filter(a=>inCategory(a,cat))
  if(cat==='T'){
@@ -126,8 +128,10 @@ function render(reset=true){
  const groups=Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
  $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
  const intro=$('#artIntro')
- intro.hidden=!['I','T'].includes(cat)||onlySaved||!!query.value
- if(!intro.hidden&&cat==='T'){
+ intro.hidden=!['I','T','C'].includes(cat)||onlySaved||!!query.value
+ if(!intro.hidden&&cat==='C'){
+  intro.innerHTML='<div><strong>같은 색, 다른 인상</strong><p>색을 누르면 HEX 코드가 복사됩니다. 도판을 열어 포스터와 패키지에 적용한 모습을 비교하세요.</p></div>'+button('guide','color','두 가지 배색 비교하기','배색 실험 '+icon('arrow'))
+ }else if(!intro.hidden&&cat==='T'){
   intro.innerHTML='<div><strong>한글과 영문, 나란히 보기</strong><p>도판을 열어 기본 조판과 적용 결과를 비교하고, 문구에 맞는 프롬프트를 선택하세요.</p></div>'+button('guide','type','내 문구로 조판 실험하기','조판 실험 '+icon('arrow'))
  }else if(!intro.hidden){
   const study=studies.find(s=>s.group===group)
@@ -145,7 +149,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';render()
 }
 function show(body,title,cl=''){
@@ -183,6 +187,7 @@ function detail(a,sequence){
  if(sequence)detailList=sequence
  const i=detailList.indexOf(a)
  const heading=`<span class="serial">${code(a.id)}</span>　${cats[a.cat]}${i>=0&&detailList.length>1?button('back','','이전 항목',icon('left'),'icon')+button('forward','','다음 항목',icon('right'),'icon'):''}`
+ if(a.cat==='C')return paletteDetail(a,heading)
  if(a.cat==='T')return typeDetail(a,heading)
  const related=artGroupByID.get(a.id)
  const pair=a.before?`<div class="pair">${[a.before,a.src].map((s,j)=>`<figure>${picture({...a,src:s},a.labels[j])}<figcaption>${a.labels[j]}</figcaption></figure>`).join('')}</div>`:picture(a)
@@ -210,17 +215,18 @@ function detail(a,sequence){
  </div></div>`
  show(detailText,heading,'detail '+a.cat)
 }
-const chapters={recipes:'실전 예문',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
+const chapters={recipes:'실전 예문',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
 function examples(arr){
  return arr.map(([name,desc,ref,pic])=>`<section class="example">
  ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
  ${notes([[name,(pic?ref+'\n':'')+desc]],true)}</section>`).join('')
 }
 let guideTab,guideScroll=0
-function openGuide(tab='recipes'){
+function openGuide(tab='recipes',start){
  guideTab=tab
  const nav=Object.entries(chapters).map(([k,v])=>button('guide',k,v,v,k===tab?'active':'')).join('')
  let content=''
+ if(tab==='color')content=paletteGuide(start)
  if(tab==='type')content=typeGuide()
  if(tab==='art')content=artGuide()
  if(tab==='recipes')content='<p>도판의 복사 아이콘을 누르면 제작 문장을 바로 복사할 수 있습니다. 책갈피는 저장함에, + 버튼은 프롬프트 조합에 담습니다. 저장한 내용은 이 브라우저에서만 유지됩니다.</p><p>장면과 피사체를 정하고 원하는 샷과 빛을 더하세요. 문장을 복사한 뒤 작업에 맞게 대상과 비율을 바꿔보세요.</p><h3>촬영과 조명</h3>'+examples(guide.light)+'<h3>그래픽 효과 조합</h3>'+examples(guide.briefs)+'<h3>결과를 보고 다시 요청하기</h3>'+notes(guide.edit,true)
@@ -235,6 +241,7 @@ function openGuide(tab='recipes'){
   for(const [k,v] of Object.entries(guide.refs))content+='<h4>'+cats[k]+'</h4><div class="links">'+links(v)+'</div>'
  }
  show(`<nav class="chapters">${nav}</nav><div class="reading">${content}</div>`,'활용 가이드','guide')
+ if(tab==='color')panel.querySelectorAll('.scheme').forEach(loadScheme)
  if(tab==='type')renderLab()
  $('.chapters .active').scrollIntoView({block:'nearest',inline:'nearest'})
 }
@@ -256,7 +263,7 @@ function mixer(){
  const chosen=[...mix].map(get)
  const rows=chosen.map(a=>`<section><div class="examplePic">${media(a)}</div><h4>${a.name}${button('drop',a.id,'조합에서 빼기',icon('close'),'icon')}</h4><textarea data-edit="${a.id}" aria-label="${a.name} 지시문" rows="5">${esc(edits[a.id]??a.mix??a.prompt)}</textarea></section>`).join('')
  const form=`<div class="reading">
- <p>도판을 나란히 비교하고 각 문장을 수정하세요. 사조와 디자인 원리는 입력한 주제에 맞춰 쓸 수 있도록 조형 지시만 담았습니다.</p>
+ <p>도판을 나란히 비교하고 각 문장을 수정하세요. 사조, 배색과 디자인 원리는 입력한 주제에 맞춰 쓸 수 있도록 조형 지시만 담았습니다.</p>
  <div class="subject"><input aria-label="작업 주제" id="subject" placeholder="예) 러닝화의 측면을 강조한 광고 포스터를 만들어줘." value="${esc(subject)}"><select id="ratio" aria-label="화면 비율">${['','1:1','4:5','3:2','2:3','16:9','9:16'].map(r=>`<option value="${r}" ${r===ratio?'selected':''}>${r||'화면 비율'}</option>`).join('')}</select></div>
  <div class="selected">${rows}</div>
  <label for="combined">최종 프롬프트</label>
@@ -272,6 +279,7 @@ function toggle(set,id){
 }
 panel.addEventListener('input',e=>{
  const el=e.target
+ if(el.closest('#paletteLab')){schemeInput(el);return}
  if(el.closest('.typeLab')){renderLab();return}
  if(el.dataset.edit){
   edits[el.dataset.edit]=el.value;write('edits',edits)
@@ -287,11 +295,14 @@ function navigate(step){
 function action(b){
  const key=b.dataset.action,id=b.dataset.id,a=inView(id)
  switch(key){
+ case 'chip':case 'paletteCopy':case 'cssCopy':case 'format':case 'paletteArt':
+ case 'paletteLab':case 'labArt':case 'labCSS':case 'labReset':case 'copyScheme':
+  paletteAction(key,id,b);break
  case 'copyLab':copy(renderLab());break
  case 'resetLab':openGuide('type');break
  case 'script':chooseScript(id,b);break
  case 'cat':
-  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':''))
+  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':''))
   cat=id;group='';render()
   $('#cats [aria-pressed=true]').focus({preventScroll:true})
   $('#cats [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
@@ -323,7 +334,7 @@ function action(b){
   notify(saved.has(id)?'저장함에 추가했어요.':'저장함에서 뺐어요.');break
  case 'add':case 'drop':
   if(!mix.has(id)&&a.cat==='T')edits[id]=$('#prompt')?.value??a.prompt
-  else if(!mix.has(id)&&$('#prompt')&&$('#prompt').value!==a.prompt)edits[id]=$('#prompt').value
+  else if(!mix.has(id)&&$('#prompt')&&$('#prompt').value!==(a.cat==='C'?colorPrompt(a,$('#prompt').dataset.design==='pack'):a.prompt))edits[id]=$('#prompt').value
   else delete edits[id]
   write('edits',edits);toggle(mix,id)
   if(key==='drop')mixer()
@@ -353,7 +364,7 @@ document.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()
  }
 })
-panel.addEventListener('close',()=>{document.body.append($('#toast'));panel.replaceChildren()})
+panel.addEventListener('close',()=>{if(panel.open)return;document.body.append($('#toast'));panel.replaceChildren()})
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,textarea,select')||zoom.open||$('#manual').open)return
  if(e.key==='/'&&!panel.open){e.preventDefault();query.focus();library()}
@@ -361,7 +372,7 @@ document.addEventListener('keydown',e=>{
 })
 query.addEventListener('input',()=>{group='';render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C'}[location.hash]
  if(!target)return
  cat=target;onlySaved=false;group='';query.value=''
  render()
