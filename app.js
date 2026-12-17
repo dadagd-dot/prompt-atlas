@@ -17,7 +17,7 @@ const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="current
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const {items,guide}=atlas
-const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',Y:'캐릭터 디자인',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
 const inCategory=(a,k)=>k==='A'||(k==='I'?artIDs.has(a.id):k==='T'?typeMap.has(a.id):a.cat===k)
 const index = new Map(items.map(a=>[a.id,a]))
 const get = id=>index.get(id)
@@ -98,6 +98,7 @@ function feature(){
   <div class="actions">${button('copy',a.id,'추천 프롬프트 복사',icon('copy')+'프롬프트 복사','white')}${button('detail',a.id,'추천 자세히 보기','자세히 보기'+icon('arrow'),'outline')}</div>`
 }
 function media(a,alt=a.name,load='lazy'){
+ if(a.cat==='Y')return characterArt.plate(a)
  if(a.cat==='Z')return volumePlate(a)
  if(a.cat==='F')return motionPlate(a)
  if(a.cat==='Q')return infoPlate(a)
@@ -118,6 +119,7 @@ function media(a,alt=a.name,load='lazy'){
  return `<span class="crop ${a.id==='L3'?'medium':''}" style="--rows:${a.rows};--x:${a.pos.startsWith('100')?50:0}%;--y:${parseFloat(a.pos.split(' ')[1])*(a.rows-1)/a.rows}%">${img}</span>`
 }
 function cardArt(a){
+ if(a.cat==='Y'&&cat==='Y')return characterArt.plate(a,characterGallery)
  if(a.cat==='Z'&&cat==='Z')return volumePlate(a,volumeGallery)
  if(a.cat==='F'&&cat==='F')return motionPlate(a,motionGallery)
  if(a.cat==='Q'&&cat==='Q')return infoPlate(a,campaignGallery)
@@ -140,7 +142,7 @@ function card(a){
  <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${cardArt(a)}</button>
  ${a.cat==='C'?colorStrip(a):''}
  <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
- <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.site):''}</small></div>
+ <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['Y','Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.site):''}</small></div>
  <div class="quick">${copyBtn(a)}${saveBtn(a)}${addBtn(a)}</div>
  <p>${esc(a.desc)}</p></article>`
 }
@@ -149,7 +151,7 @@ const campaignTerms={인쇄:0,인쇄광고:0,print:0,배너:1,디지털배너:1,
 function matches(a,terms){
  if(a.cat==='Q'&&terms.some(t=>Object.hasOwn(campaignTerms,t)&&campaignTerms[t]!==a.format))return false
  if(a.cat==='U'&&terms.some(t=>Object.hasOwn(socialTerms,t)&&socialTerms[t]!==a.format))return false
- return terms.every(t=>/^\d+$/.test(t)?Number(a.id.slice(1))===Number(t)||(['C','R','V','W','M','N','J','S','U','Q','F','Z'].includes(a.cat)&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
+ return terms.every(t=>/^\d+$/.test(t)?Number(a.id.slice(1))===Number(t)||(['C','R','V','W','M','N','J','S','U','Q','F','Z','Y'].includes(a.cat)&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
 }
 function render(reset=true){
  if(reset)limit=32
@@ -165,10 +167,12 @@ function render(reset=true){
  syncCategories()
  revealTab($('#cats'),$('#cats [aria-pressed=true]'))
  const groups=Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
- $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
+ $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='Y'?characterPicker():cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
  const intro=$('#artIntro')
- intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z'].includes(cat)||onlySaved||!!query.value
- if(!intro.hidden&&cat==='Z'){
+ intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z','Y'].includes(cat)||onlySaved||!!query.value
+ if(!intro.hidden&&cat==='Y'){
+  intro.innerHTML=characterIntro()
+ }else if(!intro.hidden&&cat==='Z'){
   intro.innerHTML=volumeIntro()
  }else if(!intro.hidden&&cat==='F'){
   intro.innerHTML=motionIntro()
@@ -206,6 +210,7 @@ function render(reset=true){
   const study=studies.find(s=>s.group===group)
   intro.innerHTML='<div><strong>'+(study?study.focus:group||'같은 소재, 다른 기법')+'</strong><p>'+(study?study.compare:group?'도판을 열고 관련 기법 네 가지를 비교해 보세요.':'새 도판 16점과 그래픽 효과 도감의 관련 항목 48개를 함께 살펴보세요.')+'</p></div>'+button('guide','art','일러스트·회화 비교 가이드','기법 비교 '+icon('arrow'))
  }
+ if($('#characterGallery'))$('#characterGallery').onchange=e=>{characterGallery=e.target.value;render(false);$('#characterGallery').focus()}
  if($('#volumeGallery'))$('#volumeGallery').onchange=e=>{volumeGallery=e.target.value;render(false);$('#volumeGallery').focus()}
  if($('#motionGallery'))$('#motionGallery').onchange=e=>{motionGallery=e.target.value;render(false);$('#motionGallery').focus()}
  if($('#campaignGallery'))$('#campaignGallery').onchange=e=>{campaignGallery=e.target.value;render(false);$('#campaignGallery').focus()}
@@ -231,7 +236,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';render()
 }
 function show(body,title,cl=''){
@@ -270,6 +275,7 @@ function detail(a,sequence){
  if(sequence)detailList=sequence
  const i=detailList.indexOf(a)
  const heading=`<span class="serial">${code(a.id)}</span>　${cats[a.cat]}${i>=0&&detailList.length>1?button('back','','이전 항목',icon('left'),'icon')+button('forward','','다음 항목',icon('right'),'icon'):''}`
+ if(a.cat==='Y')return characterDetail(a,heading)
  if(a.cat==='Z')return volumeDetail(a,heading)
  if(a.cat==='F')return motionDetail(a,heading)
  if(a.cat==='Q')return campaignDetail(a,heading)
@@ -313,7 +319,7 @@ function detail(a,sequence){
  </div></div>`
  show(detailText,heading,'detail '+a.cat)
 }
-const chapters={recipes:'실전 예문',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
+const chapters={recipes:'실전 예문',character:'캐릭터 비교',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
 function examples(arr){
  return arr.map(([name,desc,ref,pic])=>`<section class="example">
  ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
@@ -324,6 +330,7 @@ function openGuide(tab='recipes',start){
  guideTab=tab
  const nav=Object.entries(chapters).map(([k,v])=>button('guide',k,v,v,k===tab?'active':'')).join('')
  let content=''
+ if(tab==='character')content=characterGuide(start)
  if(tab==='volume')content=volumeGuide(start)
  if(tab==='motion')content=motionGuide(start)
  if(tab==='advertising')content=campaignGuide(start)
@@ -355,6 +362,7 @@ function openGuide(tab='recipes',start){
  }
  show(`<nav class="chapters">${nav}</nav><div class="reading">${content}</div>`,'활용 가이드','guide')
  if(tab==='layout')renderTracks()
+ if(tab==='character')characterCompare()
  if(tab==='volume')volumeCompare()
  if(tab==='motion')motionCompare()
  if(tab==='advertising')campaignCompare()
@@ -408,6 +416,7 @@ function toggle(set,id){
 }
 panel.addEventListener('input',e=>{
  const el=e.target
+ if(el.matches('#chPick1,#chPick2')){characterCompare();return}
  if(el.matches('#vlPick1,#vlPick2')){volumeCompare();return}
  if(el.id==='vlSplit'){$('#vlFrame').style.setProperty('--split',el.value+'%');return}
  if(el.matches('#mtPick1,#mtPick2')){motionCompare();return}
@@ -440,6 +449,8 @@ function navigate(step){
 function action(b){
  const key=b.dataset.action,id=b.dataset.id,a=inView(id)
  switch(key){
+ case 'chView':case 'chFace':case 'chZoom':case 'chCompare':case 'chAnalysis':case 'chMode':case 'chCopy':case 'chSave':case 'chStep':
+  characterAction(key,id,b);break
  case 'vlView':case 'vlSplitMode':case 'vlZoom':case 'vlCompare':case 'vlAnalysis':case 'vlPair':case 'vlMode':case 'vlCopy':
   volumeAction(key,id,b);break
  case 'mtPlay':case 'mtStep':case 'mtCue':case 'mtRepeat':case 'mtStill':case 'mtCompare':case 'mtAnalysis':case 'mtMode':case 'mtCopy':
@@ -477,7 +488,7 @@ function action(b){
  case 'resetLab':openGuide('type');break
  case 'script':chooseScript(id,b);break
  case 'cat':
-  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
+  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='Y'?'#character':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
   cat=id;group='';render()
   $('#cats [aria-pressed=true]').focus({preventScroll:true})
   revealTab($('#cats'),$('#cats [aria-pressed=true]'))
@@ -495,7 +506,7 @@ function action(b){
  case 'openType':detail(typeMap.get(id),typeLibrary);break
  case 'detail':{
   const fromGuide=panel.open&&panel.classList.contains('guide')
-  const list=b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
+  const list=b.closest('.chLab')?[...new Set(characterPair)]:b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
   if(fromGuide)guideScroll=panel.scrollTop
   else guideTab=null
   detail(a,list)
@@ -547,7 +558,7 @@ document.addEventListener('keydown',e=>{
 })
 query.addEventListener('input',()=>{group='';render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y'}[location.hash]
  if(!target)return
  cat=target;onlySaved=false;group='';query.value=''
  render()

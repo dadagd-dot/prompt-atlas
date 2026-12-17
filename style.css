@@ -1230,3 +1230,41 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  #vlNotes p,#vlPlates button{font-size:13px}
  .vlStudy .brandFiles a{font-size:12px}
 }
+
+/* Character sheets */
+.chPlate{display:block;width:100%;height:auto;aspect-ratio:5/4}
+.card.Y .art,.grid .card.Y .art,.list .card.Y .art{aspect-ratio:5/4}
+.card.Y .art>.chPlate,.examplePic>.chPlate{height:100%;width:100%}
+.card.Y .art:hover>.chPlate{transform:none}
+@media(max-width:460px){
+ .chStudy>div:first-child>.colorSwitch,.chLab .colorSwitch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+}
+.chStudy .colorSwitch,.chLab .colorSwitch{flex-wrap:wrap}
+.chStudy .colorSwitch button,.chLab .colorSwitch button{padding:0 9px}
+#chVisual,#chPlates [data-action=detail]{display:block;width:100%;text-align:left}
+#chVisual{cursor:zoom-in}
+#chFaces,.chLab .colorSwitch{margin-top:12px}
+#chFaces .colorSwitch button{font-size:13px;flex:1}
+.chStudy .mtNotes small{margin:6px 0 0}
+.chStudy .webSwatches,.chLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:5px}
+.chStudy .webSwatches code,.chLab .webSwatches code{font-size:11px}
+.chPaper{font-size:12px;color:var(--gray);min-height:32px}
+.chSequence{margin:22px 0 28px;padding-top:18px;border-top:1px solid var(--line)}
+.chSequence h4{margin-bottom:14px}
+.chSequence>div,#chPlates{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.chSequence button{display:block;text-align:left;align-self:start;font-size:13px;word-break:keep-all;line-height:1.6}
+.chSequence b{display:block;font-size:14px;margin:9px 0 4px}
+.chSequence button:hover b,.chPaper:hover,#chPlates button:hover{text-decoration:underline}
+.chLarge{margin:0}
+.chLarge .chPlate{width:min(91vw,97dvh);height:auto;margin:0 auto 10px}
+#chPlates{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chPlates [data-action=detail]{margin-bottom:10px;word-break:keep-all;font-size:14px}
+#chPlates .chPlate{margin-bottom:8px}
+@media(max-width:760px){
+ .chSequence>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .chStudy .colorSwitch button,.chLab .colorSwitch button{padding:0 6px;font-size:12px}
+ #chPlates{gap:9px}
+ #chPlates p{font-size:13px}
+ .chStudy .webSwatches,.chLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+ .chStudy .webSwatches code,.chLab .webSwatches code{font-size:10px}
+}
