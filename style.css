@@ -989,3 +989,55 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .pictoSide .webSwatches{grid-template-columns:repeat(3,minmax(0,1fr))}
  #pictoProof{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
 }
+
+/* Infographic atlas */
+.J{--dot:#147f96}
+.grid .card.J .art,.list .card.J .art{aspect-ratio:1.2}
+.igStage{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#efeeeb;background:color-mix(in srgb,var(--paper) 8%,#f3f3f1);container-type:size}
+.igSheet{position:relative;display:block;width:min(92cqw,calc(90cqh * var(--ratio)));aspect-ratio:var(--ratio);box-shadow:0 2px 9px #0002;overflow:hidden;background:white}
+.igSheet img,#zoom .igBig .igSheet img,.igOverlay,.igOverlay svg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.card.J .art:hover>*{transform:none}
+.igOverlay i,.igOverlay b{position:absolute;display:block}
+.igOverlay b{transform:translate(-50%,-50%);width:clamp(13px,5cqw,26px);aspect-ratio:1;display:grid;place-items:center;background:#141414;color:white;border:1.5px solid white;box-shadow:0 1px 3px #0006;border-radius:50%;font:600 clamp(9px,2.6cqw,14px) var(--mono)}
+.igOverlay .major,.igOverlay .minor,.igOverlay .focus{border:2px solid #ff4c00;outline:1px solid white;box-shadow:0 0 0 1px white inset}
+.igOverlay .minor{border:2px dashed #1356ff}
+.igOverlay .focus{box-shadow:0 0 0 120vmax #0c142d88}
+.igOverlay .v{top:0;bottom:0;border-left:1.5px dashed #ed3f07;box-shadow:1px 0 #fffd}
+.igOverlay .h{left:0;right:0;border-top:1.5px dashed #ed3f07;box-shadow:0 1px #fffd}
+.igStudy{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px}
+#igDisplay,.igCompareFig{position:relative;display:block;width:100%;aspect-ratio:1.1;cursor:zoom-in}
+#igDisplay>svg{position:absolute;right:10px;bottom:10px;background:#161616b8;color:white;padding:5px;width:30px;height:30px;border-radius:4px}
+#igHint,.igSide small,#igResult small{line-height:1.5;color:var(--gray);font-size:13px;display:block;margin-top:6px}
+.igSide h4{font-size:20px;word-break:keep-all}
+#igReading,.igCaution{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+#igReading p,.igCaution,#igResult p{font-size:14px;line-height:1.6;margin-bottom:10px;word-break:keep-all}
+.igFlow{display:grid;justify-content:stretch;width:100%;text-align:left;gap:5px;font-size:14px}
+.igFlow b{font:12px var(--mono);margin-right:10px;color:var(--gray)}
+.igChips{font-size:14px;margin-top:15px}
+.igChips:hover,.igFlow:hover,.J section button:hover,#igResult h4 button:hover{text-decoration:underline}
+.J .webNotes section:last-child{grid-column:auto}
+.J .drawingControls .colorSwitch,.igLab .colorSwitch{flex-wrap:wrap}
+#igResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+#igResult h4{margin:12px 0 0}
+.igBig .igStage{background:none;width:94vw;height:84dvh}
+.igBig .igSheet{width:min(99cqw,calc(99cqh * var(--ratio)))}
+.igBig figcaption{color:white;text-align:center;font-size:13px}
+.igBig{margin:0}
+@media(max-width:900px){
+ .igStudy{grid-template-columns:minmax(0,1fr);gap:14px}
+ #igDisplay{max-width:560px;margin:auto}
+}
+@media(max-width:620px){
+ #igResult{grid-template-columns:minmax(0,1fr)}
+ .J .drawingControls .colorSwitch button,.igLab .colorSwitch button{font-size:12px;padding-inline:4px}
+ .J .webSwatches code{font-size:11px}
+}
+
+.igScroll{width:94vw;height:84dvh;overflow:auto;overscroll-behavior:contain}
+.igScroll.double .igStage{width:188vw;height:168dvh}
+#zoom .igBig .igScroll.double img{max-height:none}
+#zoom .igScale{left:18px;right:auto;font-size:14px;padding:8px 12px;border-radius:4px}
+@media(max-width:520px){
+ .J .drawingControls .colorSwitch,.igLab .colorSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .J .drawingControls .colorSwitch button,.igLab .colorSwitch button{min-height:36px;padding:0 1px}
+}
