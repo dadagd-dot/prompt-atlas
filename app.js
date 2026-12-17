@@ -17,7 +17,7 @@ const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="current
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const {items,guide}=atlas
-const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
 const inCategory=(a,k)=>k==='A'||(k==='I'?artIDs.has(a.id):k==='T'?typeMap.has(a.id):a.cat===k)
 const index = new Map(items.map(a=>[a.id,a]))
 const get = id=>index.get(id)
@@ -36,7 +36,7 @@ function write(key,value){
 const saved=new Set(read('saved',[]).filter(get)), mix=new Set(read('mix',[]).filter(get))
 let view=read('view','grid'), cat='A', group='', onlySaved=false, limit=32, results=[]
 const panel=$('#panel'), zoom=$('#zoom'), query=$('#q')
-const selection='H6 L45 K1 C1 G13 I6 B9 D1 L14 T1 G141 I9 L66 H9 G181 I4 I16 T12 C24 D6 B3 K4 G47 H1 G156 P12 L43 H12 G169 L23 G73 H14 L1 P8 G154 G33 H4 L40 G52 G194 H13 P16 L36 G110 L27 H15'.split(' ')
+const selection='H6 L45 V1 K1 C1 G13 I6 B9 D1 L14 T1 G141 I9 L66 H9 G181 I4 I16 T12 C24 D6 B3 V27 K4 G47 H1 G156 P12 L43 H12 G169 L23 G73 H14 L1 P8 G154 G33 H4 L40 G52 G194 H13 P16 L36 G110 L27 H15'.split(' ')
 const indexedArt=[...artOrder,...items.filter(a=>!artOrder.includes(a))]
 const order=Array.from(new Set([...selection.map(get),...items]))
 let slide=0
@@ -98,6 +98,7 @@ function feature(){
   <div class="actions">${button('copy',a.id,'추천 프롬프트 복사',icon('copy')+'프롬프트 복사','white')}${button('detail',a.id,'추천 자세히 보기','자세히 보기'+icon('arrow'),'outline')}</div>`
 }
 function media(a,alt=a.name,load='lazy'){
+ if(a.cat==='V')return identityArt.render(a)
  if(a.cat==='K')return packArt.studio(a)
  if(a.vector)return brandSvg(a)
  if(a.drawing)return layoutSvg(a)
@@ -107,7 +108,7 @@ function media(a,alt=a.name,load='lazy'){
 }
 function card(a){
  return `<article class="card ${a.cat}">
- <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${a.cat==='K'&&cat==='K'&&netGallery?packArt.net(a):a.vector&&logoGalleryMono&&cat==='B'?brandSvg(a,'mono'):a.drawing&&galleryGrid&&cat==='D'?layoutSvg(a,'overlay'):media(a)}</button>
+ <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${a.cat==='V'&&cat==='V'?identityArt.render(a,identityGallery):a.cat==='K'&&cat==='K'&&netGallery?packArt.net(a):a.vector&&logoGalleryMono&&cat==='B'?brandSvg(a,'mono'):a.drawing&&galleryGrid&&cat==='D'?layoutSvg(a,'overlay'):media(a)}</button>
  ${a.cat==='C'?colorStrip(a):''}
  <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
  <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}</small></div>
@@ -131,10 +132,12 @@ function render(reset=true){
  syncCategories()
  revealTab($('#cats'),$('#cats [aria-pressed=true]'))
  const groups=Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
- $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
+ $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
  const intro=$('#artIntro')
- intro.hidden=!['I','T','C','D','B','K'].includes(cat)||onlySaved||!!query.value
- if(!intro.hidden&&cat==='K'){
+ intro.hidden=!['I','T','C','D','B','K','V'].includes(cat)||onlySaved||!!query.value
+ if(!intro.hidden&&cat==='V'){
+  intro.innerHTML=identityIntro()
+ }else if(!intro.hidden&&cat==='K'){
   intro.innerHTML=packIntro()
  }else if(!intro.hidden&&cat==='B'){
   intro.innerHTML=brandIntro()
@@ -148,6 +151,7 @@ function render(reset=true){
   const study=studies.find(s=>s.group===group)
   intro.innerHTML='<div><strong>'+(study?study.focus:group||'같은 소재, 다른 기법')+'</strong><p>'+(study?study.compare:group?'도판을 열고 관련 기법 네 가지를 비교해 보세요.':'새 도판 16점과 그래픽 효과 도감의 관련 항목 48개를 함께 살펴보세요.')+'</p></div>'+button('guide','art','일러스트·회화 비교 가이드','기법 비교 '+icon('arrow'))
  }
+ if($('#idGallery'))$('#idGallery').onchange=e=>{identityGallery=e.target.value;render(false);$('#idGallery').focus()}
  if($('#group'))$('#group').onchange=e=>{group=e.target.value;render();$('#group').focus()}
  for(const v of ['grid','list'])$('[data-action="'+v+'"]').setAttribute('aria-pressed',view===v)
  $('#cards').className=view
@@ -160,7 +164,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography','#color','#layout','#logo','#packaging'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';render()
 }
 function show(body,title,cl=''){
@@ -198,6 +202,7 @@ function detail(a,sequence){
  if(sequence)detailList=sequence
  const i=detailList.indexOf(a)
  const heading=`<span class="serial">${code(a.id)}</span>　${cats[a.cat]}${i>=0&&detailList.length>1?button('back','','이전 항목',icon('left'),'icon')+button('forward','','다음 항목',icon('right'),'icon'):''}`
+ if(a.cat==='V')return identityDetail(a,heading)
  if(a.cat==='K')return packDetail(a,heading)
  if(a.cat==='B')return brandDetail(a,heading)
  if(a.cat==='D')return layoutDetail(a,heading)
@@ -229,7 +234,7 @@ function detail(a,sequence){
  </div></div>`
  show(detailText,heading,'detail '+a.cat)
 }
-const chapters={recipes:'실전 예문',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
+const chapters={recipes:'실전 예문',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
 function examples(arr){
  return arr.map(([name,desc,ref,pic])=>`<section class="example">
  ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
@@ -240,6 +245,7 @@ function openGuide(tab='recipes',start){
  guideTab=tab
  const nav=Object.entries(chapters).map(([k,v])=>button('guide',k,v,v,k===tab?'active':'')).join('')
  let content=''
+ if(tab==='identity')content=identityGuide(start)
  if(tab==='pack')content=packGuide()
  if(tab==='brand')content=brandLab(start)
  if(tab==='layout')content=layoutGuide()
@@ -259,6 +265,7 @@ function openGuide(tab='recipes',start){
  }
  show(`<nav class="chapters">${nav}</nav><div class="reading">${content}</div>`,'활용 가이드','guide')
  if(tab==='layout')renderTracks()
+ if(tab==='identity')identityProof(true)
  if(tab==='pack')renderPackLab()
  if(tab==='brand')renderBrandLab()
  if(tab==='color')panel.querySelectorAll('.scheme').forEach(loadScheme)
@@ -300,6 +307,7 @@ function toggle(set,id){
 }
 panel.addEventListener('input',e=>{
  const el=e.target
+ if(el.closest('.idLab')){identityProof(el.id==='idPick');return}
  if(el.closest('.packLab')){renderPackLab();return}
  if(el.closest('.logoLab')){renderBrandLab();return}
  if(el.closest('#trackLab')){renderTracks();return}
@@ -319,6 +327,8 @@ function navigate(step){
 function action(b){
  const key=b.dataset.action,id=b.dataset.id,a=inView(id)
  switch(key){
+ case 'idMode':case 'idSave':case 'idZoom':case 'idCopy':case 'idLab':case 'idLabCopy':case 'idReset':case 'idRelated':
+  identityAction(key,id,b);break
  case 'netGallery':case 'packFace':case 'packPlain':case 'packZoom':case 'savePack':case 'packCopy':case 'packLogo':
   packAction(key,id,b);break
  case 'monoGallery':case 'brandMode':case 'brandZoom':case 'saveBrand':case 'brandLab':case 'brandCopy':case 'brandReset':
@@ -332,7 +342,7 @@ function action(b){
  case 'resetLab':openGuide('type');break
  case 'script':chooseScript(id,b);break
  case 'cat':
-  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':''))
+  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':''))
   cat=id;group='';render()
   $('#cats [aria-pressed=true]').focus({preventScroll:true})
   revealTab($('#cats'),$('#cats [aria-pressed=true]'))
@@ -402,7 +412,7 @@ document.addEventListener('keydown',e=>{
 })
 query.addEventListener('input',()=>{group='';render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V'}[location.hash]
  if(!target)return
  cat=target;onlySaved=false;group='';query.value=''
  render()
