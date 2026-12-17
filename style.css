@@ -903,3 +903,53 @@ button.webScreen:hover{outline:1px solid var(--ink);outline-offset:3px}
  #filters:has(#webGallery){gap:7px;font-size:13px}
  .W .drawingControls .colorSwitch{flex-wrap:wrap}
 }
+
+/* Mobile app screen studies */
+.M{--dot:#067a66}
+.card.M .art{aspect-ratio:1.24}
+.mobPlate{display:flex;align-items:center;justify-content:center;gap:5%;padding:4%;width:100%;height:100%;background:#e7e8e5;background:color-mix(in srgb,var(--tint) 14%,#efefec);container-type:size}
+.mobFrame{display:flex;align-items:center;flex-direction:column;gap:10px;min-width:0}
+.mobScreen{display:block;position:relative;aspect-ratio:var(--ratio);width:min(46cqw,calc(100cqh * var(--ratio)));background:white;box-shadow:0 3px 9px #16171525;overflow:hidden}
+.mobScreen img,.mobScreen svg,#zoom .mobLarge .mobScreen img{position:absolute;inset:0;height:100%;width:100%}
+button.mobScreen{cursor:zoom-in}
+button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
+.mobLarge .mobScreen{width:min(93vw,calc(80dvh * var(--ratio)))}
+.mobLarge figcaption{text-align:center;color:white}
+.mobStudy{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+.mobStudy>div,.mobSide{min-width:0}
+#mobVisual{aspect-ratio:1}
+#mobVisual .mobScreen{width:min(46cqw,calc((100cqh - 33px) * var(--ratio)))}
+.mobFrame>span:last-child:not(.mobScreen){font-size:13px;font-weight:500}
+.mobPlate[data-step="0"] .mobFrame:last-child,.mobPlate[data-step="2"] .mobFrame:first-child{opacity:.38}
+.mobSide h4{font-size:15px}
+.mobLink{border-bottom:1px solid var(--ink);margin:0 0 12px;padding:0 0 10px;font-size:20px;font-weight:600}
+.mobLink:hover,#mobResult button:hover{text-decoration:underline}
+#mobLegend,.mobSide h4 small{font-size:12px;color:var(--gray);font-weight:400}
+#mobLegend{display:block;margin-top:8px}
+.mobSide h4 small{display:inline}
+.mobSteps{margin:8px 0}
+.mobSteps button{display:flex;gap:12px;justify-content:start;width:100%;border-top:1px solid var(--line);padding:8px 10px;text-align:left;font-size:14px;min-height:40px}
+.mobSteps button b{font:12px var(--mono)}
+.mobSteps button:hover{background:var(--fog)}
+.mobSteps button[aria-pressed=true]{background:var(--ink);color:white}
+#mobHint{font-size:14px;line-height:1.55}
+.mobColor{margin-top:14px}
+.mobColor .webSwatches i{height:28px}
+.M .webNotes section:last-child{grid-column:auto}
+.mobLab .colorSwitch,.M .drawingControls .colorSwitch{flex-wrap:wrap}
+#mobResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:16px 0}
+#mobResult .mobPlate,.examplePic .mobPlate{height:auto;aspect-ratio:1.18}
+#filters:has(#mobileGallery){gap:8px}
+@media(max-width:900px){
+ .mobStudy{grid-template-columns:minmax(0,1fr);gap:14px}
+ #mobVisual{max-width:550px;margin:auto}
+ #mobResult{grid-template-columns:1fr}
+ .mobSide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ .mobSide>*:not(.mobColor){grid-column:1/-1}
+}
+@media(max-width:660px){
+ .mobSide{display:block}
+ #filters:has(#mobileGallery) select{font-size:13px;padding:6px 3px}
+ .M .drawingControls .colorSwitch button{padding-inline:3px;font-size:12px}
+ .mobFrame>span:last-child:not(.mobScreen){font-size:11px}
+}
