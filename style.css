@@ -488,3 +488,82 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  .colorLinks{gap:5px 12px}
  .swatch{grid-template-columns:13% 26px 28px 1fr auto}
 }
+
+/* Layout and grid studies */
+.D{--dot:#4259be}
+.layoutArt,#trackView svg{display:block;width:100%;height:auto}
+.card.D .art,.list .card.D .art,.grid .card.D .art{aspect-ratio:1.6;box-shadow:0 0 0 1px #0000000b}
+.card.D .art:hover{outline:2px solid var(--ink);outline-offset:2px}
+.card.D .art:hover .layoutArt{transform:none}
+.layoutTools,.drawingControls,.drawingKey{display:flex;align-items:center;gap:16px}
+.layoutTools{flex:none}
+#artIntro .layoutTools button[aria-pressed=true]{color:#1252ee}
+.drawingSheet{padding:22px 28px 28px}
+.drawingSheet h3 em{font:400 16px/1.25 Arial,sans-serif;color:var(--gray);letter-spacing:-.02em;margin-left:8px}
+.drawingControls{justify-content:space-between;flex-wrap:wrap;font-size:14px;margin:14px 0 12px;gap:8px}
+.drawingControls .colorSwitch{margin:0}
+.drawingControls>button{min-height:34px;font-weight:500}
+.drawingControls>button:hover{text-decoration:underline}
+.drawingPreview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.drawingPreview figure:only-child{grid-column:1/-1;max-width:min(100%,76vh);width:100%;justify-self:center}
+.drawingPreview figure:only-child figcaption{display:none}
+.drawingPreview figcaption{margin:0 0 6px;font-size:13px}
+.drawingZoom{display:block;position:relative;width:100%;cursor:zoom-in;box-shadow:0 0 0 1px #0002;overflow:hidden;border-radius:3px}
+.drawingZoom>svg:last-child{position:absolute;bottom:10px;right:10px;padding:5px;background:#14141499;color:white;width:28px;height:28px;border-radius:4px}
+.drawingKey{font-size:13px;color:var(--gray);margin:12px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawingKey b{display:flex;align-items:center;gap:6px;font-weight:500}
+.drawingKey b::before{content:"";width:16px;height:10px;background:#e4ebff;border:1px solid #1252ee}
+.drawingKey b+b::before{border:0;background:#ec3631;height:2px}
+.drawingKey span{margin-left:auto;font:12px var(--mono)}
+.drawingSheet .typeInfo>div>p{margin-top:6px}
+.drawingSheet .typeInfo dt small{display:inline}
+.drawingSheet .typeInfo dl{margin:12px 0 20px}
+#zoom>.layoutArt{width:min(92vw,140vh);height:auto;background:white}
+#trackView{border:1px solid var(--line);max-width:540px;margin:0 auto 20px}
+.trackSettings{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.trackSettings label{font-size:14px;min-width:0}
+.trackSettings output{float:right;font:14px var(--mono)}
+.trackSettings input{display:block;width:100%;margin:8px 0;accent-color:var(--ink)}
+#trackStats{margin:8px 0 16px;font-size:15px}
+#trackLab .actions{flex-wrap:wrap;font-size:14px}
+@media(min-width:1141px) and (max-width:1350px){
+ .toolbar{flex-direction:column-reverse;gap:0;align-items:stretch;padding-top:22px}
+ .search{width:100%}
+ #cats{gap:1.75vw}
+ #cats button{font-size:16px;height:64px}
+}
+@media(min-width:1001px) and (max-width:1140px){
+ #cats{gap:1.3vw}
+ #cats button{font-size:15px}
+}
+@media(min-width:1351px) and (max-width:1800px){
+ #cats{gap:1vw}
+ #cats button{font-size:clamp(16px,1.21vw,20px);gap:4px}
+ .tools{gap:8px}
+ .search{width:17vw}
+}
+@media(max-width:1000px){
+ .drawingSheet{padding:20px}
+ .drawingSheet h3 em{display:block;margin:4px 0;font-size:15px}
+ .drawingPreview{gap:12px}
+ .layoutTools{flex-direction:column;align-items:end;gap:8px}
+}
+@media(max-width:660px){
+ .drawingSheet{padding:16px}
+ .drawingSheet h3{font-size:22px}
+ .drawingSheet .actions button{padding:0 9px}
+ .drawingPreview{grid-template-columns:1fr}
+ .drawingPreview figcaption{font-size:12px}
+ .drawingControls .colorSwitch{width:100%;gap:4px}
+ .drawingControls .colorSwitch button{flex:1 0 auto;padding:0 3px;font-size:13px}
+ .drawingControls{gap:4px;margin-bottom:6px}
+ .drawingControls>button{font-size:13px}
+ .drawingKey{gap:8px;font-size:12px}
+ .drawingKey b{gap:3px}
+ .drawingKey span{font-size:11px}
+ .D .top h2{font-size:15px}
+ .D .top h2 button:first-of-type{margin-left:5px}
+ #trackLab .actions button{padding:0 8px}
+ .trackSettings{gap:6px 14px}
+}
+.drawingZoom{background:white}
