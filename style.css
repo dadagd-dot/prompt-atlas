@@ -1197,3 +1197,36 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .mtLine #mtRate{padding-inline:2px}
  .mtLine #mtTime{font-size:10px}
 }
+
+/* 3D studies */
+.grid .card.Z .art,.list .card.Z .art{aspect-ratio:5/4}
+.vlStudy .colorSwitch{flex-wrap:wrap}
+.vlStudy .brandFiles a{font-size:13px;text-decoration:none}
+.vlStudy .brandFiles a:hover{text-decoration:underline}
+#vlFrame{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--fog);isolation:isolate}
+#vlFrame button,#vlFrame img,#vlPlates img{display:block;width:100%;height:auto}
+#vlFrame button{cursor:zoom-in}
+#vlFrame img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.vlDivider{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;box-shadow:0 0 4px #0006}
+.vlDivider:after{content:'↔';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:50%;background:white;color:#181817;width:40px;text-align:center;font:24px/40px system-ui;box-shadow:0 1px 5px #0003}
+#vlSplit{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#vlFrame:focus-within .vlDivider:after{outline:2px solid var(--ink)}
+.vlBar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px}
+.vlBar .colorSwitch{margin:0}
+.vlRig{margin-top:10px;border-block:1px solid var(--line);padding:12px 0}
+.vlRig summary{cursor:pointer;font-size:14px;line-height:1.65;font-weight:600;word-break:keep-all}
+.vlRig svg{display:block;width:100%;height:auto;margin:12px 0}
+.vlRig p,.vlRig code{display:block;font-size:13px;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
+.vlRig code{font:12px/1.65 var(--mono)}
+.vlRig i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin-right:6px;vertical-align:middle}
+#vlPlates,#vlNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#vlPlates button{display:block;align-self:start;min-width:0;text-align:left;font-size:14px;word-break:keep-all}
+#vlPlates img{margin-bottom:6px}
+.vlLab .colorSwitch{margin-top:16px}
+@media(max-width:680px){
+ .vlStudy .colorSwitch{gap:3px}
+ .vlStudy .colorSwitch button{padding:0 5px;font-size:12px;flex:auto}
+ #vlPlates,#vlNotes{gap:8px}
+ #vlNotes p,#vlPlates button{font-size:13px}
+ .vlStudy .brandFiles a{font-size:12px}
+}
