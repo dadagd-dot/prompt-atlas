@@ -953,3 +953,39 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .M .drawingControls .colorSwitch button{padding-inline:3px;font-size:12px}
  .mobFrame>span:last-child:not(.mobScreen){font-size:11px}
 }
+
+/* Icon studies */
+.N{--dot:#2656bc}
+.card.N .art,.grid .card.N .art,.list .card.N .art{aspect-ratio:1.6;box-shadow:0 0 0 1px #0001}
+.card.N .art>svg,#pictoVisual>svg:first-child{width:100%;height:auto}
+#zoom .pictoLarge svg{width:92vw;max-height:88dvh}
+.N .drawingControls .colorSwitch{flex-wrap:wrap}
+.N .webNotes section:last-child{grid-column:auto}
+#pictoHint,.pictoSide p,.pictoSide small{font-size:13px;line-height:1.6;color:var(--gray);word-break:keep-all}
+#pictoHint{margin:8px 0;min-height:3.2em}
+.pictoSide h4{font-size:15px;margin:14px 0 5px}
+.pictoSide h4:first-child{margin-top:0}
+.pictoSide small{font-weight:400;margin-left:6px}
+.pictoMetric{font-size:14px;color:#ae3608;text-align:left;min-height:34px}
+.pictoMetric:hover{text-decoration:underline}
+.pictoSizes,#pictoProof{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:5px;text-align:center}
+.pictoSizes span,#pictoProof>div{display:flex;align-items:center;flex-direction:column;justify-content:end;gap:9px}
+.pictoSizes code,#pictoInks code,#pictoProof small{font:12px var(--mono);color:var(--gray)}
+.pictoSide .webSwatches{grid-template-columns:repeat(auto-fit,minmax(66px,1fr));row-gap:7px}
+.pictoSide .webSwatches code{font-size:11px}
+.pictoSide .webSwatches i{height:26px}
+.pictoLab select{max-width:100%;font-size:15px;padding:8px 0}
+#pictoProof{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--fog);margin:14px 0}
+#pictoProof>div{background:white;justify-content:center;min-height:182px;position:relative;padding-bottom:22px}
+#pictoProof small{position:absolute;bottom:8px}
+.pictoLab>label{display:grid;grid-template-columns:68px 1fr 56px;font-size:14px;align-items:center;gap:10px;min-height:40px}
+.pictoLab output{text-align:right}
+.pictoLab input{accent-color:#234cbc;min-width:0;width:100%}
+#pictoInks{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+#pictoInks label{display:grid;gap:2px;width:70px}
+#pictoInks input{height:42px;background:none;cursor:pointer;border:0;padding:0}
+@media(max-width:600px){
+ .N .drawingControls .colorSwitch button{padding-inline:2px;font-size:12px}
+ .pictoSide .webSwatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pictoProof{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+}
