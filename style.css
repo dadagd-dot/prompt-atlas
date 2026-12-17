@@ -1075,3 +1075,24 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
 .slKorean button svg{width:15px}
 .slKorean button:hover{text-decoration:underline}
 @media(max-width:660px){.slKorean ol{grid-template-columns:1fr;gap:0}}
+
+/* Social media studies */
+.grid .card.U .art,.list .card.U .art{aspect-ratio:1}
+.card.U .art:hover>*{transform:none}
+#soDisplay{position:relative;display:block;width:100%;aspect-ratio:1;cursor:zoom-in}
+#soDisplay>svg{position:absolute;right:8px;bottom:8px;background:#161616bf;color:white;padding:5px;width:28px;height:28px;border-radius:4px}
+.U .webNotes section:last-child{grid-column:auto}
+.U .slKorean small{flex:none}
+.U .drawingControls .colorSwitch{flex-wrap:wrap}
+.U section button:hover{text-decoration:underline}
+.soRelated{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.soRelated h4{font-size:15px}
+.soRelated img{aspect-ratio:1;object-fit:contain;background:#f4f3f0}
+.soRelated button[aria-pressed=true]{cursor:default}
+.soLab .igCompareFig{aspect-ratio:1}
+@media(max-width:620px){
+ .U .drawingControls .colorSwitch,.soLab .colorSwitch{display:grid;grid-template-columns:1fr 1.3fr 1.7fr 1fr;gap:2px}
+ .U .drawingControls .colorSwitch button,.soLab .colorSwitch button{font-size:12px;padding-inline:0;min-height:36px}
+ .U .webSwatches code,.soLab .webSwatches code{font-size:11px}
+}
+.soRelated p{font-size:14px;line-height:1.55;word-break:keep-all;margin-top:12px}
