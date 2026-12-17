@@ -1096,3 +1096,41 @@ button.mobScreen:hover{outline:2px solid var(--ink);outline-offset:2px}
  .U .webSwatches code,.soLab .webSwatches code{font-size:11px}
 }
 .soRelated p{font-size:14px;line-height:1.55;word-break:keep-all;margin-top:12px}
+
+/* Advertising studies */
+.grid .card.Q .art,.list .card.Q .art{aspect-ratio:1}
+.card.Q .art:hover>*{transform:none}
+#cpDisplay{position:relative;display:block;width:100%;aspect-ratio:var(--frame);cursor:zoom-in}
+#cpDisplay>svg{position:absolute;right:8px;bottom:8px;background:#161616bf;color:white;padding:5px;width:28px;height:28px;border-radius:4px}
+.Q .drawingControls .colorSwitch{flex-wrap:wrap}
+.Q .slKorean small{flex:none}
+.Q section button:hover{text-decoration:underline}
+.Q .webNotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.Q .webNotes section:last-child{grid-column:auto}
+.Q .soRelated img{aspect-ratio:1.2}
+.cpLab .igCompareFig{aspect-ratio:1}
+.Q .cpWide{grid-template-columns:minmax(0,1fr);gap:12px}
+.cpWide #cpDisplay{aspect-ratio:clamp(2.4,var(--wide),4.7)}
+.cpWide .igSide{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.cpWide .soRelated{grid-column:2;grid-row:1 / 6;border:0;margin-top:0;padding-top:0}
+.cpWide .igSide .igChips{text-align:left}
+@media(max-width:720px){
+ .cpWide .igSide{display:block}
+ .cpWide .soRelated{margin-top:18px}
+ .Q .webNotes{grid-template-columns:1fr}
+ .Q .drawingControls .colorSwitch,.cpLab .colorSwitch{display:flex;flex-wrap:wrap;gap:4px}
+ .Q .drawingControls .colorSwitch button,.cpLab .colorSwitch button{font-size:12px;min-height:36px;padding-inline:6px}
+ .Q .webSwatches code,.cpLab .webSwatches code{font-size:11px}
+ #cpDisplay{aspect-ratio:max(.62,calc(var(--frame) - .14))}
+ .cpWide #cpDisplay{aspect-ratio:2.2}
+ .cpWide #cpDisplay>svg{width:20px;height:20px;padding:3px;bottom:2px;right:2px}
+}
+
+.Q .soRelated h4 button:hover{text-decoration:underline}
+.cpTrio .webSwatches{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
+@media(min-width:760px){
+ .cpTrio>div:first-child,.cpTrio #igResult{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+@media(max-width:759px){
+ .cpTrio>div:first-child,.cpTrio #igResult{grid-template-columns:1fr}
+}
