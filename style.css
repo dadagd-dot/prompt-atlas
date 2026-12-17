@@ -816,3 +816,43 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
 .posterStage>svg:last-child{bottom:50%;right:5px;transform:translateY(50%);opacity:0}
 .posterStage:is(:hover,:focus-visible)>svg:last-child{opacity:1}
 @media(hover:none){.posterStage>svg:last-child{opacity:.7;width:19px;height:19px;padding:3px}}
+
+/* Editorial reading table */
+.E{--dot:#286057}
+.card.E .art{aspect-ratio:1.95}
+.edPlate,.edOpen{display:flex;align-items:center;justify-content:center}
+.edPlate{width:100%;height:100%;padding:5% 4%;gap:4%;background:var(--paper);transition:transform .35s}
+.edOpen{flex:var(--spread);min-width:0;position:relative}
+.edPage{display:block;position:relative;aspect-ratio:var(--ratio);min-width:0;flex:var(--ratio);background:#fff}
+.edOpen,.edPlate>.edPage{box-shadow:0 1px 1px #211d1928,1px 4px 7px #211d1926,3px 9px 17px #211d191a}
+.edOpen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 46%,#1512081e 49.7%,#27190e33 50%,#fffffe12 50.2%,transparent 53%)}
+.edPage img,.edPage svg,#zoom .edPage img{position:absolute;inset:0;width:100%;height:100%}
+.edPlate button{cursor:zoom-in}
+.edPlate button:hover{outline:1px solid var(--ink);outline-offset:3px;z-index:1}
+#edVisual .edPlate{padding:3.5% 4%}
+#edLegend,.edNotes+small,#edResult small{display:block;font-size:13px;color:var(--gray);margin-top:9px}
+.edNotes,.edLab>div:first-child,#edResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.edNotes section{border-top:1px solid var(--line);padding-top:12px}
+.edNotes p{margin:3px 0 0}
+.edNotes+small{margin:15px 0 24px}
+.edLarge .edPage{width:min(91vw,calc(79dvh * var(--ratio)));margin:auto}
+.edLarge figcaption{text-align:center;color:white}
+.edLab{margin:20px 0}
+.edLab select{width:100%;font-size:14px}
+#edResult{align-items:start}
+#edResult small{grid-column:1/-1}
+#edResult .edPlate{height:auto}
+#edResult button:hover{text-decoration:underline}
+#filters:has(#edGallery){gap:9px}
+@media(max-width:680px){
+ .edNotes,.edLab>div:first-child,#edResult{grid-template-columns:1fr;gap:10px}
+ #edVisual .edPlate{flex-direction:column;gap:14px;padding:16px 4%}
+ #edVisual .edPlate>.edPage{width:47%;flex:auto}
+ #edVisual .edOpen{width:100%;flex:auto}
+ .edLab .colorSwitch,.E .drawingControls .colorSwitch{flex-wrap:wrap}
+ #filters:has(#edGallery) select{font-size:13px;padding:6px 3px}
+ #filters:has(#edGallery){gap:7px;font-size:13px}
+ .edLab .colorSwitch button{font-size:13px;padding:5px}
+ .edNotes p{font-size:14px}
+}
+.edLab .colorSwitch{margin:14px 0 0}
