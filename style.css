@@ -762,3 +762,57 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  #filters:has(#idGallery){gap:7px;font-size:13px}
  .idCanvas>svg:last-child{width:21px;height:21px;padding:4px;right:4px;bottom:4px}
 }
+
+/* Poster archive and applied studies */
+.R{--dot:#9b3a09}
+.posterStage,.card.R .art,.examplePic:has(.posterScan){display:flex;align-items:center;justify-content:center;background:#efefeb;container-type:size}
+.grid .card.R .art,.list .card.R .art,.posterStage{aspect-ratio:2/3}
+.card.R .art:hover{outline:2px solid var(--ink);outline-offset:2px}
+.card.R .art:hover>*{transform:none}
+.posterScan{display:block;position:relative;aspect-ratio:var(--rw)/var(--rh);width:min(100cqw,calc(100cqh * var(--rw) / var(--rh)));max-height:100%}
+.posterScan img,.posterOverlay{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.posterStudy{display:block;width:100%;height:100%}
+.posterPair{display:grid;grid-template-columns:1fr 1fr 1.26fr;gap:14px;align-items:start}
+.posterPair figcaption,#posterLegend{font-size:13px;margin:0 0 8px;color:var(--gray)}
+.posterSide{min-width:0;padding-left:6px}
+.posterNotes section{padding:8px 0 8px 10px;border-left:2px solid transparent}
+.posterNotes section.isOn{border-color:var(--ink);background:var(--fog)}
+.posterNotes p{font-size:14px;margin:3px 0 0;line-height:1.55}
+.posterPalette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:5px 0}
+.posterPalette button{display:block;text-align:left}
+.posterPalette i{display:block;height:34px;box-shadow:inset 0 0 0 1px #0001}
+.posterPalette code{font:11px var(--mono)}
+.posterPalette button:hover code{text-decoration:underline}
+.posterSide small{font-size:12px}
+.posterCredit{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--gray);gap:8px 20px;margin:16px 0 23px}
+.posterCredit b{color:var(--ink);font-size:14px}
+.posterCredit a{display:inline-block;margin-right:12px;text-decoration:underline;text-underline-offset:4px}
+.posterCredit a:hover{color:var(--orange)}
+.posterLarge{width:94vw;display:flex;align-items:center;flex-direction:column}
+#zoom .posterLarge .posterScan{width:min(91vw,calc(78dvh * var(--rw) / var(--rh)))}
+#zoom .posterScan img{width:100%;height:100%}
+.posterLarge figcaption{color:white;text-align:center;padding:0 14px}
+.posterLarge .posterStudy{height:78dvh;width:91vw}
+.posterLab>div:not(.brandFiles){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.posterLab select{display:block;width:100%;font-size:14px;margin-top:6px}
+.posterLab label{font-size:14px}
+#posterProof svg{height:auto;max-height:52vh}
+#filters:has(#posterGallery){gap:9px}
+@media(max-width:940px){
+ .posterPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .posterSide{grid-column:1/-1;padding:0}
+ .posterStage>svg:last-child{padding:3px;width:21px;height:21px;right:4px;bottom:4px}
+ .posterPair figcaption{font-size:12px}
+ .R .drawingControls .colorSwitch{flex-wrap:wrap}
+ .R .top h2{font-size:15px}
+ .R .top h2 button:first-of-type{margin-left:6px}
+}
+@media(max-width:440px){
+ #filters:has(#posterGallery) select{font-size:13px;padding:6px 3px}
+ #filters:has(#posterGallery){gap:7px;font-size:13px}
+ .posterPalette code{font-size:10px}
+}
+
+.posterStage>svg:last-child{bottom:50%;right:5px;transform:translateY(50%);opacity:0}
+.posterStage:is(:hover,:focus-visible)>svg:last-child{opacity:1}
+@media(hover:none){.posterStage>svg:last-child{opacity:.7;width:19px;height:19px;padding:3px}}
