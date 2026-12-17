@@ -856,3 +856,50 @@ dialog,.guide,.detail{width:100%;max-height:96dvh;border-radius:14px 14px 0 0;ma
  .edNotes p{font-size:14px}
 }
 .edLab .colorSwitch{margin:14px 0 0}
+
+/* Responsive web studies */
+.W{--dot:#0761b9}
+.W.card .art{aspect-ratio:1.93}
+.webPlate{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4621fr);width:100%;gap:2.5%;align-items:center;padding:4%;background:#e6e7e5;transition:transform .3s}
+.webScreen{position:relative;display:block;width:100%;aspect-ratio:var(--ratio);box-shadow:0 1px 2px #18181724,0 5px 14px #15171314;background:white;overflow:hidden}
+.webScreen img,.webScreen svg,#zoom .webScreen img{position:absolute;inset:0;width:100%;height:100%}
+#webVisual .webPlate{padding:2.5%}
+button.webScreen{cursor:zoom-in}
+button.webScreen:hover{outline:1px solid var(--ink);outline-offset:3px}
+.webSource{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:12px 0 18px;font-size:13px;color:var(--gray)}
+.webSource a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.webReadout,#webResult{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.webReadout section{border-top:1px solid var(--ink);padding-top:12px}
+.webReadout h4{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.webReadout small,.webType code,.webSwatches code{font:12px var(--mono);letter-spacing:0}
+.webType{font-size:13px;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:6px;min-height:30px;border-top:1px solid var(--line);padding:4px 0}
+.webType>span:first-child{border-left:4px solid #ed421b;padding-left:6px}
+.webType+.webType>span:first-child{border-left:4px dashed #095de6}
+.webType>span:nth-child(2){color:var(--gray)}
+.webSwatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:6px}
+.webSwatches button{display:block;text-align:left}
+.webSwatches i{display:flex;align-items:center;height:34px;padding-left:6px;box-shadow:inset 0 0 0 1px #0001}
+.webSwatches b{font:11px/16px var(--mono);background:#161616;color:white;border:1px solid white;width:18px;text-align:center;border-radius:50%}
+.webSwatches button:hover code{text-decoration:underline}
+.webCaveat{display:block;margin:10px 0 20px;font-size:12px;color:var(--gray)}
+.webNotes{margin:0 0 22px}
+.webNotes section:last-child{grid-column:1/-1}
+#zoom .webPixels{left:18px;right:auto;font-size:14px;padding:7px 12px;border-radius:4px;color:var(--ink)}
+.webPan{overflow:auto;max-height:75dvh;max-width:92vw;overscroll-behavior:contain}
+.webLarge .webScreen{width:min(92vw,calc(75dvh * var(--ratio)))}
+.webActual .webScreen{width:var(--actual)}
+#zoom .webLarge .webScreen img{width:100%;height:100%;max-height:none}
+.webLarge figcaption{text-align:center;color:white}
+#filters:has(#webGallery){gap:9px}
+#webResult{margin:16px 0}
+#webResult button:hover{text-decoration:underline}
+@media(max-width:700px){
+ .webReadout,#webResult{grid-template-columns:1fr;gap:15px}
+ #webVisual .webPlate{grid-template-columns:1fr;gap:14px;padding:4%}
+ #webVisual .webScreen:last-child{width:54%;justify-self:center}
+ .webType{font-size:12px}
+ .webType code,.webSwatches code{font-size:11px}
+ #filters:has(#webGallery) select{font-size:13px;padding:6px 3px}
+ #filters:has(#webGallery){gap:7px;font-size:13px}
+ .W .drawingControls .colorSwitch{flex-wrap:wrap}
+}
