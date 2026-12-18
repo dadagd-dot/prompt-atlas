@@ -1802,3 +1802,55 @@ button.stScreen{cursor:zoom-in}
  .pmLab .ptAdjust select,.PM .ptAdjust select{font-size:13px;padding:5px 22px 5px 6px}
  #pmPair p,#pmPair .pmLink{font-size:13px}
 }
+
+/* Texture reference sheets */
+.grid .card.TX .art,.list .card.TX .art{aspect-ratio:5/4}
+.txPhotos{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:10px}
+.txPhotos.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+.txPhotos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.card.TX .txPhotos{height:100%;gap:2px}
+.card.TX .txPhotos img{height:100%;min-height:0}
+.txStudy{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
+#txBoard .txPhotos:not(.both){max-width:492px;margin:auto}
+#txBoard button{display:block;text-align:left;cursor:zoom-in}
+#txBoard img{border-radius:4px}
+#txBoard button span{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:8px 0}
+#txBoard svg{width:16px}
+.txStudy small,.txOptions small{display:block;color:var(--gray);font-size:13px;line-height:1.6;margin:7px 0}
+.txStudy .brandFiles a{font-size:13px;min-height:34px;display:inline-flex;align-items:center}
+.txStudy .brandFiles a:hover{text-decoration:underline}
+.txPalette{border-top:1px solid var(--line);margin-top:13px;padding-top:16px}
+.txPalette h4,.txOptions h4{font-size:15px;margin-bottom:10px}
+.TX .webSwatches,.txLab .webSwatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.TX .webSwatches i{height:42px}
+.TX .webSwatches code,.txLab .webSwatches code{font-size:11px}
+.txLab .webSwatches i{height:32px}
+.txField{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:16px 0}
+.txField input{font-weight:400;flex:1;min-width:0;font-size:16px;border:1px solid #ccc;border-radius:5px;padding:8px 10px}
+#txReset{font-size:14px;text-decoration:underline;padding:5px 0}
+.txLab{margin-top:18px}
+.txLab .brandFiles button:disabled{opacity:.45}
+#txStatus{font-size:13px}
+#txPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#txPair button[data-action=detail]{display:block;width:100%;text-align:left}
+#txPair b{display:block;margin-top:9px}
+#txPair p{font-size:14px;margin:10px 0;line-height:1.65}
+#txPair .txPhotos.both{gap:4px}
+.TX .colorSwitch,.txLab .colorSwitch{flex-wrap:wrap}
+@media(max-width:950px){
+ .txStudy{grid-template-columns:minmax(0,1fr);gap:12px}
+ .txStudy .mtNotes section:first-child{border-top:1px solid var(--line);padding-top:12px}
+}
+@media(max-width:650px){
+ .TX .webSwatches{gap:3px}
+ .TX .webSwatches code{font-size:10px}
+ .txLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
+ #txPair{gap:9px}
+ #txPair p,#txPair b,#txPair .pmLink{font-size:13px}
+ #txPair .txPhotos.both{grid-template-columns:1fr}
+ #txBoard button span{font-size:13px}
+ .TX .colorSwitch,.txLab .colorSwitch{gap:4px}
+ .TX .colorSwitch button,.txLab .colorSwitch button{font-size:13px;padding:0 8px}
+ #filters:has(#textureGallery){gap:8px}
+ #filters:has(#textureGallery) select{font-size:13px;padding:6px}
+}
