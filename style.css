@@ -1358,3 +1358,41 @@ button.stScreen{cursor:zoom-in}
  #wtPair{gap:8px}
  #wtPair p{font-size:13px}
 }
+
+/* Frame-by-frame animation studies */
+.grid .card.AN .art,.list .card.AN .art,.anScreen{aspect-ratio:16/9}
+.card.AN .art:hover>*{transform:none}
+.anFrame,.anScreen{display:block;width:100%;height:auto;overflow:hidden}
+.anStudio{min-width:0}
+.anStudio .colorSwitch,.anLab .colorSwitch{flex-wrap:wrap;margin:0 0 12px}
+.anStudio .colorSwitch button,.anLab .colorSwitch button{padding:0 9px;font-size:13px}
+#anTime{margin-left:auto;font:12px var(--mono)}
+#anSeek{width:100%;margin:4px 0 0;display:block;height:24px;padding:0;accent-color:var(--ink);cursor:pointer}
+[data-action=anLoop][aria-pressed=true]{color:white;background:var(--ink)}
+.anTrack{margin:0 9px;height:19px;position:relative;background:linear-gradient(transparent 9px,var(--line) 9px 10px,transparent 10px)}
+.anTrack::after{content:"";position:absolute;top:1px;bottom:1px;left:var(--pos);width:2px;background:#fa492d;pointer-events:none}
+.anTrack button{position:absolute;top:0;transform:translateX(-50%);width:18px;height:20px}
+.anTrack button::before{display:block;margin:auto;content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--ink)}
+.anTrack button:is(:hover,[aria-pressed=true])::before{background:#fa492d}
+.anKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.anKeys button{display:block;min-width:0;align-self:start;text-align:left;font-size:12px;line-height:1.5;word-break:keep-all}
+.anKeys b{display:block;margin:6px 0 1px;font:12px var(--mono)}
+.anKeys button:is([aria-pressed=true],:hover) .anFrame{outline:2px solid #fa492d}
+.anKeys button[aria-pressed=true] b{color:#c63517}
+.AN .mtNotes .webSwatches,.anLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.AN .webSwatches code,.anLab .webSwatches code{font-size:11px}
+#anPair,#anNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#anPair [data-action=detail]{font-size:14px;margin:6px 0;text-align:left}
+#anTracks{margin-bottom:14px}
+@media(max-width:540px){
+ .anKeys{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+ .anStudio .colorSwitch button,.anLab .colorSwitch button{padding:0 6px;font-size:12px}
+ .anStudio .mtLine>*,.anLab .mtLine>*{font-size:12px;min-width:0;padding:4px 6px}
+ .anStudio .mtLine,.anLab .mtLine{gap:4px}
+ .anStudio .mtOptions>*{padding:4px 6px;font-size:12px}
+ #anPair,#anNotes{gap:8px}
+ #anNotes p{font-size:13px}
+}
+
+.anLab #anSpeed{width:auto}
+.anLab>div:first-child{margin-bottom:12px}
