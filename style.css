@@ -1689,3 +1689,56 @@ button.stScreen{cursor:zoom-in}
 .analogStudio [hidden]{display:none}
 .analogStudio .mtOptions a{margin-right:12px}
 #analogPhotoFile[hidden],#analogDiagramFiles[hidden]{display:none}
+
+/* Japanese studies */
+.grid .card.JP .art,.list .card.JP .art{aspect-ratio:5/4}
+.japanesePlate{display:block;width:100%;height:auto}
+.card.JP .art:hover>.japanesePlate{transform:none}
+.japaneseStudio{scroll-margin-top:72px;min-width:0}
+.japaneseStudio .colorSwitch,.japaneseLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.japaneseStudio .colorSwitch button,.japaneseLab .colorSwitch button{font-size:13px;padding:0 9px}
+.JP .mtNotes .webSwatches,.japaneseLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.JP .webSwatches i,.japaneseLab .webSwatches i{height:31px}
+.JP .webSwatches code,.japaneseLab .webSwatches code{font-size:11px}
+#japanesePair,#japaneseNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#japanesePair button{display:block;text-align:left;font-size:14px}
+#japanesePair .japanesePlate{margin-bottom:6px}
+.japaneseLab>div:first-child,#japanesePair{margin-bottom:14px}
+@media(max-width:540px){
+ .japaneseStudio .colorSwitch,.japaneseLab .colorSwitch{gap:4px}
+ .japaneseStudio .colorSwitch button,.japaneseLab .colorSwitch button{font-size:12px;padding:0 6px}
+ #japaneseNotes p{font-size:13px}
+}
+
+.japanesePlate{aspect-ratio:5/4}
+.japaneseSource{display:inline-block;margin:18px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#japaneseBoard img{width:100%;height:auto}
+
+.japaneseField{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;margin:14px 0 10px}
+.japaneseField input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);font-size:16px;font-weight:400}
+.japaneseField input::placeholder{color:var(--gray)}
+.japaneseField input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.japaneseSource{line-height:1.65}
+@media(max-width:540px){
+ .japaneseField{font-size:13px}
+ #japanesePair,#japaneseNotes{gap:8px}
+}
+
+
+.movementNotes{margin:24px 0 14px;padding:18px 0;border-top:1px solid var(--line)}
+.movementNotes h4{margin-top:14px;font-size:15px}
+.movementNotes .webSwatches{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.movementNotes .webSwatches code{font-size:11px}
+.movementNotes .webSwatches i{height:37px}
+.movementLab{margin:20px 0 36px}
+.movementLab>div:not(.brandFiles){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.movementLab select{min-width:0;width:100%;font-size:14px}
+#movementPair img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:10px}
+#movementPair button{display:block;width:100%;text-align:left;line-height:1.4}
+#movementPair small{display:block;margin-top:8px;color:var(--gray)}
+#movementPair p{font-size:14px;line-height:1.65;margin-top:10px}
+#movementPair p:last-child{color:#535755;font-size:13px}
+#movementDiff{padding:14px 0;border-block:1px solid var(--line)}
+.movementLab .brandFiles button:disabled{opacity:.45}
+.grid .card.H .art,.list .card.H .art{aspect-ratio:5/4}
+.card.H .art>img[src^="movements/"]{object-fit:contain}

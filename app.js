@@ -17,7 +17,7 @@ const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="current
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const {items,guide}=atlas
-const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',KR:'한국적 감성',VR:'빈티지·레트로 감성',DG:'디지털 감성',AG:'아날로그 감성',LP:'로우폴리 디자인',IS:'아이소메트릭 디자인',PX:'픽셀 아트 디자인',GM:'게임 디자인',AN:'애니메이션 디자인',X:'웹툰 디자인',O:'이모티콘 디자인',Y:'캐릭터 디자인',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const cats={A:'전체',L:'촬영·조명',C:'컬러 배색',JP:'일본적 감성',KR:'한국적 감성',VR:'빈티지·레트로 감성',DG:'디지털 감성',AG:'아날로그 감성',LP:'로우폴리 디자인',IS:'아이소메트릭 디자인',PX:'픽셀 아트 디자인',GM:'게임 디자인',AN:'애니메이션 디자인',X:'웹툰 디자인',O:'이모티콘 디자인',Y:'캐릭터 디자인',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
 const inCategory=(a,k)=>k==='A'||(k==='I'?artIDs.has(a.id):k==='T'?typeMap.has(a.id):a.cat===k)
 const index = new Map(items.map(a=>[a.id,a]))
 const get = id=>index.get(id)
@@ -25,7 +25,7 @@ const code = id=>id.replace(/\d+$/,n=>n.padStart(3,'0'))
 const clean = s=>s.normalize('NFC').toLowerCase().replace(/[\s·_\-/]/g,'')
 for(const a of items){
  a.cat=a.id.replace(/\d+$/,'')
- a.search=clean([a.id,code(a.id),a.name,a.en,cats[a.cat],a.group,typeMap.has(a.id)?'타이포그래피 typography':'',artIDs.has(a.id)?'일러스트 회화 illustration painting':'',a.tags,a.mix,a.desc,a.prompt,a.use,a.short,a.how,a.base,a.bands].join(' '))
+ a.search=clean([a.id,code(a.id),a.name,a.en,cats[a.cat],a.group,a.period,typeMap.has(a.id)?'타이포그래피 typography':'',artIDs.has(a.id)?'일러스트 회화 illustration painting':'',a.tags,a.mix,a.desc,a.prompt,a.use,a.short,a.how,a.base,a.bands].join(' '))
 }
 function read(key,fallback) {
  try{return JSON.parse(localStorage.getItem('pa.'+key))??fallback}catch{return fallback}
@@ -98,6 +98,7 @@ function feature(){
   <div class="actions">${button('copy',a.id,'추천 프롬프트 복사',icon('copy')+'프롬프트 복사','white')}${button('detail',a.id,'추천 자세히 보기','자세히 보기'+icon('arrow'),'outline')}</div>`
 }
 function media(a,alt=a.name,load='lazy'){
+ if(a.cat==='JP')return japaneseArt.frame(a)
  if(a.cat==='KR')return koreanArt.frame(a)
  if(a.cat==='VR')return retroArt.frame(a)
  if(a.cat==='DG')return digitalArt.frame(a)
@@ -130,6 +131,7 @@ function media(a,alt=a.name,load='lazy'){
  return `<span class="crop ${a.id==='L3'?'medium':''}" style="--rows:${a.rows};--x:${a.pos.startsWith('100')?50:0}%;--y:${parseFloat(a.pos.split(' ')[1])*(a.rows-1)/a.rows}%">${img}</span>`
 }
 function cardArt(a){
+ if(a.cat==='JP'&&cat==='JP')return japaneseArt.frame(a,japaneseGallery)
  if(a.cat==='KR'&&cat==='KR')return koreanArt.frame(a,koreanGallery)
  if(a.cat==='VR'&&cat==='VR')return retroArt.frame(a,retroGallery)
  if(a.cat==='DG'&&cat==='DG')return digitalArt.frame(a,digitalGallery)
@@ -164,7 +166,7 @@ function card(a){
  <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${cardArt(a)}</button>
  ${a.cat==='C'?colorStrip(a):''}
  <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
- <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['KR','VR','DG','AG','LP','IS','PX','GM','AN','X','O','Y','Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.site):''}</small></div>
+ <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['JP','KR','VR','DG','AG','LP','IS','PX','GM','AN','X','O','Y','Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.site):''}</small></div>
  <div class="quick">${copyBtn(a)}${saveBtn(a)}${addBtn(a)}</div>
  <p>${esc(a.desc)}</p></article>`
 }
@@ -173,26 +175,29 @@ const campaignTerms={인쇄:0,인쇄광고:0,print:0,배너:1,디지털배너:1,
 function matches(a,terms){
  if(a.cat==='Q'&&terms.some(t=>Object.hasOwn(campaignTerms,t)&&campaignTerms[t]!==a.format))return false
  if(a.cat==='U'&&terms.some(t=>Object.hasOwn(socialTerms,t)&&socialTerms[t]!==a.format))return false
- return terms.every(t=>/^\d+$/.test(t)?(a.cat==='KR'&&t.length===4&&a.org.includes(t))||(a.cat==='VR'&&/^19[5-9]\d$/.test(t)&&(a.group.startsWith(t)||a.org.includes(t)))||Number(a.id.slice(a.cat.length))===Number(t)||(['C','R','V','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR'].includes(a.cat)&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
+ return terms.every(t=>/^\d+$/.test(t)?(a.cat==='JP'&&t.length===4&&a.org.includes(t))||(a.cat==='H'&&((t.length===4&&a.search.includes(t))||(t.length===6&&a.colors?.includes('#'+t))))||(a.cat==='KR'&&t.length===4&&a.org.includes(t))||(a.cat==='VR'&&/^19[5-9]\d$/.test(t)&&(a.group.startsWith(t)||a.org.includes(t)))||Number(a.id.slice(a.cat.length))===Number(t)||(['C','R','V','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR','JP'].includes(a.cat)&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
 }
 function render(reset=true){
- if(reset)limit=['KR','VR'].includes(cat)?40:32
+ if(reset)limit=['JP','KR','VR','H'].includes(cat)?40:32
  const terms=query.value.trim().split(/\s+/).map(clean)
  const pool=(onlySaved?[...saved].reverse().map(get):cat==='A'?order:cat==='I'?indexedArt:items).filter(a=>matches(a,terms))
  $('#cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-action="cat" data-id="${k}" aria-pressed="${cat===k}">${v}<sup>${k==='A'?pool.length:pool.filter(a=>inCategory(a,k)).length}</sup></button>`).join('')
  results=pool.filter(a=>inCategory(a,cat))
+ if(cat==='H'&&!onlySaved)results.sort((a,b)=>movementOrder.indexOf(a.id)-movementOrder.indexOf(b.id))
  if(cat==='T'){
   results=results.map(a=>typeMap.get(a.id))
   if(!onlySaved)results.sort((a,b)=>typeOrder.get(a.id)-typeOrder.get(b.id))
  }
- if(group)results=results.filter(a=>a.group===group)
+ if(group)results=results.filter(a=>cat==='H'?a.period===group:a.group===group)
  syncCategories()
  revealTab($('#cats'),$('#cats [aria-pressed=true]'))
- const groups=Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
- $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='KR'?koreanPicker():cat==='VR'?retroPicker():cat==='DG'?digitalPicker():cat==='AG'?analogPicker():cat==='LP'?polyPicker():cat==='IS'?isoPicker():cat==='PX'?pixelPicker():cat==='GM'?gamePicker():cat==='AN'?animPicker():cat==='X'?toonPicker():cat==='O'?stickerPicker():cat==='Y'?characterPicker():cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
+ const groups=cat==='H'?movementSets:Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
+ $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='JP'?japanesePicker():cat==='KR'?koreanPicker():cat==='VR'?retroPicker():cat==='DG'?digitalPicker():cat==='AG'?analogPicker():cat==='LP'?polyPicker():cat==='IS'?isoPicker():cat==='PX'?pixelPicker():cat==='GM'?gamePicker():cat==='AN'?animPicker():cat==='X'?toonPicker():cat==='O'?stickerPicker():cat==='Y'?characterPicker():cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
  const intro=$('#artIntro')
- intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR'].includes(cat)||onlySaved||!!query.value
- if(!intro.hidden&&cat==='KR'){
+ intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR','JP','H'].includes(cat)||onlySaved||!!query.value
+ if(!intro.hidden&&cat==='H'){intro.innerHTML=movementIntro()}else if(!intro.hidden&&cat==='JP'){
+  intro.innerHTML=japaneseIntro()
+ }else if(!intro.hidden&&cat==='KR'){
   intro.innerHTML=koreanIntro()
  }else if(!intro.hidden&&cat==='VR'){
   intro.innerHTML=retroIntro()
@@ -254,6 +259,7 @@ function render(reset=true){
   const study=studies.find(s=>s.group===group)
   intro.innerHTML='<div><strong>'+(study?study.focus:group||'같은 소재, 다른 기법')+'</strong><p>'+(study?study.compare:group?'도판을 열고 관련 기법 네 가지를 비교해 보세요.':'새 도판 16점과 그래픽 효과 도감의 관련 항목 48개를 함께 살펴보세요.')+'</p></div>'+button('guide','art','일러스트·회화 비교 가이드','기법 비교 '+icon('arrow'))
  }
+ if($('#japaneseGallery'))$('#japaneseGallery').onchange=e=>{japaneseGallery=e.target.value;render(false);$('#japaneseGallery').focus()}
  if($('#koreanGallery'))$('#koreanGallery').onchange=e=>{koreanGallery=e.target.value;render(false);$('#koreanGallery').focus()}
  if($('#retroGallery'))$('#retroGallery').onchange=e=>{retroGallery=e.target.value;render(false);$('#retroGallery').focus()}
  if($('#digitalGallery'))$('#digitalGallery').onchange=e=>{digitalGallery=e.target.value;render(false);$('#digitalGallery').focus()}
@@ -291,7 +297,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean','#japanese','#history'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';render()
 }
 function show(body,title,cl=''){
@@ -330,6 +336,7 @@ function detail(a,sequence){
  if(sequence)detailList=sequence
  const i=detailList.indexOf(a)
  const heading=`<span class="serial">${code(a.id)}</span>　${cats[a.cat]}${i>=0&&detailList.length>1?button('back','','이전 항목',icon('left'),'icon')+button('forward','','다음 항목',icon('right'),'icon'):''}`
+ if(a.cat==='JP')return japaneseDetail(a,heading)
  if(a.cat==='KR')return koreanDetail(a,heading)
  if(a.cat==='VR')return retroDetail(a,heading)
  if(a.cat==='DG')return digitalDetail(a,heading)
@@ -365,7 +372,7 @@ function detail(a,sequence){
  if(a.base)extra=notes([[a.base[0]+' · '+a.base[1],a.base[2]]],true)
  if(a.short)extra=notes([['원문 지시문',code(a.id).slice(1)+' '+a.name+' ('+a.en+') — '+a.short]],true)
  const detailText=`<div class="detailBody"><div class="visual">${pair}
- ${a.cat==='H'?'<small>응용 예시 · AI 생성 이미지</small>':a.group==='광원 종류'?'<small>제품 촬영 스튜디오 · 공통 예시</small>':'' }
+ ${a.cat==='H'?(a.anchor?'<small>응용 예시 · AI 생성 이미지</small>':'<small>조형 원리를 해석한 창작 도판</small>'):a.group==='광원 종류'?'<small>제품 촬영 스튜디오 · 공통 예시</small>':'' }
  ${related?`<div class="related"><h4>${related.title}</h4>${artThumbnails(related,a.id)}<small>AI 생성 비교 도판 · 그림을 눌러 기법 전환</small></div>`:''}
  ${a.diagram?`<figure class="plan"><img src="${a.diagram}" alt="${a.label}"><figcaption>${esc(a.legend||a.label)}</figcaption></figure>`:''}
  ${a.cat==='G'&&Number(a.id.slice(1))<=120&&a.group!=='빛깔의 전이'?`<details><summary>효과 적용 전 원화</summary><img src="${guide.original}" alt="석고상 원화"></details>`:''}
@@ -377,7 +384,7 @@ function detail(a,sequence){
  <div class="prompt"><label for="prompt">제작 프롬프트</label>${a.mix?'<span class="added">응용 예문</span>':''}<textarea id="prompt" rows="5">${esc(a.prompt)}</textarea>
  <div class="actions">${button('edited',a.id,'편집한 프롬프트 복사',icon('copy')+'프롬프트 복사','solid')}${addBtn(a,true)}</div></div>
  ${a.use||a.how?notes([[a.use||'적용 방법',a.how||'']]):''}${extra}
- ${a.bands?historyInfo(a):''}
+ ${a.cat==='H'?movementNotes(a):''}${a.bands?historyInfo(a):''}
  ${a.fix?notes([['결과 수정 프롬프트',a.fix]],true):''}
  ${related?notes([['기법 비교',related.text]]):''}
  ${a.tip&&!a.fix?'<div class="note"><h4>도판 읽기</h4><p>'+esc(a.tip)+'</p></div>':''}
@@ -385,7 +392,7 @@ function detail(a,sequence){
  </div></div>`
  show(detailText,heading,'detail '+a.cat)
 }
-const chapters={recipes:'실전 예문',korean:'한국적 감성 비교',retro:'빈티지·레트로 감성 비교',digital:'디지털 감성 비교',analog:'아날로그 감성 비교',lowpoly:'로우폴리 비교',isometric:'아이소메트릭 비교',pixel:'픽셀 아트 비교',game:'게임 비교',animation:'애니메이션 비교',webtoon:'웹툰 비교',emoticon:'이모티콘 비교',character:'캐릭터 비교',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 읽기',principle:'원리 적용',docs:'도판과 출처'}
+const chapters={recipes:'실전 예문',japanese:'일본적 감성 비교',korean:'한국적 감성 비교',retro:'빈티지·레트로 감성 비교',digital:'디지털 감성 비교',analog:'아날로그 감성 비교',lowpoly:'로우폴리 비교',isometric:'아이소메트릭 비교',pixel:'픽셀 아트 비교',game:'게임 비교',animation:'애니메이션 비교',webtoon:'웹툰 비교',emoticon:'이모티콘 비교',character:'캐릭터 비교',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 비교와 연구',principle:'원리 적용',docs:'도판과 출처'}
 function examples(arr){
  return arr.map(([name,desc,ref,pic])=>`<section class="example">
  ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
@@ -396,6 +403,7 @@ function openGuide(tab='recipes',start){
  guideTab=tab
  const nav=Object.entries(chapters).map(([k,v])=>button('guide',k,v,v,k===tab?'active':'')).join('')
  let content=''
+ if(tab==='japanese')content=japaneseGuide(start)
  if(tab==='korean')content=koreanGuide(start)
  if(tab==='retro')content=retroGuide(start)
  if(tab==='digital')content=digitalGuide(start)
@@ -429,16 +437,18 @@ function openGuide(tab='recipes',start){
  if(tab==='recipes')content='<p>도판의 복사 아이콘을 누르면 제작 문장을 바로 복사할 수 있습니다. 책갈피는 저장함에, + 버튼은 프롬프트 조합에 담습니다. 저장한 내용은 이 브라우저에서만 유지됩니다.</p><p>장면과 피사체를 정하고 원하는 샷과 빛을 더하세요. 문장을 복사한 뒤 작업에 맞게 대상과 비율을 바꿔보세요.</p><h3>촬영과 조명</h3>'+examples(guide.light)+'<h3>그래픽 효과 조합</h3>'+examples(guide.briefs)+'<h3>결과를 보고 다시 요청하기</h3>'+notes(guide.edit,true)
  if(tab==='compare')content='<p>각 도판을 누르면 해당 기법의 설명과 프롬프트가 열립니다. 다른 도판과 나란히 보고 싶다면 조합에 담으세요.</p>'+examples(guide.compare)+'<h3>제작 메모</h3>'+notes(guide.notes)
  if(tab==='light')content=notes(guide.start,true)+'<h3>화면 비율</h3><div class="sizes">'+guide.ratios.map(([ratio,desc])=>'<figure><b style="aspect-ratio:'+ratio.replace(':','/')+'"></b>'+ratio+'<figcaption>'+desc+'</figcaption></figure>').join('')+'</div><h3>광원 크기와 거리</h3><p>같은 크기의 조명을 옮기고 제품 밝기를 다시 맞춘 예시입니다.</p><div class="pair">'+guide.distance.map(([src,title,desc])=>'<figure><img src="'+src+'" alt="'+title+'"><figcaption>'+title+' '+desc+'</figcaption></figure>').join('')+'</div><h3>촬영 팁과 지시문</h3>'+notes(guide.tips,true)
- if(tab==='history')content='<p>'+esc(guide.historyIntro)+'</p><h3>시대별 흐름 · 원본 PDF 쪽수 기준</h3>'+notes(guide.historyoverview)+'<h3>사조별 비교 연구</h3><p>'+esc(guide.historyCompareIntro)+'</p>'+notes(guide.historycompare)+'<h3>자료와 범위</h3>'+notes(guide.historymethod)
+ if(tab==='history')content=movementGuide(start)+'<p>'+esc(guide.historyIntro)+'</p><h3>시대별 흐름 · 원본 PDF 쪽수 기준</h3>'+notes(guide.historyoverview)+'<h3>사조별 비교 연구</h3><p>'+esc(guide.historyCompareIntro)+'</p>'+notes(guide.historycompare)+'<h3>자료와 범위</h3>'+notes(guide.historymethod)
  if(tab==='principle')content=`<p>${esc(guide.principleIntro)}</p><h3>빛의 주름 · 포스터 두 가지로 비교하기</h3><div class="pair">${guide.case.map((src,i)=>`<img src="${src}" alt="포스터 ${i?'B':'A'}">`).join('')}</div>${guide.caseText.map(t=>'<p>'+esc(t)+'</p>').join('')}${notes([['제작 프롬프트','전시 포스터 두 안을 나란히 만들어줘. 푸른 바탕 위에 흰 타원을 조금씩 다르게 반복해 접힌 면을 표현해줘. A는 중앙축에 제목과 장소를 같은 비중으로, B는 영문 제목 FOLD를 크게 두고 한글 전시명 ‘빛의 주름’을 바로 아래 붙여줘.']],true)}`
  if(tab==='principle')content+='<h3>시안을 검토하는 순서</h3>'+notes(guide.review)
  if(tab==='docs'){
   content='<p>그래픽 효과 144판과 216판에 공통으로 수록된 144개 항목은 하나로 묶었습니다. 사조와 원리의 제작 프롬프트는 도판의 해설을 바탕으로 새로 작성했습니다. 레이아웃 시안은 도감의 사진과 일러스트를 재구성한 예시입니다.</p>'
-  content+='<h3>도판과 참고 자료</h3><p>사조별 작품 출처는 각 항목의 대표 작품 분석에서 확인하세요. 일러스트·회화 비교 도판, 사조의 응용 예시와 촬영 도판은 AI 생성 이미지입니다.</p>'
+  content+='<h3>도판과 참고 자료</h3><p>사조별 출처는 대표 작품 분석이나 ‘사례에서 볼 점’에서 확인하세요. 일러스트·회화 비교 도판, 원본 사조 16편의 응용 예시와 촬영 도판은 AI 생성 이미지입니다.</p>'
   for(const [k,v] of Object.entries(guide.refs))content+='<h4>'+cats[k]+'</h4><div class="links">'+links(v)+'</div>'
  }
  show(`<nav class="chapters">${nav}</nav><div class="reading">${content}</div>`,'활용 가이드','guide')
  if(tab==='layout')renderTracks()
+ if(tab==='history')movementCompare()
+ if(tab==='japanese')japaneseCompare()
  if(tab==='korean')koreanCompare()
  if(tab==='retro')retroCompare()
  if(tab==='digital')digitalCompare()
@@ -504,7 +514,9 @@ function toggle(set,id){
 }
 panel.addEventListener('input',e=>{
  const el=e.target
- if(el.id==='digitalTitle'||el.id==='retroTitle'||el.id==='koreanTitle')return
+ if(el.id==='digitalTitle'||el.id==='retroTitle'||el.id==='koreanTitle'||el.id==='japaneseTitle')return
+ if(el.matches('#movement1,#movement2')){movementCompare();return}
+ if(el.matches('#japanesePick1,#japanesePick2')){japaneseCompare();return}
  if(el.matches('#koreanPick1,#koreanPick2')){koreanCompare();return}
  if(el.matches('#retroPick1,#retroPick2')){retroCompare();return}
  if(el.matches('#digitalPick1,#digitalPick2')){digitalCompare();return}
@@ -551,6 +563,8 @@ function navigate(step){
 function action(b){
  const key=b.dataset.action,id=b.dataset.id,a=inView(id)
  switch(key){
+ case 'japaneseView':case 'japaneseSave':case 'japaneseColors':case 'japaneseAnalysis':case 'japaneseCompare':case 'japaneseMode':case 'japaneseCopy':
+  japaneseAction(key,id,b);break
  case 'koreanView':case 'koreanSave':case 'koreanColors':case 'koreanAnalysis':case 'koreanCompare':case 'koreanMode':case 'koreanCopy':
   koreanAction(key,id,b);break
  case 'retroView':case 'retroSave':case 'retroColors':case 'retroAnalysis':case 'retroCompare':case 'retroMode':case 'retroCopy':
@@ -612,7 +626,7 @@ function action(b){
  case 'resetLab':openGuide('type');break
  case 'script':chooseScript(id,b);break
  case 'cat':
-  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='KR'?'#korean':id==='VR'?'#retro':id==='DG'?'#digital':id==='AG'?'#analog':id==='LP'?'#lowpoly':id==='IS'?'#isometric':id==='PX'?'#pixel':id==='GM'?'#game':id==='AN'?'#animation':id==='X'?'#webtoon':id==='O'?'#emoticon':id==='Y'?'#character':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
+  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='H'?'#history':id==='JP'?'#japanese':id==='KR'?'#korean':id==='VR'?'#retro':id==='DG'?'#digital':id==='AG'?'#analog':id==='LP'?'#lowpoly':id==='IS'?'#isometric':id==='PX'?'#pixel':id==='GM'?'#game':id==='AN'?'#animation':id==='X'?'#webtoon':id==='O'?'#emoticon':id==='Y'?'#character':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
   cat=id;group='';render()
   $('#cats [aria-pressed=true]').focus({preventScroll:true})
   revealTab($('#cats'),$('#cats [aria-pressed=true]'))
@@ -630,7 +644,7 @@ function action(b){
  case 'openType':detail(typeMap.get(id),typeLibrary);break
  case 'detail':{
   const fromGuide=panel.open&&panel.classList.contains('guide')
-  const list=b.closest('.koreanLab')?[...new Set(koreanPair)]:b.closest('.retroLab')?[...new Set(retroPair)]:b.closest('.digitalLab')?[...new Set(digitalPair)]:b.closest('.analogLab')?[...new Set(analogPair)]:b.closest('.polyLab')?[...new Set(polyPair)]:b.closest('.isoLab')?[...new Set(isoPair)]:b.closest('.pxLab')?[...new Set(pixelPair)]:b.closest('.gmLab')?[...new Set(gamePair)]:b.closest('.anLab')?[...new Set(animPair)]:b.closest('.wtLab')?[...new Set(toonPair)]:b.closest('.stLab')?[...new Set(stickerPair)]:b.closest('.chLab')?[...new Set(characterPair)]:b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
+  const list=b.closest('.movementLab')?[...new Set(movementPair)]:b.closest('.japaneseLab')?[...new Set(japanesePair)]:b.closest('.koreanLab')?[...new Set(koreanPair)]:b.closest('.retroLab')?[...new Set(retroPair)]:b.closest('.digitalLab')?[...new Set(digitalPair)]:b.closest('.analogLab')?[...new Set(analogPair)]:b.closest('.polyLab')?[...new Set(polyPair)]:b.closest('.isoLab')?[...new Set(isoPair)]:b.closest('.pxLab')?[...new Set(pixelPair)]:b.closest('.gmLab')?[...new Set(gamePair)]:b.closest('.anLab')?[...new Set(animPair)]:b.closest('.wtLab')?[...new Set(toonPair)]:b.closest('.stLab')?[...new Set(stickerPair)]:b.closest('.chLab')?[...new Set(characterPair)]:b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
   if(fromGuide)guideScroll=panel.scrollTop
   else guideTab=null
   detail(a,list)
@@ -652,6 +666,8 @@ function action(b){
   break
  case 'mix':mixer();break
  case 'finish':copy($('#combined').value);break
+ case 'compareH':openGuide('history',id);break
+ case 'compareHCopy':movementCopy();break
  case 'guide':openGuide(id||'recipes');break
  case 'close':
   if(panel.classList.contains('detail')&&guideTab){openGuide(guideTab);panel.scrollTop=guideScroll}
@@ -683,7 +699,7 @@ document.addEventListener('keydown',e=>{
 })
 query.addEventListener('input',()=>{group='';render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR','#japanese':'JP','#history':'H'}[location.hash]
  if(!target)return
  cat=target;onlySaved=false;group='';query.value=''
  render()
