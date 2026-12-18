@@ -1,27 +1,6 @@
 'use strict'
 // Keep wheel scrolling on the page when a horizontal list is already at its end.
 function installRail(nav){
- const wrap=nav.parentElement
- const left=wrap.querySelector('.railPrev'),right=wrap.querySelector('.railNext')
- function syncRail(){
-  if(!left)return
-  const max=nav.scrollWidth-nav.clientWidth
-  const needed=nav.scrollWidth>wrap.clientWidth+1
-  wrap.classList.toggle('scrollable',needed)
-  left.disabled=nav.scrollLeft<1
-  right.disabled=nav.scrollLeft>=max-1
- }
- if(left){
-  for(const arrow of [left,right])arrow.addEventListener('click',()=>{
-   nav.scrollBy({left:(arrow===left?-1:1)*nav.clientWidth*.76,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-  })
-  nav.addEventListener('scroll',syncRail,{passive:true})
-  new ResizeObserver(()=>{
-   syncRail()
-   const active=nav.querySelector('[aria-pressed=true]')
-   if(active)revealTab(nav,active)
-  }).observe(nav)
- }
  nav.addEventListener('wheel',e=>{
   if(e.ctrlKey||e.metaKey||!nav.clientWidth)return
   const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
@@ -64,10 +43,4 @@ function installRail(nav){
   next.focus({preventScroll:true})
   next.scrollIntoView({block:'nearest',inline:'nearest'})
  })
- return syncRail
 }
-function revealTab(nav,active){
- const r=nav.getBoundingClientRect(),box=active.getBoundingClientRect()
- if(box.left<r.left-1||box.right>r.right+1)nav.scrollLeft+=box.left-r.left+(box.width-r.width)/2
-}
-const syncCategories=installRail(document.getElementById('cats'))
