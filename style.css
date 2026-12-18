@@ -1581,3 +1581,37 @@ button.stScreen{cursor:zoom-in}
 .analogSource{display:inline-block;margin:18px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 #analogBoard img{width:100%;height:auto}
 #polyPair .polyPlate{aspect-ratio:5/4}
+
+/* Digital aesthetics */
+.grid .card.DG .art,.list .card.DG .art{aspect-ratio:5/4}
+.digitalPlate{display:block;width:100%;height:auto}
+.card.DG .art:hover>.digitalPlate{transform:none}
+.digitalStudio{scroll-margin-top:72px;min-width:0}
+.digitalStudio .colorSwitch,.digitalLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.digitalStudio .colorSwitch button,.digitalLab .colorSwitch button{font-size:13px;padding:0 9px}
+.DG .mtNotes .webSwatches,.digitalLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.DG .webSwatches i,.digitalLab .webSwatches i{height:31px}
+.DG .webSwatches code,.digitalLab .webSwatches code{font-size:11px}
+#digitalPair,#digitalNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#digitalPair button{display:block;text-align:left;font-size:14px}
+#digitalPair .digitalPlate{margin-bottom:6px}
+.digitalLab>div:first-child,#digitalPair{margin-bottom:14px}
+@media(max-width:540px){
+ .digitalStudio .colorSwitch,.digitalLab .colorSwitch{gap:4px}
+ .digitalStudio .colorSwitch button,.digitalLab .colorSwitch button{font-size:12px;padding:0 6px}
+ #digitalNotes p{font-size:13px}
+}
+
+.digitalPlate{aspect-ratio:5/4}
+.digitalSource{display:inline-block;margin:18px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#digitalBoard img{width:100%;height:auto}
+
+.digitalField{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;margin:14px 0 10px}
+.digitalField input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);font-size:16px;font-weight:400}
+.digitalField input::placeholder{color:var(--gray)}
+.digitalField input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.digitalSource{line-height:1.65}
+@media(max-width:540px){
+ .digitalField{font-size:13px}
+ #digitalPair,#digitalNotes{gap:8px}
+}
