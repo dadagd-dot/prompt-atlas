@@ -1649,3 +1649,43 @@ button.stScreen{cursor:zoom-in}
  .retroField{font-size:13px}
  #retroPair,#retroNotes{gap:8px}
 }
+
+/* Korean studies */
+.grid .card.KR .art,.list .card.KR .art{aspect-ratio:5/4}
+.koreanPlate{display:block;width:100%;height:auto}
+.card.KR .art:hover>.koreanPlate{transform:none}
+.koreanStudio{scroll-margin-top:72px;min-width:0}
+.koreanStudio .colorSwitch,.koreanLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.koreanStudio .colorSwitch button,.koreanLab .colorSwitch button{font-size:13px;padding:0 9px}
+.KR .mtNotes .webSwatches,.koreanLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.KR .webSwatches i,.koreanLab .webSwatches i{height:31px}
+.KR .webSwatches code,.koreanLab .webSwatches code{font-size:11px}
+#koreanPair,#koreanNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#koreanPair button{display:block;text-align:left;font-size:14px}
+#koreanPair .koreanPlate{margin-bottom:6px}
+.koreanLab>div:first-child,#koreanPair{margin-bottom:14px}
+@media(max-width:540px){
+ .koreanStudio .colorSwitch,.koreanLab .colorSwitch{gap:4px}
+ .koreanStudio .colorSwitch button,.koreanLab .colorSwitch button{font-size:12px;padding:0 6px}
+ #koreanNotes p{font-size:13px}
+}
+
+.koreanPlate{aspect-ratio:5/4}
+.koreanSource{display:inline-block;margin:18px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#koreanBoard img{width:100%;height:auto}
+
+.koreanField{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;margin:14px 0 10px}
+.koreanField input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);font-size:16px;font-weight:400}
+.koreanField input::placeholder{color:var(--gray)}
+.koreanField input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.koreanSource{line-height:1.65}
+@media(max-width:540px){
+ .koreanField{font-size:13px}
+ #koreanPair,#koreanNotes{gap:8px}
+}
+
+#analogBoard .analogPlate,.analogPlate{object-fit:cover}
+.analogStudio .mtOptions a{font-size:13px;display:inline-block;text-underline-offset:4px;padding:4px 0}
+.analogStudio [hidden]{display:none}
+.analogStudio .mtOptions a{margin-right:12px}
+#analogPhotoFile[hidden],#analogDiagramFiles[hidden]{display:none}

@@ -164,8 +164,10 @@ const analogArt=(()=>{
   const grain=`<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="800" height="640" filter="url(#grain)" opacity=".24" style="mix-blend-mode:multiply"/>`
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1280" viewBox="0 0 800 640" role="img" aria-label="${a.name} · ${a.subject}"><g style="${mode==='mono'?'filter:grayscale(1)':''}">${ground}${main}${marks}${mode==='plain'?'':grain}</g></svg>`
  }
- function frame(a,mode='art'){
+ const photo=a=>'analog-photos/AG'+String(a.no).padStart(3,'0')+'.webp'
+ function frame(a,mode='photo'){
+  if(mode==='photo')return `<img loading="lazy" class="analogPlate" alt="${a.name} · ${a.subject} 사진풍 예시" src="${photo(a)}">`
   return `<img loading="lazy" class="analogPlate" alt="${a.name} · ${a.subject}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg(a,mode))}">`
  }
- return {frame,svg}
+ return {frame,svg,photo}
 })()

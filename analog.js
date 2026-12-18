@@ -1,5 +1,5 @@
 'use strict'
-const analogModes={art:'완성',plain:'종이 입자 끄기',mono:'흑백'}
+const analogModes={photo:'사진풍',art:'도해',plain:'도해 · 입자 끄기',mono:'도해 · 흑백'}
 const analogLabels={meaning:'뜻과 맥락',look:'시각적 단서',diff:'비슷한 말과의 차이',make:'제작 과정',color:'컬러 배색'}
 const analogGroups=['수집과 진열','종이와 인쇄','사진과 조합','시간과 표면']
 const analogRelated=[2,1,2,1,6,5,27,6,1,11,10,13,14,13,12,31,18,17,20,19,22,21,24,23,26,25,29,29,28,31,30,18]
@@ -18,21 +18,27 @@ ${color}. 소재의 특성과 물건이 쓰인 맥락이 드러나게 해줘. �
  return {id,no:i+1,name,en,subject,site:subject,group,colors,notes,analysis,prompt,fix,use,org,source,desc:meaning,mix:`${name}(${en})의 감각을 적용해줘. ${look}`,tags:'아날로그 감성 analog vintage 빈티지 레트로 아카이브 '+aliases[i]+' '+subject+' '+make}
 })
 atlas.items.push(...analogLibrary)
-let analogGallery='art',analogPair
-const analogIntro=()=>`<div><strong>물건이 남긴 말</strong><p>종이와 수집품, 사진과 표면에서 찾은 32가지 용어입니다. 직접 그린 예시와 기관별 참고 자료를 함께 살펴보세요.</p></div>${button('guide','analog','아날로그 감성 비교','두 용어 비교 '+icon('arrow'))}`
+let analogGallery='photo',analogPair
+const analogIntro=()=>`<div><strong>물건이 남긴 말</strong><p>종이와 수집품, 사진과 표면에서 찾은 32가지 용어입니다. 사진풍 예시와 도해를 번갈아 보며 재료의 질감과 구조를 살펴보세요. 사진풍 이미지는 AI로 제작했습니다.</p></div>${button('guide','analog','아날로그 감성 비교','두 용어 비교 '+icon('arrow'))}`
 const analogPicker=()=>`<select id="analogGallery" aria-label="아날로그 도판 보기">${Object.entries(analogModes).map(([k,v])=>`<option value="${k}" ${k===analogGallery?'selected':''}>${v}</option>`).join('')}</select>`
 const analogMode=k=>panel.querySelector(`[data-action="${k}"][aria-pressed=true]`).dataset.id
 const analogView=()=>colorSwitch('analogView',Object.entries(analogModes),analogGallery,'도판 보기')
 function analogStudio(a){
  return `<div class="analogStudio">${analogView()}<div id="analogBoard">${analogArt.frame(a,analogGallery)}</div>
- <small>${a.subject}　/　${a.use}용 창작 예시</small>
- <div class="mtOptions"><button data-action="analogSave" data-id="svg">도판 SVG ↓</button><button data-action="analogSave" data-id="png">PNG 1600 × 1280 ↓</button></div>
+ <small>${a.subject}　/　${a.use}용 창작 예시 · 사진풍 이미지는 AI로 제작했습니다.</small>
+ <div class="mtOptions" id="analogPhotoFile" ${analogGallery==='photo'?'':'hidden'}><a target="_blank" rel="noopener" href="${analogArt.photo(a)}">${location.protocol==='file:'?'사진풍 원본 열기 · 새 창에서 저장':'원본 크기'} ↗</a> ${location.protocol==='file:'?'':`<a download href="${analogArt.photo(a)}">사진풍 이미지 저장 · WebP ↓</a>`}</div>
+ <div class="mtOptions" id="analogDiagramFiles" ${analogGallery==='photo'?'hidden':''}><button data-action="analogSave"  data-id="svg">도판 SVG ↓</button><button data-action="analogSave" data-id="png">PNG 1600 × 1280 ↓</button></div>
  <a class="analogSource" href="${a.source}" target="_blank" rel="noopener noreferrer">${a.org} · ${a.name} 참고 자료 ↗</a></div>`
 }
 const analogPlayer=(()=>{
  let item
  function mount(a){item=a}
- function redraw(){$('#analogBoard').innerHTML=analogArt.frame(item,analogMode('analogView'))}
+ function redraw(){
+  const mode=analogMode('analogView')
+  $('#analogBoard').innerHTML=analogArt.frame(item,mode)
+  $('#analogPhotoFile').hidden=mode!=='photo'
+  $('#analogDiagramFiles').hidden=mode==='photo'
+ }
  async function save(kind){
   const mode=analogMode('analogView'),xml=analogArt.svg(item,mode)
   const link=document.createElement('a')
@@ -68,7 +74,7 @@ function analogDetail(a,heading){
 function analogGuide(start){
  const a=get(start)||analogPair?.[0]||analogLibrary[0],b=(!start&&analogPair?.[1])||analogLibrary[analogRelated[a.no-1]-1]
  const select=(x,i)=>`<select id="analogPick${i}" aria-label="작품 ${i}">${analogLibrary.map(v=>`<option value="${v.id}" ${x===v?'selected':''}>${code(v.id)}　${v.name}</option>`).join('')}</select>`
- return `<h3>아날로그 감성 비교</h3><p>뜻과 시각적 단서를 나란히 살펴보세요. 그림을 누르면 용어별 제작 프롬프트와 참고 자료가 열립니다.</p>
+ return `<h3>아날로그 감성 비교</h3><p>사진풍 예시(AI 제작)와 도해로 시각적 단서를 비교하세요. 그림을 누르면 용어별 제작 프롬프트와 참고 자료가 열립니다.</p>
  <div class="edLab mtLab analogLab"><div>${select(a,1)}${select(b,2)}</div>${analogView()}
  <div id="analogPair"></div>${colorSwitch('analogMode',Object.entries(analogLabels),'meaning','분석 기준')}
  <div id="analogNotes"></div><div class="brandFiles"><button data-action="analogCopy">비교 프롬프트 복사</button></div></div>`
