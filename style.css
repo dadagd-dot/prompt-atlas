@@ -1440,3 +1440,56 @@ button.stScreen{cursor:zoom-in}
  #gmPair,#gmNotes{gap:8px}
  #gmNotes p{font-size:13px}
 }
+
+/* Indexed pixel art and sprite inspection */
+.grid .card.PX .art,.list .card.PX .art{aspect-ratio:3/2}
+.pxPlate,.pxCanvas{display:block;width:100%;height:auto;image-rendering:pixelated;background-color:#eee;background-image:conic-gradient(#ddd 25%,#f2f2f2 0 50%,#ddd 0 75%,#f2f2f2 0);background-size:16px 16px}
+.card.PX .art:hover>.pxPlate{transform:none}
+.pxStudio{scroll-margin-top:72px;min-width:0}
+.pxStudio .colorSwitch,.pxLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.pxStudio .colorSwitch button,.pxLab .colorSwitch button{font-size:13px;padding:0 10px}
+.pxTools,.pxTools label,.pxInspect{display:flex;align-items:center;gap:8px;font-size:13px}
+.pxTools{flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.pxTools select{min-width:0;border:1px solid var(--line);border-radius:4px;padding:4px 7px;background:white;min-height:32px}
+#pxViewport{position:relative;overflow:auto;aspect-ratio:3/2;background:var(--fog);width:100%;display:flex;overscroll-behavior:contain}
+#pxBoard{width:100%;flex:none;margin:auto;position:relative;cursor:crosshair;touch-action:none}
+#pxBoard:active{cursor:grabbing}
+#pxBoard:not([data-grid="0"])[data-grid]::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#16162155 1px,transparent 1px),linear-gradient(#16162155 1px,transparent 1px);background-size:calc(100% / 96) calc(100% / 64)}
+#pxBoard[data-grid="8"][data-grid]::before{background-size:calc(100% / 12) calc(100% / 8);background-image:linear-gradient(to right,#12121b99 1px,#ffffff7a 1px 2px,transparent 2px),linear-gradient(#12121b99 1px,#ffffff7a 1px 2px,transparent 2px)}
+#pxMark{position:absolute;width:calc(100% / 96);height:calc(100% / 64);outline:1px solid white;box-shadow:0 0 0 2px black;pointer-events:none}
+.pxInspect{justify-content:space-between;color:var(--gray);margin:3px 0 7px;min-height:33px}
+.pxInspect span,#pxTime,#pxHex:not(:disabled){font:12px var(--mono)}
+#pxHex:not(:disabled){min-height:34px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#pxHex:not(:disabled)::before{content:"";height:16px;width:16px;background:var(--sample);border:1px solid #aaa}
+#pxHex:disabled{cursor:crosshair}
+#pxTime{margin-left:auto;white-space:nowrap}
+#pxSeek{display:block;width:100%;height:23px;margin:7px 0;padding:0;accent-color:var(--ink);cursor:pointer}
+.pxStrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:0 0 17px}
+.pxStrip button{display:block;text-align:left;font:11px var(--mono)}
+.pxStrip img{margin-bottom:5px}
+.pxStrip button[aria-pressed=true] img,.pxStrip button:hover img{outline:2px solid #ff492e}
+.PX .mtNotes .webSwatches,.pxLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.PX .webSwatches i,.pxLab .webSwatches i{height:31px}
+.PX .webSwatches code,.pxLab .webSwatches code{font-size:11px}
+#pxPair,#pxNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pxPair button{display:block;text-align:left;font-size:14px}
+#pxPair canvas{margin-bottom:6px}
+.pxLab>div:first-child,#pxPair,.pxLab #pxSeek{margin-bottom:14px}
+.pxLab #pxFps{width:auto}
+@media(max-width:540px){
+ .pxStudio .colorSwitch,.pxLab .colorSwitch{gap:4px}
+ .pxStudio .colorSwitch button,.pxLab .colorSwitch button{font-size:12px;padding:0 6px}
+ .pxTools{gap:8px}.pxTools label,.pxInspect{font-size:12px;gap:5px}
+ .pxTools select{padding:3px}
+ .pxClock{gap:4px}.pxClock button,.pxClock select,.pxStudio .mtOptions button{font-size:12px;padding:4px 6px}
+ .pxClock .mtPlay{min-width:54px}
+ #pxTime{font-size:11px}
+ .pxStrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}
+ #pxPair,#pxNotes{gap:8px}
+ #pxNotes p{font-size:13px}
+}
+.pxSpots{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:13px}
+.pxSpots button{padding:5px 8px;min-height:34px;border:1px solid var(--line);border-radius:5px;font-size:13px}
+.pxSpots button::before{content:"";width:12px;height:12px;border:1px solid #0003;background:var(--sample)}
+.pxSpots button:hover{border-color:var(--ink)}
+@media(max-width:540px){.pxSpots b{width:100%}.pxSpots button{font-size:12px}}
