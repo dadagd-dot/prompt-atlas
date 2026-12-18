@@ -1493,3 +1493,31 @@ button.stScreen{cursor:zoom-in}
 .pxSpots button::before{content:"";width:12px;height:12px;border:1px solid #0003;background:var(--sample)}
 .pxSpots button:hover{border-color:var(--ink)}
 @media(max-width:540px){.pxSpots b{width:100%}.pxSpots button{font-size:12px}}
+
+/* Isometric studies */
+.grid .card.IS .art,.list .card.IS .art{aspect-ratio:5/4}
+.isoPlate{display:block;width:100%;height:auto}
+.card.IS .art:hover>.isoPlate{transform:none}
+.isoStudio{scroll-margin-top:72px;min-width:0}
+.isoStudio .colorSwitch,.isoLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.isoStudio .colorSwitch button,.isoLab .colorSwitch button{font-size:13px;padding:0 9px}
+.isoTools{margin:12px 0 8px}
+.isoStudio .mtLine label{display:flex;gap:7px;align-items:center;font-size:13px;margin-right:6px}
+.isoTools [aria-pressed=true]{color:#fff;background:var(--ink)}
+#isoReadout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0;margin-top:12px;font-size:12px;color:var(--gray)}
+#isoReadout b{display:block;font:600 14px/1.5 var(--mono);color:var(--ink);margin-top:4px}
+.IS .mtNotes .webSwatches,.isoLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.IS .webSwatches i,.isoLab .webSwatches i{height:31px}
+.IS .webSwatches code,.isoLab .webSwatches code{font-size:11px}
+#isoPair,#isoNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#isoPair button{display:block;text-align:left;font-size:14px}
+#isoPair svg{margin-bottom:6px}
+.isoLab>div:first-child,#isoPair{margin-bottom:14px}
+@media(max-width:540px){
+ .isoStudio .colorSwitch,.isoLab .colorSwitch{gap:4px}
+ .isoStudio .colorSwitch button,.isoLab .colorSwitch button{font-size:12px;padding:0 6px}
+ .isoStudio .mtLine label{font-size:12px;gap:4px;margin:0}
+ #isoPair,#isoNotes,#isoReadout{gap:8px}
+ #isoNotes p{font-size:13px}
+ #isoReadout b{font-size:12px}
+}
