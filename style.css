@@ -1521,3 +1521,63 @@ button.stScreen{cursor:zoom-in}
  #isoNotes p{font-size:13px}
  #isoReadout b{font-size:12px}
 }
+
+/* Low poly */
+.grid .card.LP .art,.list .card.LP .art{aspect-ratio:5/4}
+.polyPlate{display:block;width:100%;height:auto}
+.card.LP .art:hover>.polyPlate{transform:none}
+.polyStudio{scroll-margin-top:72px;min-width:0}
+.polyStudio .colorSwitch,.polyLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.polyStudio .colorSwitch button,.polyLab .colorSwitch button{font-size:13px;padding:0 9px}
+.polyTools{margin:12px 0 8px}
+.polyStudio .mtLine label{display:flex;gap:7px;align-items:center;font-size:13px;margin-right:6px}
+.polyTools [aria-pressed=true]{color:#fff;background:var(--ink)}
+#polyReadout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0;margin-top:12px;font-size:12px;color:var(--gray)}
+#polyReadout b{display:block;font:600 14px/1.5 var(--mono);color:var(--ink);margin-top:4px}
+.LP .mtNotes .webSwatches,.polyLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.LP .webSwatches i,.polyLab .webSwatches i{height:31px}
+.LP .webSwatches code,.polyLab .webSwatches code{font-size:11px}
+#polyPair,#polyNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#polyPair button{display:block;text-align:left;font-size:14px}
+#polyPair .polyPlate{margin-bottom:6px}
+.polyLab>div:first-child,#polyPair{margin-bottom:14px}
+@media(max-width:540px){
+ .polyStudio .colorSwitch,.polyLab .colorSwitch{gap:4px}
+ .polyStudio .colorSwitch button,.polyLab .colorSwitch button{font-size:12px;padding:0 6px}
+ .polyStudio .mtLine label{font-size:12px;gap:4px;margin:0}
+ #polyPair,#polyNotes,#polyReadout{gap:8px}
+ #polyNotes p{font-size:13px}
+ #polyReadout b{font-size:12px}
+}
+
+.polyPlate canvas,#polyBoard{display:block;width:100%;height:auto}
+#polyBoard{cursor:grab;touch-action:pan-y}
+#polyBoard:active{cursor:grabbing}
+.polyRotate{display:flex;gap:12px;align-items:center;margin:10px 0;font-size:13px}
+.polyRotate output{min-width:4em;font:13px var(--mono);text-align:right}
+.polyRotate input{flex:1;min-width:0;accent-color:var(--ink)}
+
+/* Analog glossary */
+.grid .card.AG .art,.list .card.AG .art{aspect-ratio:5/4}
+.analogPlate{display:block;width:100%;height:auto}
+.card.AG .art:hover>.analogPlate{transform:none}
+.analogStudio{scroll-margin-top:72px;min-width:0}
+.analogStudio .colorSwitch,.analogLab .colorSwitch{flex-wrap:wrap;margin:0 0 10px}
+.analogStudio .colorSwitch button,.analogLab .colorSwitch button{font-size:13px;padding:0 9px}
+.AG .mtNotes .webSwatches,.analogLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:8px 5px}
+.AG .webSwatches i,.analogLab .webSwatches i{height:31px}
+.AG .webSwatches code,.analogLab .webSwatches code{font-size:11px}
+#analogPair,#analogNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#analogPair button{display:block;text-align:left;font-size:14px}
+#analogPair .analogPlate{margin-bottom:6px}
+.analogLab>div:first-child,#analogPair{margin-bottom:14px}
+@media(max-width:540px){
+ .analogStudio .colorSwitch,.analogLab .colorSwitch{gap:4px}
+ .analogStudio .colorSwitch button,.analogLab .colorSwitch button{font-size:12px;padding:0 6px}
+ #analogNotes p{font-size:13px}
+}
+
+.analogPlate{aspect-ratio:5/4}
+.analogSource{display:inline-block;margin:18px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#analogBoard img{width:100%;height:auto}
+#polyPair .polyPlate{aspect-ratio:5/4}
