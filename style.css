@@ -1396,3 +1396,47 @@ button.stScreen{cursor:zoom-in}
 
 .anLab #anSpeed{width:auto}
 .anLab>div:first-child{margin-bottom:12px}
+
+/* Game studies */
+.grid .card.GM .art,.list .card.GM .art,.gmStage{aspect-ratio:16/9}
+.gmFrame{display:block;width:100%;height:auto;overflow:hidden}
+.card.GM .art:hover>*{transform:none}
+.gmStage{position:relative;background:#162139;overflow:hidden}
+.gmStudio .colorSwitch,.gmLab .colorSwitch{flex-wrap:wrap;margin:0 0 12px}
+.gmStudio .colorSwitch button,.gmLab .colorSwitch button{padding:0 9px;font-size:13px}
+#gmHit button{position:absolute;border-radius:6px}
+#gmHit button:hover{box-shadow:0 0 0 2px white}
+.gmStudio .gmGoal,.gmStudio #gmMsg{font-size:14px;line-height:1.6;word-break:keep-all;margin:12px 0}
+.gmGoal b{margin-right:8px}
+#gmPad{display:flex;gap:6px}
+#gmPad button{flex:1;min-width:0;min-height:46px;border-radius:5px;background:#162139;color:white;font-size:14px;word-break:keep-all;touch-action:manipulation}
+#gmPad kbd{background:transparent;color:#6bffcf;font:13px var(--mono);border:1px solid #ffffff55;padding:2px 5px;border-radius:3px}
+#gmPad button:hover:not(:disabled){background:#30456b}
+#gmPad button:active:not(:disabled){background:#283757;transform:translateY(1px)}
+.gmStudio button:disabled{opacity:.45;cursor:default}
+#gmMsg{min-height:36px;display:flex;align-items:center;padding:7px 10px;background:#f4f4f1;border-left:3px solid #162139}
+#gmMsg[data-state=win]{background:#daf9ed;border-color:#168054}
+#gmMsg[data-state=lost]{background:#ffe6df;border-color:#bf391c}
+.gmTools,.gmRoute>div{display:flex;flex-wrap:wrap;gap:6px}
+.gmTools button,.gmRoute button{border:1px solid var(--line);border-radius:5px;padding:5px 10px;min-height:36px;font-size:13px}
+.gmTools button:hover,.gmRoute button:hover{border-color:#555}
+.gmRoute button[aria-pressed=true]{background:var(--ink);color:white}
+.gmRoute summary{font-size:14px;cursor:pointer;padding:9px 0}
+.gmRoute p{font-size:13px;line-height:1.5;margin:0 0 10px}
+.gmStudio small{display:block;font-size:12px;line-height:1.6;margin:10px 0;color:#555;word-break:keep-all}
+.GM .mtNotes .webSwatches,.gmLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.GM .webSwatches code,.gmLab .webSwatches code{font-size:11px}
+#gmPair,#gmNotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#gmPair{margin-bottom:14px}
+#gmPair button{display:block;text-align:left;word-break:keep-all;font-size:14px}
+#gmPair svg{margin-bottom:8px}
+.gmLab>div:first-child{margin-bottom:12px}
+@media(max-width:540px){
+ .gmStudio .colorSwitch,.gmLab .colorSwitch{gap:4px}
+ .gmStudio .colorSwitch button,.gmLab .colorSwitch button{font-size:12px;padding:0 5px}
+ #gmPad button{flex-direction:column;gap:2px;font-size:13px;min-height:52px;padding:4px 0}
+ #gmPad kbd{font-size:11px;border:0;padding:0}
+ .gmTools button{padding:4px 6px;font-size:12px}
+ #gmPair,#gmNotes{gap:8px}
+ #gmNotes p{font-size:13px}
+}
