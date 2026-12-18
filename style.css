@@ -1804,55 +1804,55 @@ button.stScreen{cursor:zoom-in}
 }
 
 /* Texture and printing reference sheets */
-.grid .card:is(.TX,.PF,.BD,.PS,.FD,.FM) .art,.list .card:is(.TX,.PF,.BD,.PS,.FD,.FM) .art{aspect-ratio:5/4}
+.grid .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .art,.list .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .art{aspect-ratio:5/4}
 .txPhotos{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:10px}
 .txPhotos.both{grid-template-columns:repeat(2,minmax(0,1fr))}
 .txPhotos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.card:is(.TX,.PF,.BD,.PS,.FD,.FM) .txPhotos{height:100%;gap:2px}
-.card:is(.TX,.PF,.BD,.PS,.FD,.FM) .txPhotos img{height:100%;min-height:0}
+.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .txPhotos{height:100%;gap:2px}
+.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .txPhotos img{height:100%;min-height:0}
 .txStudy{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
-:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) .txPhotos:not(.both){max-width:492px;margin:auto}
-:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) button{display:block;text-align:left;cursor:zoom-in}
-:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) img{border-radius:4px}
-:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) button span{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:8px 0}
-:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) svg{width:16px}
+:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) .txPhotos:not(.both){max-width:492px;margin:auto}
+:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) button{display:block;text-align:left;cursor:zoom-in}
+:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) img{border-radius:4px}
+:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) button span{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:8px 0}
+:is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) svg{width:16px}
 .txStudy small,.txOptions small{display:block;color:var(--gray);font-size:13px;line-height:1.6;margin:7px 0}
 .txStudy .brandFiles a{font-size:13px;min-height:34px;display:inline-flex;align-items:center}
 .txStudy .brandFiles a:hover{text-decoration:underline}
 .txPalette{border-top:1px solid var(--line);margin-top:13px;padding-top:16px}
 .txPalette h4,.txOptions h4{font-size:15px;margin-bottom:10px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM) .webSwatches,.txLab .webSwatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM) .webSwatches i{height:42px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM) .webSwatches code,.txLab .webSwatches code{font-size:11px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .webSwatches,.txLab .webSwatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .webSwatches i{height:42px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .webSwatches code,.txLab .webSwatches code{font-size:11px}
 .txLab .webSwatches i{height:32px}
 .txField{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:16px 0}
 .txField input{font-weight:400;flex:1;min-width:0;font-size:16px;border:1px solid #ccc;border-radius:5px;padding:8px 10px}
-:is(#txReset,#pfReset,#bdReset,#psReset,#fdReset,#fmReset){font-size:14px;text-decoration:underline;padding:5px 0}
+:is(#txReset,#pfReset,#bdReset,#psReset,#fdReset,#fmReset,#pdReset){font-size:14px;text-decoration:underline;padding:5px 0}
 .txLab{margin-top:18px}
 .txLab .brandFiles button:disabled{opacity:.45}
-:is(#txStatus,#pfStatus,#bdStatus,#psStatus,#fdStatus,#fmStatus){font-size:13px}
-:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) button[data-action=detail]{display:block;width:100%;text-align:left}
-:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) b{display:block;margin-top:9px}
-:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) p{font-size:14px;margin:10px 0;line-height:1.65}
-:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) .txPhotos.both{gap:4px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM) .colorSwitch,.txLab .colorSwitch{flex-wrap:wrap}
+:is(#txStatus,#pfStatus,#bdStatus,#psStatus,#fdStatus,#fmStatus,#pdStatus){font-size:13px}
+:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) button[data-action=detail]{display:block;width:100%;text-align:left}
+:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) b{display:block;margin-top:9px}
+:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) p{font-size:14px;margin:10px 0;line-height:1.65}
+:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) .txPhotos.both{gap:4px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .colorSwitch,.txLab .colorSwitch{flex-wrap:wrap}
 @media(max-width:950px){
  .txStudy{grid-template-columns:minmax(0,1fr);gap:12px}
  .txStudy .mtNotes section:first-child{border-top:1px solid var(--line);padding-top:12px}
 }
 @media(max-width:650px){
- :is(.TX,.PF,.BD,.PS,.FD,.FM) .webSwatches{gap:3px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM) .webSwatches code{font-size:10px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .webSwatches{gap:3px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .webSwatches code{font-size:10px}
  .txLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
- :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair){gap:9px}
- :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) p,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) b,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) .pmLink{font-size:13px}
- :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair) .txPhotos.both{grid-template-columns:1fr}
- :is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard) button span{font-size:13px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM) .colorSwitch,.txLab .colorSwitch{gap:4px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM) .colorSwitch button,.txLab .colorSwitch button{font-size:13px;padding:0 8px}
- #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery){gap:8px}
- #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery) select{font-size:13px;padding:6px}
+ :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair){gap:9px}
+ :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) p,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) b,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) .pmLink{font-size:13px}
+ :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair) .txPhotos.both{grid-template-columns:1fr}
+ :is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard) button span{font-size:13px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .colorSwitch,.txLab .colorSwitch{gap:4px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD) .colorSwitch button,.txLab .colorSwitch button{font-size:13px;padding:0 8px}
+ #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery,#prepressGallery){gap:8px}
+ #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery,#prepressGallery) select{font-size:13px;padding:6px}
 }
 
 .pfSteps{margin:0;padding:0;list-style:none;counter-reset:stage}
@@ -1906,3 +1906,21 @@ button.fmScale{cursor:zoom-in}
 #fmDelta a,.fmMore{font-size:14px;text-decoration:underline;text-underline-offset:4px;margin:6px}
 #fmPair p{word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:530px){.fmInputs label:nth-child(-n+2){grid-column:span 2}}
+
+/* Print data */
+.card.PD .art .txPhotos img{object-fit:contain;background:#efeee8}
+.grid .card.PD .art,.list .card.PD .art{aspect-ratio:1}
+#pdPair .pmLink,.PD .pmLink{display:block;white-space:normal;overflow-wrap:anywhere;margin-top:9px}
+.pdInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(116px,100%),1fr));gap:10px;font-size:14px}
+.pdInputs input{display:block;width:100%;min-height:38px;margin-top:5px;border:1px solid var(--line);padding:6px 9px;font:inherit;border-radius:4px}
+#pdResult{display:block;margin:16px 0 8px;line-height:1.55;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.PD .pdGood,#pdPair .pdGood{color:#00675b}
+.PD .pdBad,#pdPair .pdBad{color:#ae2e10}
+.pdRelated{font-size:15px;text-underline-offset:4px;text-decoration:underline}
+#pdPair p,.PD .mtNotes p,.PD h3 em{word-break:keep-all;overflow-wrap:anywhere}
+#pdBoard button span{gap:4px;line-height:1.5}
+#pdBoard button svg{flex-shrink:0}
+#pdPair>div{min-width:0}
+@media(max-width:530px){#pdBoard .txPhotos.both{grid-template-columns:1fr}#pdBoard .txPhotos.both button span{display:none}}
+
+#artIntro .pdList{margin-top:9px;color:#00675b}
