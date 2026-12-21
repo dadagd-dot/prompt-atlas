@@ -17,7 +17,7 @@ const icon = k=>'<svg width="20" height="20" viewBox="0 0 24 24" stroke="current
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon))
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const {items,guide}=atlas
-const cats={A:'전체',L:'촬영·조명',IM:'인쇄 방식',IK:'인쇄 잉크',LC:'리걸카피와 안내 문구',CP:'인쇄 색상 관리와 교정',PF:'인쇄·후가공',BD:'제본 기법',PS:'인쇄용 종이',FD:'접지 기법',FM:'인쇄물 판형과 규격',PD:'인쇄용 데이터 제작',TX:'텍스처와 질감',C:'컬러 배색',PM:'패턴 종류',PT:'패턴 배열',JP:'일본적 감성',KR:'한국적 감성',VR:'빈티지·레트로 감성',DG:'디지털 감성',AG:'아날로그 감성',LP:'로우폴리 디자인',IS:'아이소메트릭 디자인',PX:'픽셀 아트 디자인',GM:'게임 디자인',AN:'애니메이션 디자인',X:'웹툰 디자인',O:'이모티콘 디자인',Y:'캐릭터 디자인',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
+const cats={A:'전체',L:'촬영·조명',IM:'인쇄 방식',IK:'인쇄 잉크',CW:'카피라이팅 기법',DC:'세계의 카드 스타일',IN:'장식 머리글자',LC:'리걸카피와 안내 문구',CP:'인쇄 색상 관리와 교정',PF:'인쇄·후가공',BD:'제본 기법',PS:'인쇄용 종이',FD:'접지 기법',FM:'인쇄물 판형과 규격',PD:'인쇄용 데이터 제작',TX:'텍스처와 질감',C:'컬러 배색',PM:'패턴 종류',PT:'패턴 배열',JP:'일본적 감성',KR:'한국적 감성',VR:'빈티지·레트로 감성',DG:'디지털 감성',AG:'아날로그 감성',LP:'로우폴리 디자인',IS:'아이소메트릭 디자인',PX:'픽셀 아트 디자인',GM:'게임 디자인',AN:'애니메이션 디자인',X:'웹툰 디자인',O:'이모티콘 디자인',Y:'캐릭터 디자인',Z:'3D 그래픽',F:'모션그래픽',Q:'광고 디자인',U:'SNS 콘텐츠',S:'프레젠테이션',J:'인포그래픽',N:'아이콘 디자인',M:'모바일 앱 UI/UX',W:'웹 디자인',E:'편집 디자인',R:'포스터 디자인',V:'브랜드 아이덴티티',K:'패키지 디자인',B:'로고 디자인',D:'레이아웃·그리드',T:'타이포그래피',I:'일러스트·회화',H:'디자인 사조',G:'그래픽 효과',P:'디자인 원리'}
 const inCategory=(a,k)=>k==='A'||(k==='I'?artIDs.has(a.id):k==='T'?typeMap.has(a.id):a.cat===k)
 const index = new Map(items.map(a=>[a.id,a]))
 const get = id=>index.get(id)
@@ -137,6 +137,7 @@ function cardArt(a){
  if(a.cat==='PS')return paperFrame(a,cat==='PS'?paperGallery:'use')
  if(a.cat==='IM')return methodFrame(a,cat==='IM'?methodGallery:'surface')
  if(a.cat==='IK')return inkFrame(a,cat==='IK'?inkGallery:'surface')
+ if(atlasStudies[a.cat])return atlasStudies[a.cat].frame(a,cat===a.cat?atlasStudies[a.cat].gallery:'surface')
  if(a.cat==='LC')return wordingFrame(a,cat==='LC'?wordingGallery:'surface')
  if(a.cat==='CP')return proofFrame(a,cat==='CP'?proofGallery:'surface')
  if(a.cat==='PD')return prepressFrame(a,cat==='PD'?prepressGallery:'surface')
@@ -181,7 +182,7 @@ function card(a){
  <button class="art" data-action="detail" data-id="${a.id}" aria-label="${a.name} 자세히 보기">${cardArt(a)}</button>
  ${a.cat==='C'?colorStrip(a):''}
  <div class="meta"><div class="tag">${cats[a.cat]}<span>${code(a.id)}</span></div>
- <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['LC','CP','IK','IM','PD','FM','FD','PS','BD','PF','TX','PM','PT','JP','KR','VR','DG','AG','LP','IS','PX','GM','AN','X','O','Y','Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.cat==='PS'?a.use+' · '+paperQueryWeight(a)+' g/㎡ 예시':a.site):''}</small></div>
+ <h2><button data-action="detail" data-id="${a.id}">${a.name}</button></h2><small>${esc(a.en)}${a.cat==='N'?' · '+esc(a.subject):['CW','DC','IN','LC','CP','IK','IM','PD','FM','FD','PS','BD','PF','TX','PM','PT','JP','KR','VR','DG','AG','LP','IS','PX','GM','AN','X','O','Y','Z','F','Q','U','S','J','M','W'].includes(a.cat)?' · '+esc(a.cat==='PS'?a.use+' · '+paperQueryWeight(a)+' g/㎡ 예시':a.site):''}</small></div>
  <div class="quick">${copyBtn(a)}${saveBtn(a)}${addBtn(a)}</div>
  <p>${esc(a.desc)}</p></article>`
 }
@@ -201,12 +202,12 @@ function matches(a,terms){
  return terms.every(t=>/^\d+$/.test(t)?(a.cat==='JP'&&t.length===4&&a.org.includes(t))||(a.cat==='H'&&((t.length===4&&a.search.includes(t))||(t.length===6&&a.colors?.includes('#'+t))))||(a.cat==='KR'&&t.length===4&&a.org.includes(t))||(a.cat==='VR'&&/^19[5-9]\d$/.test(t)&&(a.group.startsWith(t)||a.org.includes(t)))||Number(a.id.slice(a.cat.length))===Number(t)||(['C','R','V','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR','JP','PT','PM','TX','PF','BD','PS','FD'].includes(a.cat)&&t.length===6&&a.colors.includes('#'+t)):a.search.includes(t))
 }
 const directoryGroups=[
- ['기초와 패턴','P H C T D PM PT'],
+ ['기초와 패턴','P H C T IN D PM PT'],
  ['이미지와 공간','L TX I G Z IS LP'],
- ['브랜드와 인쇄','B V K E R Q LC IM IK CP PF BD PS FD FM PD'],
+ ['브랜드와 인쇄','B V K E R Q CW LC IM IK CP PF BD PS FD FM PD'],
  ['디지털과 정보','W M N J S U'],
  ['캐릭터와 모션','Y O X AN GM PX F'],
- ['시대와 감성','AG DG VR KR JP']
+ ['시대와 감성','AG DG VR KR JP DC']
 ]
 const compactIndex=matchMedia('(max-width: 1099px)')
 const directory=$('#directory'),catalogToggle=$('#catalogToggle')
@@ -248,10 +249,10 @@ function render(reset=true){
  }
  if(group)results=results.filter(a=>cat==='H'?a.period===group:a.group===group)
  const groups=cat==='H'?movementSets:Array.from(new Set((cat==='I'?artLibrary:cat==='T'?typeLibrary:items.filter(a=>a.cat===cat)).map(a=>a.group)))
- $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='PT'?patternPicker():cat==='IM'?methodPicker():cat==='IK'?inkPicker():cat==='LC'?wordingPicker():cat==='CP'?proofPicker():cat==='PD'?prepressPicker():cat==='FM'?formatPicker():cat==='FD'?foldPicker():cat==='PS'?paperPicker():cat==='BD'?bindPicker():cat==='PF'?pressPicker():cat==='TX'?texturePicker():cat==='PM'?motifPicker():cat==='JP'?japanesePicker():cat==='KR'?koreanPicker():cat==='VR'?retroPicker():cat==='DG'?digitalPicker():cat==='AG'?analogPicker():cat==='LP'?polyPicker():cat==='IS'?isoPicker():cat==='PX'?pixelPicker():cat==='GM'?gamePicker():cat==='AN'?animPicker():cat==='X'?toonPicker():cat==='O'?stickerPicker():cat==='Y'?characterPicker():cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
+ $('#filters').innerHTML=(onlySaved?button('saved','','저장함 닫기','저장함 '+icon('close'),'pill'):'')+(groups.length?`<select id="group" aria-label="세부 분류"><option value="">세부 분류 전체</option>${groups.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select>`:'')+(cat==='PT'?patternPicker():cat==='IM'?methodPicker():cat==='IK'?inkPicker():atlasStudies[cat]?atlasStudies[cat].picker():cat==='LC'?wordingPicker():cat==='CP'?proofPicker():cat==='PD'?prepressPicker():cat==='FM'?formatPicker():cat==='FD'?foldPicker():cat==='PS'?paperPicker():cat==='BD'?bindPicker():cat==='PF'?pressPicker():cat==='TX'?texturePicker():cat==='PM'?motifPicker():cat==='JP'?japanesePicker():cat==='KR'?koreanPicker():cat==='VR'?retroPicker():cat==='DG'?digitalPicker():cat==='AG'?analogPicker():cat==='LP'?polyPicker():cat==='IS'?isoPicker():cat==='PX'?pixelPicker():cat==='GM'?gamePicker():cat==='AN'?animPicker():cat==='X'?toonPicker():cat==='O'?stickerPicker():cat==='Y'?characterPicker():cat==='Z'?volumePicker():cat==='F'?motionPicker():cat==='Q'?campaignPicker():cat==='U'?socialPicker():cat==='S'?slidePicker():cat==='J'?infoPicker():cat==='N'?pictoPicker():cat==='M'?mobilePicker():cat==='W'?webPicker():cat==='E'?editorialPicker():cat==='R'?posterPicker():cat==='V'?identityPicker():'')+(query.value||cat!=='A'||onlySaved?`<span>${results.length}개</span><button data-action="reset">전체 보기</button>`:'')
  const intro=$('#artIntro')
- intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR','JP','PT','PM','TX','PF','BD','PS','FD','FM','PD','IM','IK','CP','LC','H'].includes(cat)||onlySaved||!!query.value
- if(!intro.hidden&&cat==='PT'){intro.innerHTML=patternIntro()}else if(!intro.hidden&&cat==='IM'){intro.innerHTML=methodIntro()}else if(!intro.hidden&&cat==='IK'){intro.innerHTML=inkIntro()}else if(!intro.hidden&&cat==='LC'){intro.innerHTML=wordingIntro()}else if(!intro.hidden&&cat==='CP'){intro.innerHTML=proofIntro()}else if(!intro.hidden&&cat==='PD'){intro.innerHTML=prepressIntro()}else if(!intro.hidden&&cat==='FM'){intro.innerHTML=formatIntro()}else if(!intro.hidden&&cat==='FD'){intro.innerHTML=foldIntro()}else if(!intro.hidden&&cat==='PS'){intro.innerHTML=paperIntro()}else if(!intro.hidden&&cat==='BD'){intro.innerHTML=bindIntro()}else if(!intro.hidden&&cat==='PF'){intro.innerHTML=pressIntro()}else if(!intro.hidden&&cat==='TX'){intro.innerHTML=textureIntro()}else if(!intro.hidden&&cat==='PM'){intro.innerHTML=motifIntro()}else if(!intro.hidden&&cat==='H'){intro.innerHTML=movementIntro()}else if(!intro.hidden&&cat==='JP'){
+ intro.hidden=!['I','T','C','D','B','K','V','R','E','W','M','N','J','S','U','Q','F','Z','Y','O','X','AN','GM','PX','IS','LP','AG','DG','VR','KR','JP','PT','PM','TX','PF','BD','PS','FD','FM','PD','IM','IK','CP','LC','CW','DC','IN','H'].includes(cat)||onlySaved||!!query.value
+ if(!intro.hidden&&cat==='PT'){intro.innerHTML=patternIntro()}else if(!intro.hidden&&cat==='IM'){intro.innerHTML=methodIntro()}else if(!intro.hidden&&cat==='IK'){intro.innerHTML=inkIntro()}else if(!intro.hidden&&atlasStudies[cat]){intro.innerHTML=atlasStudies[cat].intro()}else if(!intro.hidden&&cat==='LC'){intro.innerHTML=wordingIntro()}else if(!intro.hidden&&cat==='CP'){intro.innerHTML=proofIntro()}else if(!intro.hidden&&cat==='PD'){intro.innerHTML=prepressIntro()}else if(!intro.hidden&&cat==='FM'){intro.innerHTML=formatIntro()}else if(!intro.hidden&&cat==='FD'){intro.innerHTML=foldIntro()}else if(!intro.hidden&&cat==='PS'){intro.innerHTML=paperIntro()}else if(!intro.hidden&&cat==='BD'){intro.innerHTML=bindIntro()}else if(!intro.hidden&&cat==='PF'){intro.innerHTML=pressIntro()}else if(!intro.hidden&&cat==='TX'){intro.innerHTML=textureIntro()}else if(!intro.hidden&&cat==='PM'){intro.innerHTML=motifIntro()}else if(!intro.hidden&&cat==='H'){intro.innerHTML=movementIntro()}else if(!intro.hidden&&cat==='JP'){
   intro.innerHTML=japaneseIntro()
  }else if(!intro.hidden&&cat==='KR'){
   intro.innerHTML=koreanIntro()
@@ -319,6 +320,7 @@ function render(reset=true){
  if($('#paperGallery'))$('#paperGallery').onchange=e=>{paperGallery=e.target.value;render(false);$('#paperGallery').focus()}
  if($('#methodGallery'))$('#methodGallery').onchange=e=>{methodGallery=e.target.value;render(false);$('#methodGallery').focus()}
  if($('#inkGallery'))$('#inkGallery').onchange=e=>{inkGallery=e.target.value;render(false);$('#inkGallery').focus()}
+ if($('#studyGallery'))$('#studyGallery').onchange=e=>{atlasStudies[cat].gallery=e.target.value;render(false);$('#studyGallery').focus()}
  if($('#wordingGallery'))$('#wordingGallery').onchange=e=>{wordingGallery=e.target.value;render(false);$('#wordingGallery').focus()}
  if($('#proofGallery'))$('#proofGallery').onchange=e=>{proofGallery=e.target.value;render(false);$('#proofGallery').focus()}
  if($('#prepressGallery'))$('#prepressGallery').onchange=e=>{prepressGallery=e.target.value;render(false);$('#prepressGallery').focus()}
@@ -366,7 +368,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean','#patterns','#motifs','#textures','#printing','#binding','#papers','#folding','#formats','#prepress','#methods','#inks','#proofs','#legalcopy','#japanese','#history'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean','#patterns','#motifs','#textures','#printing','#binding','#papers','#folding','#formats','#prepress','#methods','#inks','#proofs','#copywriting','#worldcards','#initials','#legalcopy','#japanese','#history'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';indexOpen(true);render()
 }
 function show(body,title,cl=''){
@@ -409,6 +411,7 @@ function detail(a,sequence){
  if(a.cat==='PS')return paperStudio.detail(a,heading)
  if(a.cat==='IM')return methodStudio.detail(a,heading)
  if(a.cat==='IK')return inkStudio.detail(a,heading)
+ if(atlasStudies[a.cat])return atlasStudies[a.cat].detail(a,heading)
  if(a.cat==='LC')return wordingStudio.detail(a,heading)
  if(a.cat==='CP')return proofStudio.detail(a,heading)
  if(a.cat==='PD')return prepressStudio.detail(a,heading)
@@ -474,7 +477,7 @@ function detail(a,sequence){
  </div></div>`
  show(detailText,heading,'detail '+a.cat)
 }
-const chapters={recipes:'실전 예문',legalcopy:'안내 문구 비교',proofs:'색상 관리·교정 비교',inks:'인쇄 잉크 비교',methods:'인쇄 방식 비교',prepress:'인쇄용 데이터 비교',formats:'인쇄물 판형 비교',folding:'접지 기법 비교',papers:'인쇄용 종이 비교',binding:'제본 기법 비교',printing:'인쇄·후가공 비교',textures:'텍스처와 질감 비교',motifs:'패턴 종류 비교',patterns:'패턴 배열 비교',japanese:'일본적 감성 비교',korean:'한국적 감성 비교',retro:'빈티지·레트로 감성 비교',digital:'디지털 감성 비교',analog:'아날로그 감성 비교',lowpoly:'로우폴리 비교',isometric:'아이소메트릭 비교',pixel:'픽셀 아트 비교',game:'게임 비교',animation:'애니메이션 비교',webtoon:'웹툰 비교',emoticon:'이모티콘 비교',character:'캐릭터 비교',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 비교와 연구',principle:'원리 적용',docs:'도판과 출처'}
+const chapters={recipes:'실전 예문',copywriting:'카피 비교와 편집',worldcards:'세계 카드 비교',initials:'머리글자 비교',legalcopy:'안내 문구 비교',proofs:'색상 관리·교정 비교',inks:'인쇄 잉크 비교',methods:'인쇄 방식 비교',prepress:'인쇄용 데이터 비교',formats:'인쇄물 판형 비교',folding:'접지 기법 비교',papers:'인쇄용 종이 비교',binding:'제본 기법 비교',printing:'인쇄·후가공 비교',textures:'텍스처와 질감 비교',motifs:'패턴 종류 비교',patterns:'패턴 배열 비교',japanese:'일본적 감성 비교',korean:'한국적 감성 비교',retro:'빈티지·레트로 감성 비교',digital:'디지털 감성 비교',analog:'아날로그 감성 비교',lowpoly:'로우폴리 비교',isometric:'아이소메트릭 비교',pixel:'픽셀 아트 비교',game:'게임 비교',animation:'애니메이션 비교',webtoon:'웹툰 비교',emoticon:'이모티콘 비교',character:'캐릭터 비교',volume:'3D 비교',motion:'모션 비교',advertising:'광고 비교',social:'SNS 비교',presentations:'발표 자료 비교',infographics:'인포그래픽 비교',icons:'아이콘 실험',mobile:'앱 비교',web:'웹 비교',editorial:'편집 비교',poster:'포스터 실험',identity:'브랜드 실험',pack:'패키지 실험',brand:'로고 실험',layout:'그리드 실험',color:'배색 실험',type:'조판 실험',art:'일러스트·회화',compare:'기법 비교',light:'촬영 노트',history:'사조 비교와 연구',principle:'원리 적용',docs:'도판과 출처'}
 function examples(arr){
  return arr.map(([name,desc,ref,pic])=>`<section class="example">
  ${pic?'<div class="examplePic">'+media(pic,name)+'</div>':`<div class="thumbs">${ref.map(id=>`<button data-action="detail" data-id="${id}">${media(get(id))}${get(id).name}</button>`).join('')}</div>`}
@@ -489,6 +492,7 @@ function openGuide(tab='recipes',start){
  if(tab==='papers')content=paperStudio.guide(start)
  if(tab==='methods')content=methodStudio.guide(start)
  if(tab==='inks')content=inkStudio.guide(start)
+ if(studyRoutes[tab])content=studyRoutes[tab].guide(start)
  if(tab==='legalcopy')content=wordingStudio.guide(start)
  if(tab==='proofs')content=proofStudio.guide(start)
  if(tab==='prepress')content=prepressStudio.guide(start)
@@ -547,6 +551,7 @@ function openGuide(tab='recipes',start){
  if(tab==='papers')paperStudio.compare()
  if(tab==='methods')methodStudio.compare()
  if(tab==='inks')inkStudio.compare()
+ if(studyRoutes[tab])studyRoutes[tab].compare()
  if(tab==='legalcopy')wordingStudio.compare()
  if(tab==='proofs')proofStudio.compare()
  if(tab==='prepress')prepressStudio.compare()
@@ -627,6 +632,7 @@ panel.addEventListener('input',e=>{
  if(el.matches('#ps1,#ps2,#psSubject,#psWeight,#psArea,#psCount')){paperStudio.change(el);return}
  if(el.matches('#im1,#im2,#imSubject,#imSpec')){methodStudio.change(el);return}
  if(el.matches('#ik1,#ik2,#ikSubject,#ikSpec')){inkStudio.change(el);return}
+ if(el.matches('#study1,#study2,#studySubject,#studySpec,.campaign [data-line]')){(panel.classList.contains('guide')?studyRoutes[guideTab]:atlasStudies[current.cat]).change(el);return}
  if(el.matches('#lc1,#lc2,#lcSubject,#lcSpec')){wordingStudio.change(el);return}
  if(el.matches('#cp1,#cp2,#cpSubject,#cpSpec')){proofStudio.change(el);return}
  if(el.matches('#pd1,#pd2,#pdSubject,#pdSpec,.pdInputs input')){prepressStudio.change(el);return}
@@ -692,6 +698,8 @@ function action(b){
   methodStudio.handle(key,id,b);break
  case 'ikView':case 'ikKind':case 'ikNotes':case 'ikRelated':case 'ikCompare':case 'ikCopy':case 'ikReset':
   inkStudio.handle(key,id,b);break
+ case 'studyView':case 'studyKind':case 'studyNotes':case 'studyTemplate':case 'studyExample':case 'studyRelated':case 'studyCompare':case 'studyCopy':case 'studyReset':case 'studyCampaign':case 'studyRestore':
+  (panel.classList.contains('guide')?studyRoutes[guideTab]:atlasStudies[current.cat]).handle(key,id,b);break
  case 'lcView':case 'lcKind':case 'lcNotes':case 'lcTemplate':case 'lcExample':case 'lcRelated':case 'lcCompare':case 'lcCopy':case 'lcReset':
   wordingStudio.handle(key,id,b);break
  case 'cpView':case 'cpKind':case 'cpNotes':case 'cpRelated':case 'cpCompare':case 'cpCopy':case 'cpReset':
@@ -773,7 +781,7 @@ function action(b){
  case 'resetLab':openGuide('type');break
  case 'script':chooseScript(id,b);break
  case 'cat':
-  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='H'?'#history':id==='PT'?'#patterns':id==='IM'?'#methods':id==='IK'?'#inks':id==='LC'?'#legalcopy':id==='CP'?'#proofs':id==='PD'?'#prepress':id==='FM'?'#formats':id==='FD'?'#folding':id==='PS'?'#papers':id==='BD'?'#binding':id==='PF'?'#printing':id==='TX'?'#textures':id==='PM'?'#motifs':id==='JP'?'#japanese':id==='KR'?'#korean':id==='VR'?'#retro':id==='DG'?'#digital':id==='AG'?'#analog':id==='LP'?'#lowpoly':id==='IS'?'#isometric':id==='PX'?'#pixel':id==='GM'?'#game':id==='AN'?'#animation':id==='X'?'#webtoon':id==='O'?'#emoticon':id==='Y'?'#character':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
+  if(!onlySaved&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='I'?'#illustration':id==='T'?'#typography':id==='C'?'#color':id==='D'?'#layout':id==='B'?'#logo':id==='K'?'#packaging':id==='V'?'#identity':id==='H'?'#history':id==='PT'?'#patterns':id==='IM'?'#methods':id==='IK'?'#inks':atlasStudies[id]?'#'+atlasStudies[id].route:id==='LC'?'#legalcopy':id==='CP'?'#proofs':id==='PD'?'#prepress':id==='FM'?'#formats':id==='FD'?'#folding':id==='PS'?'#papers':id==='BD'?'#binding':id==='PF'?'#printing':id==='TX'?'#textures':id==='PM'?'#motifs':id==='JP'?'#japanese':id==='KR'?'#korean':id==='VR'?'#retro':id==='DG'?'#digital':id==='AG'?'#analog':id==='LP'?'#lowpoly':id==='IS'?'#isometric':id==='PX'?'#pixel':id==='GM'?'#game':id==='AN'?'#animation':id==='X'?'#webtoon':id==='O'?'#emoticon':id==='Y'?'#character':id==='Z'?'#3d':id==='F'?'#motion':id==='Q'?'#advertising':id==='U'?'#social':id==='S'?'#presentations':id==='J'?'#infographics':id==='N'?'#icons':id==='M'?'#mobile':id==='W'?'#web':id==='E'?'#editorial':id==='R'?'#poster':''))
   cat=id;group='';render()
   if(compactIndex.matches)indexOpen(id==='A'&&!query.value&&!onlySaved)
   const selected=$('#cats [data-action=cat][aria-pressed=true]')
@@ -792,7 +800,7 @@ function action(b){
  case 'openType':detail(typeMap.get(id),typeLibrary);break
  case 'detail':{
   const fromGuide=panel.open&&panel.classList.contains('guide')
-  const list=b.closest('.txLab')?[...new Set(guideTab==='methods'?methodPair:guideTab==='inks'?inkPair:guideTab==='legalcopy'?wordingPair:guideTab==='proofs'?proofPair:guideTab==='prepress'?prepressPair:guideTab==='formats'?formatPair:guideTab==='folding'?foldPair:guideTab==='papers'?paperPair:guideTab==='binding'?bindPair:guideTab==='printing'?pressPair:texturePair)]:b.closest('.pmLab')?[...new Set(motifPair)]:b.closest('.ptLab')?[...new Set(patternPair)]:b.closest('.movementLab')?[...new Set(movementPair)]:b.closest('.japaneseLab')?[...new Set(japanesePair)]:b.closest('.koreanLab')?[...new Set(koreanPair)]:b.closest('.retroLab')?[...new Set(retroPair)]:b.closest('.digitalLab')?[...new Set(digitalPair)]:b.closest('.analogLab')?[...new Set(analogPair)]:b.closest('.polyLab')?[...new Set(polyPair)]:b.closest('.isoLab')?[...new Set(isoPair)]:b.closest('.pxLab')?[...new Set(pixelPair)]:b.closest('.gmLab')?[...new Set(gamePair)]:b.closest('.anLab')?[...new Set(animPair)]:b.closest('.wtLab')?[...new Set(toonPair)]:b.closest('.stLab')?[...new Set(stickerPair)]:b.closest('.chLab')?[...new Set(characterPair)]:b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
+  const list=b.closest('.txLab')?[...new Set(guideTab==='methods'?methodPair:guideTab==='inks'?inkPair:studyRoutes[guideTab]?studyRoutes[guideTab].pair:guideTab==='legalcopy'?wordingPair:guideTab==='proofs'?proofPair:guideTab==='prepress'?prepressPair:guideTab==='formats'?formatPair:guideTab==='folding'?foldPair:guideTab==='papers'?paperPair:guideTab==='binding'?bindPair:guideTab==='printing'?pressPair:texturePair)]:b.closest('.pmLab')?[...new Set(motifPair)]:b.closest('.ptLab')?[...new Set(patternPair)]:b.closest('.movementLab')?[...new Set(movementPair)]:b.closest('.japaneseLab')?[...new Set(japanesePair)]:b.closest('.koreanLab')?[...new Set(koreanPair)]:b.closest('.retroLab')?[...new Set(retroPair)]:b.closest('.digitalLab')?[...new Set(digitalPair)]:b.closest('.analogLab')?[...new Set(analogPair)]:b.closest('.polyLab')?[...new Set(polyPair)]:b.closest('.isoLab')?[...new Set(isoPair)]:b.closest('.pxLab')?[...new Set(pixelPair)]:b.closest('.gmLab')?[...new Set(gamePair)]:b.closest('.anLab')?[...new Set(animPair)]:b.closest('.wtLab')?[...new Set(toonPair)]:b.closest('.stLab')?[...new Set(stickerPair)]:b.closest('.chLab')?[...new Set(characterPair)]:b.closest('.vlLab')?[...new Set(volumePair)]:b.closest('.mtLab')?[...new Set(motionPair)]:b.closest('.cpLab')?[...new Set(campaignPair)]:b.closest('.soLab')?[...new Set(socialPair)]:b.closest('.slLab')?[...new Set(slidePair)]:b.closest('#igResult')?[...new Set(infoPair)]:b.closest('#mobResult')?[...new Set(mobilePair)]:b.closest('#webResult')?[...new Set(webPair)]:b.closest('#edResult')?[...new Set(editorialPair)]:fromGuide?Array.from(b.closest('.thumbs').children,n=>get(n.dataset.id)):b.closest('#feature')?slides.map(get):results
   if(fromGuide)guideScroll=panel.scrollTop
   else guideTab=null
   detail(a,list)
@@ -848,7 +856,7 @@ document.addEventListener('keydown',e=>{
 })
 query.addEventListener('input',()=>{group='';if(compactIndex.matches)indexOpen(!query.value&&cat==='A');render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR','#patterns':'PT','#methods':'IM','#inks':'IK','#legalcopy':'LC','#proofs':'CP','#prepress':'PD','#formats':'FM','#folding':'FD','#papers':'PS','#binding':'BD','#printing':'PF','#textures':'TX','#motifs':'PM','#japanese':'JP','#history':'H'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR','#patterns':'PT','#methods':'IM','#inks':'IK','#copywriting':'CW','#initials':'IN','#worldcards':'DC','#legalcopy':'LC','#proofs':'CP','#prepress':'PD','#formats':'FM','#folding':'FD','#papers':'PS','#binding':'BD','#printing':'PF','#textures':'TX','#motifs':'PM','#japanese':'JP','#history':'H'}[location.hash]
  if(!target)return
  cat=target;onlySaved=false;group='';query.value=''
  render()
