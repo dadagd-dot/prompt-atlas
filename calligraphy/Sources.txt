@@ -1,5 +1,7 @@
 도판별 소장처 및 공개 이미지 출처
-JPG는 Wikimedia Commons와 Internet Archive의 공개 영인 이미지를 변경 없이 수록했습니다. SVG는 각 영인 이미지를 포함하고 도감의 관심 위치, 확대 보기와 펜촉 안내을 추가했습니다. 각도와 높이는 현대 연습용 제안입니다.
+JPG 파일은 Wikimedia Commons와 Internet Archive에서 공개한 영인본입니다. SVG 해설 도판에는 관찰할 위치와 확대 화면, 펜촉 각도를 표시했습니다. 각도와 몸통 높이는 현대 연습용 제안입니다.
+r은 앞면, v는 뒷면입니다. n23과 n12는 Internet Archive 뷰어의 스캔 순번입니다.
+CL001과 MS003은 같은 시도서의 10r을 각각 글자와 장식에 초점을 맞춰 살펴봅니다.
 
 CL001 · 『시도서』 W.246 · 10r
 월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
@@ -56,3 +58,4 @@ HMML, Insular · https://hmmlschool.org/latin-insular/
 Paul Shaw, Blue Pencil no. 19 · https://www.paulshawletterdesign.com/2012/01/blue-pencil-no-19%E2%80%94lettering-by-andrew-haslam/
 BiblioPhilly, Antiphonarium · https://bibliophilly.library.upenn.edu/viewer.php?id=1933%E2%80%9136%E2%80%911
 Free Library of Philadelphia, Pennsylvania German Fraktur · https://libwww.freelibrary.org/digital/feature/fraktur/
+영국도서관, Add MS 11848 · https://searcharchives.bl.uk/catalog/040-002041551
