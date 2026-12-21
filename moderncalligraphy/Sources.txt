@@ -1,0 +1,58 @@
+근현대 서양 캘리그래피 · 작품 자료
+MC001–008은 고전 글씨본과 서간의 공개 영인 이미지입니다. n 뒤 숫자는 Internet Archive 스캔 순번입니다. MC009–012는 기법을 비교하기 위해 직접 설계한 디지털 레터링 시안입니다.
+펜 각도와 필압 단계는 오늘날 연습을 위한 제안이며 원작에서 측정한 값이 아닙니다. 필압은 1에서 5까지의 상대적인 단계입니다.
+
+MC001 · 『The Universal Penman』 〈Virtue〉 · n54
+조지 비컴 편 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/gri_33125008538056/page/n54/mode/1up
+
+MC002 · 젬 시티 비즈니스 칼리지 발신 편지 · 퀸시
+Gem City Business College · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Spencerian_example.jpg
+
+MC003 · 『La Operina』 알파벳과 이음 예시 · n17
+루도비코 델리 아리기 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/laoperinadiludou00arri/page/n17/mode/1up
+
+MC004 · 『The Palmer Method of Business Writing』 연습 115·116 · n78
+오스틴 노먼 팔머 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/palmermethodofbu00palmrich/page/n78/mode/1up
+
+MC005 · 『The Zanerian Manual』 서간 예문 · n13
+제이너 앤 블로서 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/zanerianmanualof00zane/page/n13/mode/1up
+
+MC006 · 『The Zanerian Manual』 장식 낱말 글씨본 · n18
+제이너 앤 블로서 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/zanerianmanualof00zane/page/n18/mode/1up
+
+MC007 · 『The Universal Penman』 타원 장식 도판 · n40
+조지 비컴 편 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/gri_33125008538056/page/n40/mode/1up
+
+MC008 · 『The Zanerian Manual』 상단 깃털 장식 · n40
+제이너 앤 블로서 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/zanerianmanualof00zane/page/n40/mode/1up
+
+MC009 · Studio Open Day · 행사 포스터
+Prompt Atlas · 창작 시안
+https://dadagd-dot.github.io/prompt-atlas/moderncalligraphy/MC009.jpg
+
+MC010 · The Sunday Club · 피크닉 초대장
+Prompt Atlas · 창작 시안
+https://dadagd-dot.github.io/prompt-atlas/moderncalligraphy/MC010.jpg
+
+MC011 · Olive House · 웰컴 카드
+Prompt Atlas · 창작 시안
+https://dadagd-dot.github.io/prompt-atlas/moderncalligraphy/MC011.jpg
+
+MC012 · The Letter Shop · 제품 라벨
+Prompt Atlas · 창작 시안
+https://dadagd-dot.github.io/prompt-atlas/moderncalligraphy/MC012.jpg
+
+연습에 참고한 자료
+H. C. Spencer, Spencerian Key to Practical Penmanship · https://archive.org/details/cu31924029485467
+Copperplate vs. Spencerian · https://www.logoscalligraphy.com/blog/copperplate-vs-spencerian
+William Mitchell, Italic · https://williammitchellcalligraphy.co.uk/wp-content/uploads/2019/12/Pens-and-Calligraphy.pdf#page=8
+Tombow, Brush lettering · https://blog.tombowusa.com/2019/03/11/5-ps-of-brush-calligraphy-and-hand-lettering/
+Tombow, Faux calligraphy · https://blog.tombowusa.com/2018/08/15/faux-calligraphy/

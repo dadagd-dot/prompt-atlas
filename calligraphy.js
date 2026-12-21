@@ -56,7 +56,7 @@ function mountCalligraphy(a,onAngle){
   g.lineWidth=width;g.strokeStyle=col;g.stroke()
  }
  // Sweep a flat nib along the path. The nib edge stays at a fixed angle.
- function ink(g,pts,size=24){
+ function flatNib(g,pts,size=24){
   const rad=angle*Math.PI/180,dx=Math.cos(rad)*size/2,dy=-Math.sin(rad)*size/2
   g.fillStyle='#221e19';g.strokeStyle='#221e19';g.lineWidth=1.25
   g.beginPath()
@@ -66,8 +66,11 @@ function mountCalligraphy(a,onAngle){
   })
   g.fill();g.stroke()
  }
+ const modern=a.cat==='MC'?modernPen(a,line,flatNib):null
+ const ink=modern?.ink||flatNib
  function preview(){
   const g=context(demo),r=angle*Math.PI/180
+  if(modern)return modern.preview(g)
   line(g,20,78,132,78,'#8f8473')
   line(g,52-18*Math.cos(r),78+18*Math.sin(r),52+69*Math.cos(r),78-69*Math.sin(r),'#b43b1d',7)
   line(g,145,17,145,89,'#c3bbab')
@@ -79,17 +82,24 @@ function mountCalligraphy(a,onAngle){
  }
  function redraw(){
   const g=context(pad),top=108-a.height*12
-  g.setLineDash([5,5])
-  for(const y of [top-36,252-top])line(g,14,y,506,y,'#cbbda8')
-  g.setLineDash([])
-  for(const y of [top,216-top])line(g,14,y,506,y,'#ad846e')
-  for(let j=0;j<a.height;j++){g.fillStyle=j%2?'#c2b59d':'#786d5a';g.fillRect(14,top+j*24,6,24)}
+  if(modern)modern.guides(g)
+  else{
+   g.setLineDash([5,5])
+   for(const y of [top-36,252-top])line(g,14,y,506,y,'#cbbda8')
+   g.setLineDash([])
+   for(const y of [top,216-top])line(g,14,y,506,y,'#ad846e')
+   for(let j=0;j<a.height;j++){g.fillStyle=j%2?'#c2b59d':'#786d5a';g.fillRect(14,top+j*24,6,24)}
+  }
   for(const s of strokes)ink(g,s)
   $('#penUndo').disabled=$('#penClear').disabled=!strokes.length
  }
- function update(){angle=+slider.value;preview();redraw();onAngle(angle)}
- slider.oninput=update
- $('#nibDefault').onclick=()=>{slider.value=a.angle;update()}
+ function update(reset){
+  const settings=modern?.sync(reset)
+  angle=+slider.value
+  preview();redraw();onAngle(settings||angle)
+ }
+ for(const input of modern?.controls||[slider])input.oninput=()=>update(false)
+ $('#nibDefault').onclick=()=>{slider.value=a.angle;update(true)}
  const point=e=>{const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*520/r.width,(e.clientY-r.top)*216/r.height]}
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button!==0)return
