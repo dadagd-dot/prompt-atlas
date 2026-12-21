@@ -1,0 +1,50 @@
+도판별 소장처 및 공개 이미지 출처
+JPG는 Wikimedia Commons의 공개 영인 이미지를 변경 없이 수록했습니다. SVG는 각 영인 이미지를 포함하고 도감의 관심 위치, 확대 보기와 추천 색을 추가했습니다. 확대 범위와 색은 해설을 위한 편집자의 선택입니다.
+
+MS001 · 『시도서』 W.90 · 22r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Initial_%22D%22_with_the_Annunciation,_Walters_Manuscript_W.90,_fol._22r.jpg
+
+MS002 · 『시도서』 W.39 · 91r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Initial_%22D%22_with_the_Annunciation_to_the_Shepherds;_marginal_drollery_of_a_dragon,_Walters_Manuscript_W.39,_fol._91r.jpg
+
+MS003 · 『시도서』 W.246 · 10r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Walters_Manuscript_W.246,_fol._10r.jpg
+
+MS004 · 『러트럴 시편집』 Add MS 42130 · 74v 하단 세부
+영국도서관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Two_men_threshing_sheaf_-_Luttrell_Psalter_(c.1325-1335),_f.74v_-_BL_Add_MS_42130.jpg
+
+MS005 · 『시도서』 W.246 · 22r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Walters_Manuscript_W.246,_fol._22r.jpg
+
+MS006 · 『러트럴 시편집』 Add MS 42130 · 51r
+영국도서관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Psalm_26_(27);_Thomas_Becket_-_Luttrell_Psalter_(c.1325-1335),_f.51_-_BL_Add_MS_42130.jpg
+
+MS007 · 『린디스판 복음서』 Cotton MS Nero D IV · 27r
+영국도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:LindisfarneFol27rIncipitMatt.jpg
+
+MS008 · 『켈스의 서』 MS 58 · 34r
+더블린 트리니티 칼리지 도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:KellsFol034rChiRhoMonogram.jpg
+
+MS009 · 『시도서』 W.246 · 106r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Walters_Manuscript_W.246,_fol._106r.jpg
+
+MS010 · 『시도서』 W.246 · 58r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Walters_Manuscript_W.246,_fol._58r.jpg
+
+MS011 · 『시도서』 W.189 · 19v
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Annunciation,_Walters_Manuscript_W.189,_fol._19v.jpg
+
+MS012 · 『베리 공의 매우 호화로운 시도서』 Ms. 65 · 10v
+샹티이 콩데 미술관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_octobre.jpg

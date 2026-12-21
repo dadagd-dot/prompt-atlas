@@ -1,11 +1,12 @@
 'use strict'
 function makeStudy({id,route,title,rows,orgs,sources,groups,summary,note,tip,downloads}){
- const writing=id==='CW',initial=id==='IN'
+ const writing=id==='CW',initial=id==='IN',ms=id==='MS'
  const kinds=writing?{design:'문구 작성',sample:'타이포와 배치',fix:'문장 다듬기'}:{design:'도안 제작',sample:'매체 적용',fix:'시안 검토'}
- const modes={surface:writing?'적용 예시':'창작 도안',use:writing?'수정 전후':'구조와 배색',both:'함께 보기'}
- const label=writing?'카피 비교와 편집':initial?'머리글자 비교':'세계 카드 비교'
- const task=writing?'각각의 목적, 문장의 길이와 어조, 활자 위계를 비교해줘. 같은 내용을 두 방식으로 쓰고 한 지면에서 어떻게 연결할지 보여줘.':initial?'같은 글자를 써서 두 시안을 나란히 설계해줘. 획, 속공간, 모티프, 본문과의 관계를 비교하고 두 용어를 동시에 적용할 수 있는지도 설명해줘.':'두 양식을 따로 그려서 패의 비율, 무늬와 숫자의 위치, 상징과 배색을 비교해줘. 지역과 판본에 따른 차이와 새로 해석한 부분을 밝혀줘.'
+ const modes=ms?{surface:'필사본 도판',use:'확대와 배색',both:'함께 보기'}:{surface:writing?'적용 예시':'창작 도안',use:writing?'수정 전후':'구조와 배색',both:'함께 보기'}
+ const label=ms?'필사본 장식 비교':writing?'카피 비교와 편집':initial?'머리글자 비교':'세계 카드 비교'
+ const task=ms?'두 필사본의 모티프와 위치, 읽는 순서, 배색을 비교해줘. 같은 본문을 두 방식으로 조판하고 함께 쓸 수 있는 요소와 그 이유도 알려줘.':writing?'각각의 목적, 문장의 길이와 어조, 활자 위계를 비교해줘. 같은 내용을 두 방식으로 쓰고 한 지면에서 어떻게 연결할지 보여줘.':initial?'같은 글자를 써서 두 시안을 나란히 설계해줘. 획, 속공간, 모티프, 본문과의 관계를 비교하고 두 용어를 동시에 적용할 수 있는지도 설명해줘.':'두 양식을 따로 그려서 패의 비율, 무늬와 숫자의 위치, 상징과 배색을 비교해줘. 지역과 판본에 따른 차이와 새로 해석한 부분을 밝혀줘.'
  function prompt(a,kind='design',subject='',spec=''){
+  if(ms)return manuscriptPrompt(a,kind,subject,spec)
   const lead=`‘${subject||(writing?a.use:a.example)}’에 적용할 ${a.name} (${a.en}) 작업을 도와줘.
 ${spec||'필요한 대상과 매체, 작업 조건을 먼저 질문해줘.'}
 ${a.desc}
@@ -29,8 +30,13 @@ ${writing?'문구 틀\n':'참고 배색 '}${a.template}
   const [name,en,use,desc,layout,reason]=row
   const [example,check,peer,related,tags,colors]=writing?[row[7],...row.slice(9)]:row.slice(6)
   const no=i+1,num=id+String(no).padStart(3,'0'),lines=s=>s.replaceAll('~','\n')
-  const a={id:id+no,no,num,name,en,use,site:use,desc,layout,reason,check,peer:id+peer,related,source:sources[i],org:orgs[i],group:groups[Math.floor(i*groups.length/rows.length)],src:route+'/'+num+'.webp',applied:route+'/'+num+'.svg',example:lines(example),before:writing?lines(row[6]):'',template:writing?lines(row[8]):colors.split(' ').map(c=>'#'+c).join(' ')}
-  a.tags=[tags,writing?'copywriting 카피 문구':initial?'장식 문자 이니셜 필사본 illuminated initials':'세계 카드 playing cards',layout,reason,a.before,a.example,a.template,check,a.org].join(' ')
+  const a={id:id+no,no,num,name,en,use,site:use,desc,layout,reason,check,peer:id+peer,related,source:sources[i],org:orgs[i],group:groups[Math.floor(i*groups.length/rows.length)],src:route+'/'+num+(ms?'.jpg':'.webp'),applied:route+'/'+num+'.svg',example:lines(example),before:writing?lines(row[6]):'',template:writing?lines(row[8]):colors.split(' ').map(c=>'#'+c).join(' ')}
+  if(ms){
+   const {spot,tag,project,license,rights,roles}=manuscriptExamples[i]
+   const colorPlan=a.template.split(' ').map((c,j)=>roles[j]+' '+c).join(', ')
+   Object.assign(a,{spot,tag,project,license,rights,roles,colorPlan,site:example})
+  }
+  a.tags=[tags,ms?'중세 필사본 장식 사본 medieval manuscript '+a.spot+' '+a.project:writing?'copywriting 카피 문구':initial?'장식 문자 이니셜 필사본 illuminated initials':'세계 카드 playing cards',layout,reason,a.before,a.example,a.template,check,a.org].join(' ')
   a.prompt=prompt(a);a.sample=prompt(a,'sample');a.fix=prompt(a,'fix')
   a.mix=`${name} (${en})을 적용해줘. ${reason} ${layout} ${writing?'확인되지 않은 내용은 질문해줘.':'참고 배색 '+a.template} ${check}`
   return a
@@ -40,18 +46,18 @@ ${writing?'문구 틀\n':'참고 배색 '}${a.template}
  const intro=()=>`<div><strong>${group||title+' '+rows.length+'편'}</strong><p>${summary}</p></div>${button('guide',route,label,label+' '+icon('arrow'))}`
  const picker=()=>`<select id="studyGallery" aria-label="${title} 도판 보기">${Object.entries(modes).map(([k,v])=>`<option value="${k}" ${gallery===k?'selected':''}>${v}</option>`).join('')}</select>`
  function frame(a,view='surface',zoomable=false){
-  return `<span class="txPhotos ${view}">${(view==='both'?['surface','use']:[view]).map(v=>{
-   const pic=v==='surface',caption=pic?a.use:modes.use
+  return `<span class="txPhotos ${view}${ms?' folioPlate':''}">${(view==='both'?['surface','use']:[view]).map(v=>{
+   const pic=v==='surface',caption=pic?(ms?a.example:a.use):modes.use
    const img=`<img src="${pic?a.src:a.applied}" alt="${esc(pic?a.name+' · '+a.example:writing?'수정 전 '+a.before+' / 개선 예 '+a.example:a.reason+' '+a.layout+' '+a.template)}" loading="${zoomable?'eager':'lazy'}" width="900" height="900">`
    return zoomable?`<button data-action="zoom" data-id="${a.id}" aria-label="${caption} 확대">${img}<span>${caption} ${icon('zoom')}</span></button>`:img
   }).join('')}</span>`
  }
- const source=a=>`<a class="pmLink" href="${esc(a.source)}" target="_blank" rel="noopener noreferrer">${esc(a.org)} · 참고 자료 ↗</a>`
+ const source=a=>ms?`<div class="msCredit"><a href="${esc(a.source)}" target="_blank" rel="noopener noreferrer">${a.org} · 공개 도판 ↗</a>　<a href="${a.rights}" target="_blank" rel="noopener noreferrer">${a.license} ↗</a></div>`:`<a class="pmLink" href="${esc(a.source)}" target="_blank" rel="noopener noreferrer">${esc(a.org)} · 참고 자료 ↗</a>`
  const views=()=>colorSwitch('studyView',Object.entries(modes),mode,'이미지 보기')
- const field=ph=>`<label class="txField">적용 대상<input id="studySubject" maxlength="100" placeholder="${ph}" value="${esc(subject)}" autocomplete="off"></label><label class="txField">${writing?'작성 조건 또는 원문':initial?'첫 글자와 본문, 판형':'패의 주제와 규격'}<textarea id="studySpec" rows="3" maxlength="2000" placeholder="${writing?'독자와 매체, 포함할 내용이나 고치고 싶은 문장':initial?'예) B로 시작하는 동화의 첫 장, 세 줄 높이':'예) 항해를 주제로 한 기념 카드, 63 × 88 mm'}">${esc(spec)}</textarea></label>`
- const file=(path,label)=>`<a download="${path.split('/').pop()}" href="${downloads?.[path]||path}">${label} ↓</a>`
- const palette=a=>`<div class="studyPalette">${a.template.split(' ').map(c=>`<span><i style="background:${c}"></i>${c}</span>`).join('')}</div>`
- const sample=a=>writing?`<p class="studyText"><strong class="studyCon">수정 전</strong>${esc(a.before)}</p><p class="studyText"><strong class="studyPro">개선 예문</strong>${esc(a.example)}</p>`:`<p class="studyText"><strong>${esc(a.example)}</strong>${a.reason}</p>`
+ const field=ph=>`<label class="txField">적용 대상<input id="studySubject" maxlength="100" placeholder="${ph}" value="${esc(subject)}" autocomplete="off"></label><label class="txField">${writing?'작성 조건 또는 원문':ms?'본문과 판형, 원하는 장식':initial?'첫 글자와 본문, 판형':'패의 주제와 규격'}<textarea id="studySpec" rows="3" maxlength="2000" placeholder="${writing?'독자와 매체, 포함할 내용이나 고치고 싶은 문장':ms?'예) A5 세로, 한글 산문 12행, 하단 여백에 작은 새':initial?'예) B로 시작하는 동화의 첫 장, 세 줄 높이':'예) 항해를 주제로 한 기념 카드, 63 × 88 mm'}">${esc(spec)}</textarea></label>`
+ const file=(path,label)=>`<a download="${path.split('/').pop()}" href="${ms?manuscriptFile(path):downloads?.[path]||path}">${label} ↓</a>`
+ const palette=a=>`<div class="studyPalette">${a.template.split(' ').map((c,i)=>`<span><i style="background:${c}"></i>${ms?`<small>${a.roles[i]}</small>`:''}${c}</span>`).join('')}</div>`
+ const sample=a=>writing?`<p class="studyText"><strong class="studyCon">수정 전</strong>${esc(a.before)}</p><p class="studyText"><strong class="studyPro">개선 예문</strong>${esc(a.example)}</p>`:`<p class="studyText"><strong>${esc(a.example)}</strong>${ms?`<b>장식 모티프 · ${a.spot}</b>\n`:''}${a.reason}</p>`
  const template=writing?'문구 틀':'배색 코드'
  function detailView(a,heading){
   if(guideTab!==route||!pair?.includes(a)){mode='both';subject='';spec=''}
@@ -63,9 +69,9 @@ ${writing?'문구 틀\n':'참고 배색 '}${a.template}
   <div class="txStudy"><div>
   <div id="studyBoard">${frame(a,mode,true)}</div>
   <small>${note}</small>
-  <div class="brandFiles">${file(a.src,'시안 WebP')}${file(a.applied,modes.use+' SVG')}<button data-action="studyNotes">분석 메모 복사</button></div>
+  <div class="brandFiles">${file(a.src,ms?'도판 JPG':'시안 WebP')}${file(a.applied,modes.use+' SVG')}<button data-action="studyNotes">분석 메모 복사</button></div>
   <section class="txPalette"><h4>${template}</h4>${writing?`<p class="studyText">${esc(a.template)}</p>`:palette(a)}<div class="brandFiles"><button data-action="studyTemplate">${icon('copy')} ${template} 복사</button></div></section>
-  <section class="txPalette"><h4>${writing?'타이포그래피와 배치':'구조와 배치'}</h4><p>${a.layout}</p></section>
+  <section class="txPalette"><h4>${writing?'타이포그래피와 배치':ms?'페이지 구성':'구조와 배치'}</h4><p>${a.layout}</p></section>
   </div><div class="mtNotes"><section><h4>뜻과 쓰임</h4><p>${a.desc}</p></section>
   <section><h4>${a.use}</h4>${sample(a)}
   ${writing?`<div class="brandFiles"><button data-action="studyExample">${icon('copy')} 예문 복사</button></div><h4>문구 작성법</h4><p>${a.reason}</p>`:''}</section>
@@ -73,7 +79,7 @@ ${writing?'문구 틀\n':'참고 배색 '}${a.template}
   ${source(a)}<button class="studyLink" data-action="studyRelated" data-id="${a.related}">${get(a.related).name} 함께 보기 ↗</button></section></div></div>
   <div class="typeInfo brandInfo"><div class="txOptions"><h4>제작 방향</h4>
   ${colorSwitch('studyKind',Object.entries(kinds),kind,'프롬프트 종류')}
-  ${field(writing?a.use:a.example)}<small id="studyTip"></small><button data-action="studyReset" id="studyReset" hidden>편집 내용 대신 현재 설정 적용</button></div>
+  ${field(ms?a.project:writing?a.use:a.example)}<small id="studyTip"></small><button data-action="studyReset" id="studyReset" hidden>편집 내용 대신 현재 설정 적용</button></div>
   <div class="prompt"><label for="prompt">제작 프롬프트</label><textarea id="prompt" rows="12"></textarea>
   <div class="actions">${button('edited',a.id,'편집한 프롬프트 복사',icon('copy')+'프롬프트 복사','solid')}${addBtn(a,true)}</div></div></div></div>`,heading,'detail '+id)
   $('#prompt').oninput=()=>{drafts[kind]=$('#prompt').value;$('#studyReset').hidden=false}
@@ -126,17 +132,18 @@ ${writing?'문구 틀\n':'참고 배색 '}${a.template}
   if(key==='studyRestore')document.querySelectorAll('.campaign [data-line]').forEach(t=>{const i=t.dataset.line;t.value=campaign[i]=library[i].example})
   if(key==='studyExample')copy(current.example,'개선 예문을 복사했어요.')
   if(key==='studyTemplate')copy(current.template,template+' 복사 완료')
-  if(key==='studyNotes')copy([current.name+' · '+current.en,subject||(writing?current.use:current.example),spec,current.desc,current.example,current.reason,current.layout,current.template,current.check,current.source].filter(Boolean).join('\n'),'분석 메모를 복사했어요.')
+  if(key==='studyNotes')copy([current.name+' · '+current.en,subject||(writing?current.use:current.example),spec,current.desc,current.example,current.reason,current.layout,current.colorPlan||current.template,current.check,current.source].filter(Boolean).join('\n'),'분석 메모를 복사했어요.')
   if(key==='studyRelated')detail(get(value),[current,get(value)])
   if(key==='studyCompare')openGuide(route,current.id)
-  if(key==='studyCopy')copy(`‘${subject||(writing?pair[0].use:pair[0].example)}’에 두 방식을 적용해줘.
+  if(key==='studyCopy')copy(`‘${subject||(ms?pair[0].project:writing?pair[0].use:pair[0].example)}’에 두 방식을 적용해줘.
 ${spec||'필요한 조건을 먼저 질문해줘.'}
-${pair.map((a,i)=>`${i+1}. ${a.name} (${a.en}) — ${a.desc} ${a.layout} ${a.template}`).join('\n')}
+${pair.map((a,i)=>`${i+1}. ${a.name} (${a.en}) — ${a.desc} ${a.layout} ${a.colorPlan||a.template}${ms?' '+a.example+' '+a.reason+' '+a.source:''}`).join('\n')}
 ${task}`)
  }
  return {id,route,title,label,library,intro,picker,frame,detail:detailView,guide,compare,handle,change,get pair(){return pair},get gallery(){return gallery},set gallery(v){gallery=v}}
 }
 const atlasStudies={
+ MS:makeStudy(manuscriptStudy),
  IN:makeStudy({id:'IN',route:'initials',title:'장식 머리글자',rows:initialRows,groups:initialGroups,orgs:initialOrgs,sources:initialSources,downloads:globalThis.initialDownloads,
  summary:'같은 D에 새가 깃들고, 꽃이 피고, 배가 떠납니다. 동물의 몸으로 획을 그리면 글자의 구조도 달라집니다.',
  tip:'새를 지워도 D가 남으면 새는 글자 안에 사는 존재입니다. 용을 지울 때 둥근 획도 사라지면 동물형입니다. 덩굴에 앉은 새가 본문의 사건까지 보여 준다면 식물 장식과 생물, 서사라는 분류가 겹칠 수 있습니다.',
