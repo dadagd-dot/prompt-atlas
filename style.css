@@ -1804,12 +1804,12 @@ button.stScreen{cursor:zoom-in}
 }
 
 /* Texture and printing reference sheets */
-.grid .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .art,.list .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .art{aspect-ratio:5/4}
+.grid .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .art,.list .card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .art{aspect-ratio:5/4}
 .txPhotos{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:10px}
 .txPhotos.both{grid-template-columns:repeat(2,minmax(0,1fr))}
 .txPhotos img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .txPhotos{height:100%;gap:2px}
-.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .txPhotos img{height:100%;min-height:0}
+.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .txPhotos{height:100%;gap:2px}
+.card:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .txPhotos img{height:100%;min-height:0}
 .txStudy{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px}
 :is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard,#imBoard,#ikBoard,#cpBoard,#lcBoard,#studyBoard) .txPhotos:not(.both){max-width:492px;margin:auto}
 :is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard,#imBoard,#ikBoard,#cpBoard,#lcBoard,#studyBoard) button{display:block;text-align:left;cursor:zoom-in}
@@ -1821,9 +1821,9 @@ button.stScreen{cursor:zoom-in}
 .txStudy .brandFiles a:hover{text-decoration:underline}
 .txPalette{border-top:1px solid var(--line);margin-top:13px;padding-top:16px}
 .txPalette h4,.txOptions h4{font-size:15px;margin-bottom:10px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .webSwatches,.txLab .webSwatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .webSwatches i{height:42px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .webSwatches code,.txLab .webSwatches code{font-size:11px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .webSwatches,.txLab .webSwatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .webSwatches i{height:42px}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .webSwatches code,.txLab .webSwatches code{font-size:11px}
 .txLab .webSwatches i{height:32px}
 .txField{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:16px 0}
 .txField input{font-weight:400;flex:1;min-width:0;font-size:16px;border:1px solid #ccc;border-radius:5px;padding:8px 10px}
@@ -1836,21 +1836,21 @@ button.stScreen{cursor:zoom-in}
 :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) b{display:block;margin-top:9px}
 :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) p{font-size:14px;margin:10px 0;line-height:1.65}
 :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) .txPhotos.both{gap:4px}
-:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .colorSwitch,.txLab .colorSwitch{flex-wrap:wrap}
+:is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .colorSwitch,.txLab .colorSwitch{flex-wrap:wrap}
 @media(max-width:950px){
  .txStudy{grid-template-columns:minmax(0,1fr);gap:12px}
  .txStudy .mtNotes section:first-child{border-top:1px solid var(--line);padding-top:12px}
 }
 @media(max-width:650px){
- :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .webSwatches{gap:3px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .webSwatches code{font-size:10px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .webSwatches{gap:3px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .webSwatches code{font-size:10px}
  .txLab .webSwatches{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}
  :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair){gap:9px}
  :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) p,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) b,:is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) .pmLink{font-size:13px}
  :is(#txPair,#pfPair,#bdPair,#psPair,#fdPair,#fmPair,#pdPair,#imPair,#ikPair,#cpPair,#lcPair,#studyPair) .txPhotos.both{grid-template-columns:1fr}
  :is(#txBoard,#pfBoard,#bdBoard,#psBoard,#fdBoard,#fmBoard,#pdBoard,#imBoard,#ikBoard,#cpBoard,#lcBoard,#studyBoard) button span{font-size:13px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .colorSwitch,.txLab .colorSwitch{gap:4px}
- :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS) .colorSwitch button,.txLab .colorSwitch button{font-size:13px;padding:0 8px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .colorSwitch,.txLab .colorSwitch{gap:4px}
+ :is(.TX,.PF,.BD,.PS,.FD,.FM,.PD,.IM,.IK,.CP,.LC,.CW,.DC,.IN,.MS,.CL) .colorSwitch button,.txLab .colorSwitch button{font-size:13px;padding:0 8px}
  #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery,#prepressGallery,#methodGallery,#inkGallery,#proofGallery,#wordingGallery,#studyGallery){gap:8px}
  #filters:has(#textureGallery,#pressGallery,#bindGallery,#paperGallery,#foldGallery,#formatGallery,#prepressGallery,#methodGallery,#inkGallery,#proofGallery,#wordingGallery,#studyGallery) select{font-size:13px;padding:6px}
 }
@@ -2011,31 +2011,31 @@ button.fmScale{cursor:zoom-in}
 
 /* Visual and writing studies */
 
-.card:is(.CW,.DC,.IN,.MS) .art .txPhotos img{object-fit:contain;background:#f6f5ee}
-.grid .card:is(.CW,.DC,.IN,.MS) .art,.list .card:is(.CW,.DC,.IN,.MS) .art{aspect-ratio:1}
-#studyPair .pmLink,:is(.CW,.DC,.IN,.MS) .pmLink,.studyLink{display:block;white-space:normal;overflow-wrap:anywhere;margin-top:10px;line-height:1.6}
+.card:is(.CW,.DC,.IN,.MS,.CL) .art .txPhotos img{object-fit:contain;background:#f6f5ee}
+.grid .card:is(.CW,.DC,.IN,.MS,.CL) .art,.list .card:is(.CW,.DC,.IN,.MS,.CL) .art{aspect-ratio:1}
+#studyPair .pmLink,:is(.CW,.DC,.IN,.MS,.CL) .pmLink,.studyLink{display:block;white-space:normal;overflow-wrap:anywhere;margin-top:10px;line-height:1.6}
 .studyLink{font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:4px}
-:is(.CW,.DC,.IN,.MS) .studyPro,#studyPair .studyPro{color:#006555}
-:is(.CW,.DC,.IN,.MS) .studyCon,#studyPair .studyCon{color:#b63816}
-:is(.CW,.DC,.IN,.MS) .mtNotes p+p{margin-top:9px}
-#studyPair p,:is(.CW,.DC,.IN,.MS) .mtNotes p,:is(.CW,.DC,.IN,.MS) h3 em,:is(.CW,.DC,.IN,.MS) .txPalette p{word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}
+:is(.CW,.DC,.IN,.MS,.CL) .studyPro,#studyPair .studyPro{color:#006555}
+:is(.CW,.DC,.IN,.MS,.CL) .studyCon,#studyPair .studyCon{color:#b63816}
+:is(.CW,.DC,.IN,.MS,.CL) .mtNotes p+p{margin-top:9px}
+#studyPair p,:is(.CW,.DC,.IN,.MS,.CL) .mtNotes p,:is(.CW,.DC,.IN,.MS,.CL) h3 em,:is(.CW,.DC,.IN,.MS,.CL) .txPalette p{word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}
 #studyBoard button span{gap:4px;line-height:1.5}
 #studyBoard button svg{flex-shrink:0}
 #studyPair>div{min-width:0}
 @media(max-width:530px){#studyBoard .txPhotos.both{grid-template-columns:1fr}#studyBoard .txPhotos.both button span{margin-bottom:0}}
-:is(.CW,.DC,.IN,.MS) .serial{white-space:nowrap}
-:is(.CW,.DC,.IN,.MS) .top h2{word-break:keep-all}
+:is(.CW,.DC,.IN,.MS,.CL) .serial{white-space:nowrap}
+:is(.CW,.DC,.IN,.MS,.CL) .top h2{word-break:keep-all}
 @media(max-width:390px){
- :is(.CW,.DC,.IN,.MS) .top h2{font-size:14px}
- :is(.CW,.DC,.IN,.MS) .top h2 button:first-of-type{margin-left:6px}
- :is(.CW,.DC,.IN,.MS) .top{padding-inline:12px}
+ :is(.CW,.DC,.IN,.MS,.CL) .top h2{font-size:14px}
+ :is(.CW,.DC,.IN,.MS,.CL) .top h2 button:first-of-type{margin-left:6px}
+ :is(.CW,.DC,.IN,.MS,.CL) .top{padding-inline:12px}
 }
 
 .studyText{white-space:pre-line;overflow-wrap:anywhere;word-break:keep-all;line-height:1.65}
 .studyText strong{display:block;margin-bottom:3px;font-size:14px}
-:is(.CW,.DC,.IN,.MS) .brandFiles button{display:inline-flex;align-items:center;gap:6px}
-:is(.CW,.DC,.IN,.MS) .brandFiles svg{width:16px;height:16px}
-:is(.CW,.DC,.IN,.MS) .mtNotes .brandFiles{margin:10px 0 16px}
+:is(.CW,.DC,.IN,.MS,.CL) .brandFiles button{display:inline-flex;align-items:center;gap:6px}
+:is(.CW,.DC,.IN,.MS,.CL) .brandFiles svg{width:16px;height:16px}
+:is(.CW,.DC,.IN,.MS,.CL) .mtNotes .brandFiles{margin:10px 0 16px}
 .txField:has(#studySpec){flex-direction:column;align-items:stretch}
 #studySpec{font-size:16px;font-weight:400;line-height:1.55;resize:vertical;padding:8px 10px;border:1px solid #bbb;border-radius:5px;width:100%}
 
@@ -2059,17 +2059,29 @@ button.fmScale{cursor:zoom-in}
 /* Digitized manuscript leaves, including the horizontal bas-de-page detail. */
 .txPhotos.folioPlate img{object-fit:contain;background:#f5f1e8}
 .txPhotos.folioPlate button{align-self:start}
-.grid .card.MS .art{aspect-ratio:4/5}
-.card.MS .art .folioPlate img{background:#f2efe9}
+.grid .card:is(.MS,.CL) .art{aspect-ratio:4/5}
+.card:is(.MS,.CL) .art .folioPlate img{background:#f2efe9}
 .msCredit{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:14px;line-height:1.6}
 .msCredit a{text-decoration:underline;text-underline-offset:3px}
 .msCredit a:last-child{font-size:12px}
-.MS .studyText b,#studyPair .studyText b{font-weight:600;font-size:14px}
+:is(.MS,.CL) .studyText b,#studyPair .studyText b{font-weight:600;font-size:14px}
 #studyPair .folioPlate.both{grid-template-columns:1fr}
-@media(max-width:410px){.MS .top h2{font-size:13px}.MS .top h2 button:first-of-type{margin-left:3px}}
+@media(max-width:410px){:is(.MS,.CL) .top h2{font-size:13px}:is(.MS,.CL) .top h2 button:first-of-type{margin-left:3px}}
 
-.MS .typeInfo>*,.MS .prompt{min-width:0}
-.MS #prompt{field-sizing:fixed;overflow-wrap:anywhere}
+:is(.MS,.CL) .typeInfo>*,:is(.MS,.CL) .prompt{min-width:0}
+:is(.MS,.CL) #prompt{field-sizing:fixed;overflow-wrap:anywhere}
 
 .studyPalette small{display:block;font:500 13px/1.5 -apple-system,sans-serif;margin-bottom:3px}
 @media(max-width:540px){#studyPair .studyPalette small{display:inline-block;margin-right:4px;font-size:11px}#studyPair:has(.folioPlate) .studyPalette i{width:13px}}
+
+.penLab canvas{display:block;width:100%;height:auto;border:1px solid #e6ddcb;border-radius:4px;margin:10px 0}
+#penPad{touch-action:none;cursor:crosshair}
+.penControls,.penCaption{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;font-size:14px}
+.penControls output{font-weight:700;color:#a0321a;display:inline-block;min-width:32px}
+.penControls button{text-decoration:underline;text-underline-offset:3px}
+.penControls input{flex:1;min-width:74px;max-width:100%;accent-color:#ad391c;cursor:pointer;height:32px}
+.penCaption{justify-content:space-between}
+.penCaption b{font-size:23px;font-family:Georgia,serif;letter-spacing:0}
+.penLab .brandFiles button:disabled{opacity:.5;cursor:default}
+#studyPair .studyText{font-size:14px}
+@media(max-width:460px){.CL .top h2{font-size:13px;line-height:1.35}.CL .top h2 button:first-of-type{margin-left:1px}.penControls input{order:3;flex-basis:100%}.penControls{justify-content:space-between}}

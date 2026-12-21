@@ -1,0 +1,58 @@
+도판별 소장처 및 공개 이미지 출처
+JPG는 Wikimedia Commons와 Internet Archive의 공개 영인 이미지를 변경 없이 수록했습니다. SVG는 각 영인 이미지를 포함하고 도감의 관심 위치, 확대 보기와 펜촉 안내을 추가했습니다. 각도와 높이는 현대 연습용 제안입니다.
+
+CL001 · 『시도서』 W.246 · 10r
+월터스 미술관 · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Book_of_Hours,_Walters_Manuscript_W.246,_fol._10r.jpg
+
+CL002 · 제라르 브릴스 성경 · 민수기 1장 24–26절 세부
+말메즈버리 수도원 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Calligraphy.malmesbury.bible.arp.jpg
+
+CL003 · 『안티포나리움』 1933-36-1 · 스캔 n23
+필라델피아 미술관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/1933_36_1/page/n23/mode/1up
+
+CL004 · 요한 아담 아이어의 필사 연습첩 · 1780년 표기
+요한 아담 아이어 · 공개 사진 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Johann_Adam_Eyer_-_d204c98b64.jpg
+
+CL005 · 『풀다 사본』 Codex Fuldensis · 296–297쪽
+풀다 소장본 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Codex_Fuldensis_296-297.jpg
+
+CL006 · 『삼위일체론』 Arch. Cap. S. Pietro D 182 · 18r 세부
+바티칸 사도도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Latin_semi-uncial_in_the_Codex_Basilicanus_St._Petri.jpg
+
+CL007 · 『더로의 서』 MS 57 · 마가복음 첫 면 86r
+더블린 트리니티 칼리지 도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:BookOfDurrowBeginMarkGospel.jpg
+
+CL008 · 『복음서』 Add MS 11848 · 누가복음 160v
+영국도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Minuscule_caroline.jpg
+
+CL009 · 『그리스도 수난 묵상』 Lewis E 219.1 · 스캔 n12
+필라델피아 공공도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://archive.org/details/lewis_e_219_1/page/n12/mode/1up
+
+CL010 · 『지라르 드 루시용 이야기』 Cod. 2549 · 6r
+오스트리아 국립도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Romance_of_Girart_de_Roussillon,_Vienna,_Cod._2549,_fol._6r.jpg
+
+CL011 · 독일어 구약성서 발췌본 Ms. theol. 33 · 108v
+로스토크 대학교 도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Bastarda_Script,_Rostock,_Ms._33,_fol._108v.jpg
+
+CL012 · 니콜로 데 니콜리 필적 · Conv. Soppr. I. X. 44, 1v 세부
+피렌체 국립중앙도서관 · Public Domain · https://creativecommons.org/publicdomain/mark/1.0/
+https://commons.wikimedia.org/wiki/File:Niccolo_de_Niccoli_italic_handwriting.jpg
+
+필사체 용어와 연습 방법 참고 자료
+HMML, Textualis · https://hmmlschool.org/lexicon/14775/
+HMML, Hybrida · https://hmmlschool.org/lexicon/14399/
+HMML, Insular · https://hmmlschool.org/latin-insular/
+Paul Shaw, Blue Pencil no. 19 · https://www.paulshawletterdesign.com/2012/01/blue-pencil-no-19%E2%80%94lettering-by-andrew-haslam/
+BiblioPhilly, Antiphonarium · https://bibliophilly.library.upenn.edu/viewer.php?id=1933%E2%80%9136%E2%80%911
+Free Library of Philadelphia, Pennsylvania German Fraktur · https://libwww.freelibrary.org/digital/feature/fraktur/

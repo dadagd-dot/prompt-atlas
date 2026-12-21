@@ -1,7 +1,7 @@
 'use strict'
 // Only the offline edition carries data URLs. Reuse the same facsimile in both files.
-function manuscriptFile(path){
- const files=globalThis.manuscriptDownloads, file=files?.[path]
+function manuscriptFile(path,files){
+ const file=files?.[path]
  if(!Array.isArray(file))return file||path
  const [head,tail,scan]=file
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(head+files[scan]+tail)
