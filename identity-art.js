@@ -55,8 +55,88 @@ const identityArt=(()=>{
    case 29:return circle(200,105,97,d)+repeat(4,i=>rect(28+i*18,135+i*29,344-i*36,14,c)+rect(0,149+i*29,400,14,b))
    case 30:return repeat(5,i=>line(`M${32+84*i} 7V253M32 ${8+61*i}H368`,c))+rect(32,69,168,122,d)+logo(a,285,160,190,c,d,true)
    case 31:return path('M-55 249L73 12H152L24 249ZM202 249L330 12H409L281 249Z',c)+path('M73 12H152L281 249H202Z',d)
+   case 33:return repeat(3,i=>line(`M-16 ${164+i*35}q70 -140 145 -50t145 -50H425`,i===1?c:d,20))
+   case 34:return path('M25 246Q19 25 295 4Q295 194 25 246Z',d)+path('M25 246Q298 38 395 183Q280 275 25 246Z',c)
+   case 35:return repeat(5,i=>path(`M${i*105-126} 260l148 -260h69L${i*105-57} 260Z`,i%2?c:d))
    case 32:return block(0,87,1.06)+block(133,42,1.08)+block(266,126,1.04)
   }
+ }
+ // The scene and elevation share the same artwork, panel lines and door positions.
+ function fieldArt(a,plan){
+  const [b,c,d]=a.colors
+  const dark='#23272a',paper='#F5F3ED'
+  const label=(x,y,word)=>type(x,y,16,word,dark,'mono')
+  const floor=rect(0,0,960,600,'#dce3e4')+rect(0,438,960,162,'#c7c5be')+
+   path('M0 445H960V488L0 570Z','#0001')+line('M0 550H960M200 438L90 600M780 438L920 600M475 438V600','#0002',2)
+  const person=(x,y,s)=>group(`translate(${x} ${y}) scale(${s})`,
+   path('M-12 0L86 2 125 8 18 9Z','#0002')+circle(0,-108,9,dark)+
+   path('M-7 -96Q5 -103 12 -90L13 -54H-16Z',dark)+line('M-8 -56L-10 -30 -23 -2H-13M5 -56L19 -3H30M4 -88L19 -64 25 -59M-8 -90L-21 -62',dark,7))
+  let s=plan?rect(0,0,960,600,paper)+label(36,44,'V0'+a.no+'    /    '+a.en.toUpperCase())+
+   type(923,44,15,'CONCEPT   /   NOT TO SCALE',dark,'mono','end')+line('M36 66H924',dark):floor
+  if(a.no===33){
+   function wall(){
+    return rect(0,0,880,350,b)+type(16,302,353,'02',c,a.type,'start',394)+
+     repeat(3,i=>line(`M407 ${190+i*36}q60 -110 128 -30t128 -30H880`,d,17))+
+     type(425,61,31,'HALL',c,'bold')+logo(a,794,51,122,c,c)+
+     line('M744 279H852M809 236L852 279 809 322',c,17)
+   }
+   if(plan){
+    s+=group('translate(40 121)',wall())+line('M572 100V490M630 100V490M698 100V490M766 100V490',dark,1.5)+
+     label(40,521,'01   번호가 읽히는 벽면')+label(495,521,'02   기둥 전개')+label(740,521,'03   화살표')
+   }else{
+    s+=rect(0,0,960,443,'#303236')+path('M0 0H960L895 88H0Z','#4A4B4F')+
+     repeat(4,i=>path(`M${i*245+90} 0h8l-49 70h-7Z`,paper))+
+     group('translate(0 74) scale(1 1.05)',wall())+
+     rect(512,74,20,368,'#0002')+path('M532 74L590 50H658L726 74M532 441L590 465H658L726 441Z',b)+
+     path('M532 74L590 50V465L532 442Z','#0004')+
+     path('M658 50L726 74V442L658 465Z','#0005')+rect(880,74,80,368,'#1f242b')+
+     path('M0 442H532L590 465H658L726 442H880L766 524H0Z','#0002')+person(469,498,1.42)
+   }
+  }else if(a.no===34){
+   const leaves=()=>path('M0 200Q0 22 167 15Q169 174 0 200Z',d)+path('M0 200Q156 46 220 178Q133 253 0 200Z',c)
+   function panels(){
+    return rect(0,0,880,240,b)+logo(a,73,79,147,c,c,true)+type(73,182,28,a.brand,c,'bold','middle',120)+
+     group('translate(147 9)',leaves())+rect(292,0,148,240,c)+type(306,111,55,'Grow',b,a.type,'start',119)+type(307,154,29,'with us.',b,a.type,'start',117)+
+     rect(440,0,147,240,'#0001')+group('translate(462 28) scale(.52)',leaves())+circle(564,151,5,dark)+
+     rect(587,0,146,240,c)+type(601,91,25,'곧 문을',b,'bold')+type(601,125,25,'열어요',b,'bold')+
+     logo(a,807,79,147,c,c,true)+type(807,182,28,a.brand,c,'bold','middle',120)+
+     repeat(5,i=>rect((i+1)*880/6-1,0,2,240,'#2226'))
+   }
+   if(plan){
+    s+=group('translate(40 169)',panels())+repeat(6,i=>label(49+i*880/6,149,'0'+(i+1)))+
+     line('M480 409L553 169 627 409M39 423H921',dark,1.5)+
+     label(40,466,'양쪽 끝에 상호 반복')+label(482,466,'출입문')+label(635,466,'개점 안내')
+   }else{
+    s+=rect(0,0,960,224,'#989995')+repeat(9,i=>rect(i*116-11,0,90,200,'#59605f')+line(`M${i*116+34} 0V206`,'#a9aaa6',4))+
+     repeat(3,j=>line(`M0 ${20+68*j}H960`,'#cbd1cd',6))+repeat(6,i=>line(`M${i*180} 196l170 -170`,'#cbd1cd',3))+
+     rect(0,177,960,275,dark)+group('translate(0 183) scale(1.091 1.08)',panels())+
+     path('M0 0H524L309 442H0Z','#11262116')+person(630,491,1.42)+person(195,474,1.28)
+   }
+  }else{
+   const wheel=x=>circle(x,252,54,dark)+circle(x,252,33,'#9d9e99')+circle(x,252,26,paper)+
+    repeat(6,i=>group(`rotate(${i*60} ${x} 252)`,circle(x,234,4,dark)))+circle(x,252,9,dark)
+   const van=()=>path('M3 238V27Q4 3 31 3H591Q621 3 642 25L720 119 817 155Q840 165 840 205V247H5Z',b)+
+    path('M21 6H171L48 235H4V24Q4 6 21 6Z',d)+path('M190 6H227L104 235H67Z',c)+
+    logo(a,380,96,270,c,d)+type(257,181,17,'CITY DELIVERY     /     07',c,'mono')+
+    path('M560 29H607Q620 29 632 46L690 119H560Z','#313b40')+
+    path('M574 34H608L628 50 580 113H574Z','#4b575c')+
+    line('M539 12V227H697V124M236 14H527V202H236V14','#0005',2)+
+    rect(555,141,44,7,dark,3)+rect(482,141,32,7,dark,3)+rect(671,87,35,22,dark,7)+
+    rect(2,93,12,70,'#be422a',4)+path('M781 159L837 178V195H811Z',paper)+
+    rect(0,226,844,23,dark,5)+rect(234,211,360,4,'#fff3')+wheel(144)+wheel(720)
+   const rear=()=>rect(0,0,214,282,b,17)+rect(7,254,35,47,dark,6)+rect(171,254,35,47,dark,6)+
+    logo(a,55,90,107,c,c,true)+type(120,108,55,'07',c,a.type,'start',78)+
+    line('M107 5V254','#0007',2)+rect(88,154,14,6,dark)+rect(0,140,11,86,'#c44533')+rect(203,140,11,86,'#c44533')+
+    rect(120,203,68,21,paper)+rect(0,249,214,28,dark,6)
+   if(plan)s+=group('translate(28 188) scale(.8)',van())+group('translate(737 188) scale(.84)',rear())+
+    label(40,490,'측면   /   손잡이와 바퀴 위에 이름 배치')+label(741,490,'후면   /   좌우 분리')
+   else s+=rect(0,0,960,449,'#b6bab4')+repeat(16,i=>rect(i*65,0,3,433,'#0002'))+
+    rect(0,0,960,25,dark)+rect(0,25,960,10,d)+type(47,111,65,a.line1+' '+a.line2,dark,a.type,'start',680)+
+    rect(0,436,960,164,'#757975')+path('M0 540H960V549H0Z',paper)+path('M12 495L790 495 937 446H176Z','#0004')+
+    group('translate(56 183)',van())
+  }
+  if(plan)s+=line('M36 548H924',dark)+label(36,578,'개념도  /  제작 전 실제 치수 확인')
+  return s
  }
  function render(a,m='board'){
   if(m==='pack')return packArt.studio(a.pack)
@@ -105,8 +185,8 @@ const identityArt=(()=>{
   function kit(){
    return rect(0,0,262,380,b)+basic(131,131,242)+repeat(3,i=>rect(87.34*i,267,87.34,113,a.colors[i])+type(87.34*i+43.67,315,13,a.colors[i],i===0?c:i===1?b:contrastInk(a.colors[i]),'mono','middle'))
   }
-  const [w,h,content]=m==='poster'?[400,600,poster()]:m==='mobile'?[298,380,mobile()]:m==='sign'?[560,220,sign()]:[960,600,frame(0,0,400,600,poster())+frame(400,0,560,220,sign())+frame(400,220,298,380,mobile())+frame(698,220,262,380,kit())]
-  return `<svg class="idArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(a.brand)} · ${identityModes[m]}">${content}</svg>`
+  const [w,h,content]=a.field&&(m==='board'||m==='sign')?[960,600,fieldArt(a,m==='sign')]:m==='poster'?[400,600,poster()]:m==='mobile'?[298,380,mobile()]:m==='sign'?[560,220,sign()]:[960,600,frame(0,0,400,600,poster())+frame(400,0,560,220,sign())+frame(400,220,298,380,mobile())+frame(698,220,262,380,kit())]
+  return `<svg class="idArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(a.brand)} · ${identityLabels(a)[m]}">${content}</svg>`
  }
  function contrastInk(hex){
   const [r,g,b]=hex.slice(1).match(/../g).map(s=>parseInt(s,16))

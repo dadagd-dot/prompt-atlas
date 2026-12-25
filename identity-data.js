@@ -32,7 +32,10 @@ const identitySources=[
  'https://www.pentagram.com/work/design-doha-biennial',
  'https://www.pentagram.com/work/the-old-vic',
  'https://www.pentagram.com/work/museum-fuer-film-und-fernsehen-2376',
- 'https://www.pentagram.com/work/pienso'
+ 'https://www.pentagram.com/work/pienso',
+ 'https://www.pentagram.com/work/penn-station-west-end-concourse',
+ 'https://www.pentagram.com/work/brooklyn-museum-of-art',
+ 'https://www.pentagram.com/work/deus-x-matt-willey'
 ]
 // Packaging ID, technique, title lines, type style, principle, three applications, observed reference
 const identityRows=`
@@ -68,6 +71,9 @@ const identityRows=`
 24|고정 그리드와 가변 콘텐츠|Editorial Grid|Field|notes.|현장 기록|mono|로고와 일련번호의 기준선은 고정하고 중앙 이미지와 제목만 교체한다. 다른 호를 펼쳐도 같은 시리즈임을 알 수 있다.|세로 열과 가로 기준선이 교차하는 지점에 제목과 도형을 맞춘다.|행 수를 줄이면서 번호와 제목의 선후 관계는 유지한다.|좁은 표지판에서는 세로 열을 가로 칸으로 전환한다.|The Old Vic|공연별 그림과 색상이 달라질 때 유지되는 포스터 그리드를 찾는다.
 28|연결 그래픽|Connecting Device|Paper|in motion.|종이가 흐르다|serif|로고에서 출발한 하나의 띠를 여러 접점에 이어 붙인다. 방향을 바꿀 때 앞뒷면 색을 구분한다.|종이가 꺾이는 지점을 그래픽의 초점으로 삼는다.|작은 아이콘에는 첫 접힘만 남겨 단순화한다.|긴 공간에서는 접힌 띠를 따라 시선이 이동하게 한다.|Museum für Film und Fernsehen|로고의 지그재그 띠가 전시 공간의 여러 층을 연결하는 장면을 본다.
 31|모듈형 그래픽 도구|Modular Toolkit|Build|in parts.|조각을 모아|bold|공통 각도와 단위를 가진 블록을 정의하고 필요에 따라 조립한다. 조합이 달라져도 모서리와 면의 색은 통일한다.|세 면의 색이 다른 블록을 같은 방향으로 반복한다.|기본 모듈 하나를 아이콘으로 쓴다.|표지판 끝에는 여러 블록을 이어 공간의 깊이를 보여준다.|Pienso|제품 기능을 조합 가능한 기하학 블록으로 표현하는 방법을 본다.
+12|슈퍼그래픽|Supergraphics|Hall|02|두 번째 홀|bold|건물의 벽, 기둥, 바닥을 하나의 화면처럼 쓰는 대형 그래픽이다. 색면과 글자가 모서리를 넘으며 공간의 크기와 방향을 느끼게 한다. 이 예에서는 큰 02가 목적지를, 기둥을 감싸는 물결이 이동 방향을 알려 준다.|홀 번호와 파동을 크게 인쇄하고 행사 이름은 모서리에 작게 둔다.|홀 번호를 먼저 읽게 하고 하단의 파동으로 현장과 연결한다.|벽과 기둥을 펼쳐 각 면의 시작과 끝을 표시한다. 기둥 모서리에서 파동의 높이를 맞추고 숫자는 한 면 안에 둔다.|Pentagram · Penn Station West End Concourse|뉴욕 펜역의 긴 벽을 따라 이어지는 방향 안내와 기둥의 선로 번호를 비교한다. 벽 전체에서 읽히는 정보와 가까이서 읽는 정보의 크기가 다르다.
+26|호딩 그래픽|Hoarding Graphics|Grow|with us.|곧 문을 열어요|serif|공사장이나 새 매장을 둘러싼 임시 가림막에 입점 소식, 안내, 브랜드 이야기를 담는 그래픽이다. 보행자가 어느 지점에서 보기 시작해도 내용을 파악할 수 있게 긴 면을 짧은 단위로 나눈다.|두 장의 큰 잎으로 개점 소식을 강조하고 나머지 면을 비운다.|공지 제목 아래에 반복되는 잎의 일부를 남겨 공사 현장과 연결한다.|판마다 글자를 완결하고 이음새에 걸쳐도 되는 잎과 분리한다. 출입문에는 글자를 두지 않고 양 끝에 매장 이름을 반복한다.|Pentagram · Brooklyn Museum of Art|브루클린 미술관 정면 공사 중 설치한 가림막이다. 건물 앞을 지날 때 한눈에 보이는 구간과 걸으면서 차례로 보게 되는 구간을 나눠 살핀다.
+32|비어컬 리버리|Vehicle Livery|On the|move.|오늘도 배송 중|italic|차량 외부의 도색, 띠, 로고, 식별 번호를 통일하는 시각 체계다. 래핑은 이를 구현하는 방법 중 하나다. 옆을 지나갈 때는 큰 이름을, 뒤에서 볼 때는 짧은 표식과 차량 번호를 읽도록 구성한다.|차체의 사선 띠를 포스터 끝까지 연장해 진행 방향을 표현한다.|배송 상태 문구 아래에 차체의 색띠를 짧게 반복한다.|측면과 후면을 분리해 그린다. 뒷문 중앙 이음선 양쪽에 심벌과 차량 번호를 따로 놓고 측면 이름은 바퀴와 손잡이 위에 둔다.|Pentagram · Deus × Matt Willey|랠리에서 영감을 얻은 미니 쿠퍼의 레터링과 차체 그래픽이 의류까지 확장되는 사례다. 차체에 맞춰 달라진 비율과 작게 옮겨도 남는 식별 요소를 비교한다.
 `.trim().split('\n')
 const identityTypes={
  bold:['굵은 산세리프','Arial, sans-serif',900,'normal','-0.05em'],
@@ -77,21 +83,45 @@ const identityTypes={
  italic:['이탤릭 산세리프','Arial, sans-serif',900,'italic','-0.05em']
 }
 const identityModes={board:'전체 비교',poster:'포스터',mobile:'모바일',sign:'공간 사인',pack:'패키지'}
+const fieldGroup='공간과 이동 그래픽'
+const fieldModes={board:'현장 적용',sign:'전개도',poster:'포스터',mobile:'모바일',pack:'패키지'}
+const identityLabels=a=>a.field?fieldModes:identityModes
+const fieldStudies={
+ Supergraphics:{
+  surface:'공연장 입구',tags:'수퍼그래픽 건축 그래픽 환경 그래픽 대형 벽면 그래픽 웨이파인딩 벽화 공간 브랜딩 environmental graphics wayfinding',
+  process:'입구까지의 보행 동선을 표시하고 정면과 사선에서 보이는 면을 나눠줘. 벽과 기둥의 실측 전개도에 색띠와 안내 번호를 배치한 뒤 두 시점에서 보이는 모습을 보여줘.',
+  check:'기둥 뒤에서 02의 일부가 사라지는지 확인해줘. 숫자를 한 면 안으로 옮기고 맞닿는 색띠의 끝점과 높이를 대조해줘.'
+ },
+ 'Hoarding Graphics':{
+  surface:'식물 편집숍 공사 가림막',tags:'호딩그래픽 가림막 그래픽 가설울타리 공사장 펜스 휀스 가림벽 가벽 시공 가림판 공사 펜스 construction hoarding site fence',
+  process:'가림막 전체 길이와 판 폭, 출입문, 유지할 안내판 위치를 먼저 확인해줘. 양방향으로 걸으며 읽는 순서를 설계하고 전체 거리 풍경과 패널 번호를 매긴 분할도를 보여줘.',
+  check:'한 패널을 교체하거나 문을 열어도 매장 이름과 개점 안내가 남는지 점검해줘. 판 사이에 걸린 글자는 안쪽으로 옮기고 확인되지 않은 개점일은 비워둬.'
+ },
+ 'Vehicle Livery':{
+  surface:'도심 배송 밴',tags:'비히클 리버리 비이클 리버리 비클 리버리 비어클 리버리 비히클 래핑 비에클 리버리 차량 리버리 차량 그래픽 차량 래핑 차량 랩핑 차체 광고 차량 도색 플릿 브랜딩 fleet branding vehicle wrap car wrapping',
+  process:'차종과 연식에 맞는 도면을 요청하고 좌우 측면과 후면에 이름과 식별 번호를 배치해줘. 반대편에서도 글자는 바르게 읽히고 띠는 진행 방향을 따르게 해줘. 주행 중 측면과 정차 중 후면의 시안을 제시해줘.',
+  check:'문을 열고 닫을 때 이름이 잘리거나 뜻이 바뀌는지 점검해줘. 창문, 등화류, 센서, 번호판, 휠 아치, 손잡이와 주요 글자가 겹치면 위치를 수정해줘.'
+ }
+}
 const identityLibrary=identityRows.map((row,i)=>{
  const [key,name,en,line1,line2,ko,type,desc,poster,mobile,sign,source,observe]=row.split('|')
  const pack=packLibrary.find(p=>p.no===+key),{logo}=pack,brand=logo.brand
  const colors=pack.colors.slice(0,3)
  if(key==='3')colors[2]='#FAFAEE'
  if(key==='18')colors[2]='#F7EFDF'
- const example=[source,identitySources[i]],use=logo.use,group=identityGroups[Math.floor(i/8)]
- const applications={poster,mobile,sign,pack:pack.steps[1]}
+ const field=fieldStudies[en]
+ const example=[source,identitySources[i]],use=field?.surface||logo.use,group=field?fieldGroup:identityGroups[Math.floor(i/8)]
+ const applications=field?{sign,poster,mobile,pack:pack.steps[1]}:{poster,mobile,sign,pack:pack.steps[1]}
  const typography=identityTypes[type][0],title=line1+' '+line2
  const mix=`${name} 원칙으로 통일해줘. ${desc} 매체마다 유지할 요소와 변경할 요소를 나눠 보여줘.`
- const prompt=`${use} 브랜드 「${brand}」의 비주얼 아이덴티티를 설계해줘. ${mix}
+ const prompt=field?`${brand}의 ${use}에 적용할 ${name} (${en}) 시안을 설계해줘. ${desc}
+${field.process}
+${logo.name}의 비례를 유지하고 바탕 ${colors[0]}, 기본 ${colors[1]}, 강조 ${colors[2]}로 구성해줘. 제목은 ${typography}로 조판해줘. ${sign}
+${field.check} 실측하지 않은 값은 임의로 정하지 말고 개념도에 확인할 부분을 표시해줘.`:`${use} 브랜드 「${brand}」의 비주얼 아이덴티티를 설계해줘. ${mix}
 ${logo.name}를 바탕으로 기본형과 축약형을 제시하고, 바탕 ${colors[0]}, 기본 ${colors[1]}, 강조 ${colors[2]}로 배색해줘. 제목에는 ${typography}, 안내 문구에는 산세리프를 사용해줘. 대표 문구는 “${title}”와 “${ko}”야.
 ${Object.entries(applications).map(([m,s])=>identityModes[m]+' — '+s).join('\n')}
 한 장의 비교 보드에 네 매체를 배치하고 작은 아이콘의 식별성, 글자 대비, 로고 변형 여부를 점검해줘.`
- const fix=`${brand} 시안의 로고 비례와 기본 팔레트를 유지해줘. 모바일과 공간 사인은 다음 기준으로 각각 수정하고 바뀐 부분을 비교해줘. ${mobile} ${sign}`
- return {id:'V'+(i+1),no:i+1,name,en,group,desc,pack,logo,brand,colors,example,observe,applications,type,line1,line2,ko,typography,mix,prompt,fix,use,tags:[brand,source,observe,ko,typography,'브랜딩 브랜드 아이덴티티 비주얼 시스템 BI VI CI branding visual brand identity design system',...colors].join(' ')}
+ const fix=field?`${brand}의 ${name} 시안을 검토해줘. ${field.check} 변경 전후를 같은 시점에서 비교해줘.`:`${brand} 시안의 로고 비례와 기본 팔레트를 유지해줘. 모바일과 공간 사인은 다음 기준으로 각각 수정하고 바뀐 부분을 비교해줘. ${mobile} ${sign}`
+ return {id:'V'+(i+1),no:i+1,name,en,field,group,desc,pack,logo,brand,colors,example,observe,applications,type,line1,line2,ko,typography,mix,prompt,fix,use,tags:[field?.tags,brand,source,observe,ko,typography,'브랜딩 브랜드 아이덴티티 비주얼 시스템 BI VI CI branding visual brand identity design system',...colors].join(' ')}
 })
 atlas.items.push(...identityLibrary)

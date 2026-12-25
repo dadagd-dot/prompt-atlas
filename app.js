@@ -237,7 +237,7 @@ new IntersectionObserver(()=>{
 
 
 function render(reset=true){
- if(reset)limit=['JP','KR','VR','H','TX','PF','BD','PS'].includes(cat)?40:32
+ if(reset)limit=['JP','KR','VR','H','TX','PF','BD','PS','V'].includes(cat)?40:32
  const terms=query.value.trim().split(/\s+/).map(clean)
  const pool=(onlySaved?[...saved].reverse().map(get):cat==='A'?order:cat==='I'?indexedArt:items).filter(a=>matches(a,terms))
  renderDirectory(pool)
@@ -355,7 +355,9 @@ function render(reset=true){
  if($('#edGallery'))$('#edGallery').onchange=e=>{editorialGallery=e.target.value;render(false);$('#edGallery').focus()}
  if($('#posterGallery'))$('#posterGallery').onchange=e=>{posterGallery=e.target.value;render(false);$('#posterGallery').focus()}
  if($('#idGallery'))$('#idGallery').onchange=e=>{identityGallery=e.target.value;render(false);$('#idGallery').focus()}
- if($('#group'))$('#group').onchange=e=>{group=e.target.value;render();$('#group').focus()}
+ if($('#group'))$('#group').onchange=e=>{group=e.target.value
+  if(cat==='V'&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(group===fieldGroup?'#fieldgraphics':'#identity'))
+  render();$('#group').focus()}
  for(const v of ['grid','list'])$('[data-action="'+v+'"]').setAttribute('aria-pressed',view===v)
  $('#cards').className=view
  $('#cards').innerHTML=results.length?results.slice(0,limit).map(card).join(''):`<div class="empty"><h2>${onlySaved&&!saved.size?'아직 저장한 항목이 없습니다.':'일치하는 항목이 없습니다.'}</h2><p>${onlySaved&&!saved.size?'도판 아래의 책갈피를 눌러 여기에 모아보세요.':'검색어를 줄이거나 다른 분류를 선택해 보세요.'}</p><button data-action="reset" class="solid">전체 도감 보기</button></div>`
@@ -368,7 +370,7 @@ function library(){
  if(top>100||top<0)$('#library').scrollIntoView()
 }
 function resetFilters(){
- if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean','#patterns','#motifs','#textures','#printing','#binding','#papers','#folding','#formats','#prepress','#methods','#inks','#proofs','#copywriting','#worldcards','#initials','#manuscripts','#calligraphy','#moderncalligraphy','#legalcopy','#japanese','#history'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
+ if(['#illustration','#typography','#color','#layout','#logo','#packaging','#identity','#fieldgraphics','#poster','#editorial','#web','#mobile','#icons','#infographics','#presentations','#social','#advertising','#motion','#3d','#character','#emoticon','#webtoon','#animation','#game','#pixel','#isometric','#lowpoly','#analog','#digital','#retro','#korean','#patterns','#motifs','#textures','#printing','#binding','#papers','#folding','#formats','#prepress','#methods','#inks','#proofs','#copywriting','#worldcards','#initials','#manuscripts','#calligraphy','#moderncalligraphy','#legalcopy','#japanese','#history'].includes(location.hash)&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search)
  onlySaved=false;cat='A';group='';query.value='';indexOpen(true);render()
 }
 function show(body,title,cl=''){
@@ -854,11 +856,13 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!panel.open){e.preventDefault();query.focus();library()}
  if(panel.open&&panel.classList.contains('detail')&&['ArrowLeft','ArrowRight'].includes(e.key))navigate(e.key==='ArrowLeft'?-1:1)
 })
-query.addEventListener('input',()=>{group='';if(compactIndex.matches)indexOpen(!query.value&&cat==='A');render();if($('#library').getBoundingClientRect().top<0)library()})
+query.addEventListener('input',()=>{
+ if(location.hash==='#fieldgraphics'&&location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+'#identity')
+ group='';if(compactIndex.matches)indexOpen(!query.value&&cat==='A');render();if($('#library').getBoundingClientRect().top<0)library()})
 function openCollection(){
- const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR','#patterns':'PT','#methods':'IM','#inks':'IK','#copywriting':'CW','#initials':'IN','#manuscripts':'MS','#calligraphy':'CL','#moderncalligraphy':'MC','#worldcards':'DC','#legalcopy':'LC','#proofs':'CP','#prepress':'PD','#formats':'FM','#folding':'FD','#papers':'PS','#binding':'BD','#printing':'PF','#textures':'TX','#motifs':'PM','#japanese':'JP','#history':'H'}[location.hash]
+ const target={'#illustration':'I','#typography':'T','#color':'C','#layout':'D','#logo':'B','#packaging':'K','#identity':'V','#fieldgraphics':'V','#poster':'R','#editorial':'E','#web':'W','#mobile':'M','#icons':'N','#infographics':'J','#presentations':'S','#social':'U','#advertising':'Q','#motion':'F','#3d':'Z','#character':'Y','#emoticon':'O','#webtoon':'X','#animation':'AN','#game':'GM','#pixel':'PX','#isometric':'IS','#lowpoly':'LP','#analog':'AG','#digital':'DG','#retro':'VR','#korean':'KR','#patterns':'PT','#methods':'IM','#inks':'IK','#copywriting':'CW','#initials':'IN','#manuscripts':'MS','#calligraphy':'CL','#moderncalligraphy':'MC','#worldcards':'DC','#legalcopy':'LC','#proofs':'CP','#prepress':'PD','#formats':'FM','#folding':'FD','#papers':'PS','#binding':'BD','#printing':'PF','#textures':'TX','#motifs':'PM','#japanese':'JP','#history':'H'}[location.hash]
  if(!target)return
- cat=target;onlySaved=false;group='';query.value=''
+ cat=target;onlySaved=false;group=location.hash==='#fieldgraphics'?fieldGroup:'';query.value=''
  render()
  if(compactIndex.matches)indexOpen(false)
  library()
