@@ -18,19 +18,21 @@ function identitySample(a){
  <div class="idSub">${esc(a.ko)}　/　${esc(a.brand)}　01</div><small>${esc(font.split(',')[0].replaceAll('"',''))} · Arial 계열　/　기기 서체로 표시</small></section>`
 }
 function identityPreview(a,m){
+ if(a.field&&m==='photo')return photoAtlas.fieldPreview(a)
  const text=m==='board'?a.desc:a.applications[m]
  return `<button class="drawingZoom idCanvas" data-action="idZoom" data-id="${m}" aria-label="${identityLabels(a)[m]} 확대">${identityArt.render(a,m)}${icon('zoom')}</button>
  <div class="idDesc"><h4>${esc(a.brand)}　<span>${m==='board'?a.use:m==='pack'?a.pack.use:identityLabels(a)[m]}</span></h4><p>${text}</p></div>`
 }
 function identityDetail(a,heading){
- const initial=cat==='V'?identityGallery:'board'
+ const initial=a.field&&photoAtlas.enabled&&(cat!=='V'||identityGallery==='board')?'photo':cat==='V'?identityGallery:'board'
+ const modes=a.field?{photo:'실사 시안',...fieldModes,board:'벡터 시안'}:identityModes
  show(`<div class="drawingSheet info">
  <div class="tag">브랜드 아이덴티티　/　${a.group}</div>
  <h3><span>${a.name} <em>${a.en}</em></span>${saveBtn(a)}</h3>
- <div class="drawingControls">${colorSwitch('idMode',Object.entries(identityLabels(a)),initial,'적용 매체')}<button data-action="idSave">현재 시안 SVG ↓</button></div>
+ <div class="drawingControls">${colorSwitch('idMode',Object.entries(modes),initial,'적용 매체')}<button data-action="idSave">${initial==='photo'?'실사 시안 JPG':'현재 시안 SVG'} ↓</button></div>
  <div class="idPair"><div id="idPreview">${identityPreview(a,initial)}</div>${identitySample(a)}</div>
  <div class="idReference"><div><h4>실제 사례　${links([a.example])}</h4><p>${a.observe}</p></div><small>위 도판은 학습용 가상 브랜드입니다.<br>실제 사례는 외부 자료에서 볼 수 있습니다.</small></div>
- ${a.field?`<section>${notes([['현장 설계 프롬프트',a.field.process]],true)}</section>`:''}
+ ${a.field?`<section>${notes([['현장 설계 프롬프트',a.field.process],['실사 시안 제작 프롬프트',photoAtlas.prompts[a.id]]],true)}</section>`:''}
  <h4>매체별 적용 원칙</h4>
  <div class="idMedia">${Object.entries(a.applications).map(([m,s])=>`<div><button data-action="idZoom" data-id="${m}" aria-label="${identityLabels(a)[m]} 확대">${identityArt.render(a,m)}</button><b>${identityLabels(a)[m]}</b><p>${s}</p><button data-action="idCopy" data-id="${m}">${icon('copy')} ${identityLabels(a)[m]} 프롬프트</button></div>`).join('')}</div>
  <div class="typeInfo brandInfo"><div><h4>${esc(a.brand)} 제작 과정</h4>
@@ -63,11 +65,19 @@ function identityAction(key,id,b){
  if(key==='idMode'){
   b.closest('.colorSwitch').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
   $('#idPreview').innerHTML=identityPreview(current,id)
+  panel.querySelector('[data-action=idSave]').textContent=id==='photo'?'실사 시안 JPG ↓':'현재 시안 SVG ↓'
  }else if(key==='idZoom'){
   zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+`<figure class="brandZoom packZoom">${identityArt.render(current,id)}<figcaption>${esc(current.brand)}　/　${identityLabels(current)[id]}　${current.applications[id]||''}</figcaption></figure>`
   zoom.showModal()
  }else if(key==='idSave'){
   const lab=id==='proof',mode=lab?'proof':$('#idPreview button').dataset.id
+  if(!lab&&$('#locationBoard')){
+   const file=document.createElement('a')
+   file.href=globalThis.locationDownloads?.[current.id]||photoAtlas.src(current)
+   file.download='Prompt-Atlas-'+code(current.id)+'.jpg'
+   file.click()
+   return
+  }
   const {a,svg}=lab?identityProof():{a:current,svg:identityArt.render(current,mode)}
   const file=document.createElement('a')
   file.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}))

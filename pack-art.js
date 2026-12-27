@@ -282,7 +282,7 @@ const packArt=(()=>{
    <g id="${prefix}feature">${line(extras,'#9222CD',u*1.9,`${2*u} ${1.8*u}`)}</g>
    ${frame}</svg>`
  }
- function studio(a,selected=-1){
+ function studio(a,selected=-1,transparent=false){
   const id='pkg'+(++seq),url=k=>'url(#'+id+k+')'
   const {w,h,d,kind,no}=a,[paper,ink,ac,stage]=a.colors
   const k=Math.max(0,selected)
@@ -353,7 +353,7 @@ const packArt=(()=>{
   const ratio=Math.min(492/W,348/H),pw=W*ratio,ph=H*ratio
   const ground=225+ph/2
   const shade=`<g filter="${url('blur')}">${oval(395,ground-4,pw*.72,15,'#1D100D33')}${oval(352,ground-5,pw*.46,8,'#20150E5C')}</g>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="packModel" width="720" height="450" viewBox="0 0 720 450" role="img" aria-label="${a.name} ${a.use} ${selected<0?'조립 시안':pickNames(a)[k]}">${defs}${rect(0,0,720,450,stage)}${rect(0,0,720,450,url('light'))}${shade}${scale((720-pw)/2,(450-ph)/2,ratio,obj)}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="packModel" width="720" height="450" viewBox="0 0 720 450" role="img" aria-label="${a.name} ${a.use} ${selected<0?'조립 시안':pickNames(a)[k]}">${defs}${transparent?'':rect(0,0,720,450,stage)+rect(0,0,720,450,url('light'))}${shade}${scale((720-pw)/2,(450-ph)/2,ratio,obj)}</svg>`
  }
  return {net,studio,pickNames,buildNet}
 })()

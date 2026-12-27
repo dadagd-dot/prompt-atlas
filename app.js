@@ -40,7 +40,7 @@ const selection='H6 L45 V1 K1 C1 G13 I6 B9 D1 L14 T1 G141 I9 L66 H9 G181 I4 I16 
 const indexedArt=[...artOrder,...items.filter(a=>!artOrder.includes(a))]
 const order=Array.from(new Set([...selection.map(get),...items]))
 let slide=0
-const slides=['G154','H6','G148','G13','H15']
+const slides=['G154','V33','H6','V34','G148','V35','G13','H15']
 let timer
 function notify(message){
  clearTimeout(timer)
@@ -88,10 +88,10 @@ function sync(){
 }
 function feature(){
  const a=get(slides[slide])
- $('#feature').style.setProperty('--art','url("'+a.src+'")')
+ photoAtlas.feature(a)
  $('#feature').dataset.slide=slide
  $('#num').textContent='0'+(slide+1)
- $('.track span').style.width=(slide+1)*20+'%'
+ $('.track span').style.width=(slide+1)*100/slides.length+'%'
  $('#spot').innerHTML=`<div class="eyebrow"><i></i>FEATURED PROMPT</div>
   <h2><button data-action="detail" data-id="${a.id}">${a.id==='H15'?'Seoul 1988':esc(a.en)}</button></h2>
   <p>${a.name}<span></span>${cats[a.cat]}</p>
@@ -132,7 +132,8 @@ function media(a,alt=a.name,load='lazy'){
  if(!a.rows)return img
  return `<span class="crop ${a.id==='L3'?'medium':''}" style="--rows:${a.rows};--x:${a.pos.startsWith('100')?50:0}%;--y:${parseFloat(a.pos.split(' ')[1])*(a.rows-1)/a.rows}%">${img}</span>`
 }
-function cardArt(a){
+function cardArt(a){return photoAtlas.card(a)}
+function originalCardArt(a){
  if(a.cat==='PT'&&cat==='PT')return patternArt.frame(a,patternGallery)
  if(a.cat==='PS')return paperFrame(a,cat==='PS'?paperGallery:'use')
  if(a.cat==='IM')return methodFrame(a,cat==='IM'?methodGallery:'surface')
@@ -320,6 +321,7 @@ function render(reset=true){
  if($('#paperGallery'))$('#paperGallery').onchange=e=>{paperGallery=e.target.value;render(false);$('#paperGallery').focus()}
  if($('#methodGallery'))$('#methodGallery').onchange=e=>{methodGallery=e.target.value;render(false);$('#methodGallery').focus()}
  if($('#inkGallery'))$('#inkGallery').onchange=e=>{inkGallery=e.target.value;render(false);$('#inkGallery').focus()}
+ photoAtlas.filters()
  if($('#studyGallery'))$('#studyGallery').onchange=e=>{atlasStudies[cat].gallery=e.target.value;render(false);$('#studyGallery').focus()}
  if($('#wordingGallery'))$('#wordingGallery').onchange=e=>{wordingGallery=e.target.value;render(false);$('#wordingGallery').focus()}
  if($('#proofGallery'))$('#proofGallery').onchange=e=>{proofGallery=e.target.value;render(false);$('#proofGallery').focus()}
@@ -377,6 +379,7 @@ function show(body,title,cl=''){
  if($('#toast'))document.body.append($('#toast'))
  panel.className=cl
  panel.innerHTML=`<div class="top"><h2 id="heading">${title}</h2>${button('close','','닫기',icon('close'),'icon')}</div>${body}`
+ if(cl.startsWith('detail')&&current)photoAtlas.block(current)
  motionStills(panel)
  if(!panel.open)panel.showModal()
  panel.scrollTop=0
@@ -768,6 +771,8 @@ function action(b){
   editorialAction(key,id,b);break
  case 'posterMode':case 'posterZoom':case 'posterSave':case 'posterLab':case 'posterAnalysis':case 'posterCopy':case 'posterReverse':case 'posterReset':
   posterAction(key,id,b);break
+ case 'sceneZoom':photoAtlas.enlarge();break
+ case 'locationPin':photoAtlas.point(id);break
  case 'idMode':case 'idSave':case 'idZoom':case 'idCopy':case 'idLab':case 'idLabCopy':case 'idReset':case 'idRelated':
   identityAction(key,id,b);break
  case 'netGallery':case 'packFace':case 'packPlain':case 'packZoom':case 'savePack':case 'packCopy':case 'packLogo':
@@ -809,7 +814,7 @@ function action(b){
   break
  }
  case 'back':case 'forward':navigate(key==='back'?-1:1);break
- case 'prev':case 'next':slide=(slide+(key==='prev'?4:1))%5;feature();break
+ case 'prev':case 'next':slide=(slide+(key==='prev'?slides.length-1:1))%slides.length;feature();break
  case 'saved':onlySaved=!onlySaved;indexOpen(!onlySaved);cat='A';group='';query.value='';render();library();break
  case 'save':
   toggle(saved,id);if(onlySaved)render(false)
@@ -834,7 +839,7 @@ function action(b){
   break
  case 'zoom':case 'plate':{
   const src=key==='plate'?a.plate:b.querySelector('img').getAttribute('src')
-  zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+media({...a,src},a.name,'eager')
+  zoom.innerHTML=button('shrink','','확대 닫기',icon('close'),'icon')+(a.field&&a.cat==='V'?`<img src="${src}" alt="${esc(a.name)}">`:media({...a,src},a.name,'eager'))
   zoom.showModal();break
  }
  case 'shrink':zoom.close();break
