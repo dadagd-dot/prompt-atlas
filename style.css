@@ -2091,3 +2091,48 @@ button.fmScale{cursor:zoom-in}
 .modernPen .penControls input{width:100%;margin:0;min-width:0}
 .modernPen #nibDefault{text-decoration:underline;text-underline-offset:3px}
 .modernPen .penCaption{margin-top:12px}
+
+/* Spatial design */
+.card.SP .art,.grid .card.SP .art,.list .card.SP .art,.spImage{aspect-ratio:3/2}
+.spImage{display:block;position:relative;isolation:isolate;width:100%;background:#eeeae4;overflow:hidden;border-radius:4px}
+.spImage>button[data-action=zoom]{display:block;width:100%;height:100%;cursor:zoom-in}
+.spImage>button>svg{position:absolute;bottom:8px;right:8px;padding:4px;width:29px;height:29px;background:#1119;color:white;border-radius:3px}
+.spImage img,.card.SP .art .spImage img{display:block;width:100%;height:100%;object-fit:contain}
+.spImage .spPin{position:absolute;transform:translate(-50%,-50%);display:grid;place-content:center;border-radius:50%;width:29px;height:29px;background:#171717;color:white;box-shadow:0 0 0 2px #fff,0 2px 9px #0006;font:600 14px/1 Arial}
+.spImage i.spPin{width:21px;height:21px;font-size:12px}
+.spImage .spPin[aria-pressed=true]{color:#131313;background:#ffe950;box-shadow:0 0 0 2px #171717,0 0 0 5px white}
+.spImage.spPlain .spPin{display:none}
+.SP .txStudy>div,.SP .typeInfo>div,.spSheet h3 span{min-width:0}
+.spSheet p,.spCompare p,.spSheet h3 em,.spCompare .spSource{line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.spSheet .txStudy section,.spCompare .spSource{border-top:1px solid var(--line);padding:13px 0}
+.spSheet .txStudy p,.spSheet .txStudy h4{margin:0 0 5px;font-size:15px}
+.spSheet .txStudy .spNotes section:first-child{border-top:none;padding-top:0}
+.spSheet .brandFiles button{display:inline-flex;align-items:center;gap:5px}
+.spSource a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.spSource small,.spCompare small{display:block;font-size:13px;color:var(--gray);margin:5px 0;overflow-wrap:anywhere}
+.spActions,.spColors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.spActions button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;min-height:46px;border-bottom:2px solid var(--line);color:#60605c;word-break:keep-all}
+.spActions button[aria-pressed=true]{font-weight:700;border-color:var(--ink);color:var(--ink)}
+.spActions b{font:12px monospace}
+.spColors{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.spColors button{text-align:left;font-size:13px;word-break:keep-all;display:flex;flex-direction:column;gap:4px;min-width:0}
+.spColors i{height:36px;width:100%;box-shadow:inset 0 0 0 1px #0001;border-radius:2px}
+.spColors code{font:12px monospace;margin-top:auto}
+.spColors button:hover code{text-decoration:underline}
+.spCompare .spColors{grid-template-columns:repeat(auto-fit,minmax(67px,1fr))}
+.spCompare .spColors i{height:22px}
+.SP #prompt{field-sizing:fixed;height:285px;overflow:auto;resize:vertical}
+.SP .colorSwitch{flex-wrap:wrap}
+@media(max-width:650px){
+ .spSheet .colorSwitch button{padding-inline:6px;font-size:13px}
+ .spActions button{flex-direction:column;font-size:13px;gap:4px;min-height:56px}
+ .spSheet .spColors{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+ .spSheet .spColors:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .SP .top h2{font-size:14px}
+ .SP .drawingSheet h3 em{display:block;font-size:14px}
+ .spCompare .ptPick select{min-width:0;max-width:100%}
+ .spCompare .spSource a{font-size:13px}
+ .spCompare .spColors button{display:grid;grid-template-columns:20px 1fr;align-items:center;font-size:12px}
+ .spCompare .spColors i{grid-row:span 2;height:100%}
+ .spCompare .spColors{grid-template-columns:1fr}
+}
