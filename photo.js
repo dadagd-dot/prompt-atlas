@@ -48,7 +48,7 @@ const photoAtlas=(()=>{
   if(k==='K')return 'product'
   if(k==='PM'||k==='PT')return 'cloth'
   if(k==='W'||k==='DG')return 'laptop'
-  if(['F','AN','GM','S','PX'].includes(k))return 'display'
+  if(['F','AN','GM','S','PX','EX'].includes(k))return 'display'
   if(k==='M')return 'phones'
   if(k==='E')return 'book'
   if(['U','LP','IS','X','Y','O','N','Z'].includes(k))return 'tablet'
@@ -125,7 +125,7 @@ const photoAtlas=(()=>{
  }
  function block(a){
   const t=kind(a)
-  if(!t||t==='location')return
+  if(!t||t==='location'||a.cat==='EX')return
   const before=panel.querySelector('.detailBody>.visual')
   const title=panel.querySelector('.drawingSheet>h3,.typeSheet>h3')
   if(!before&&!title)return

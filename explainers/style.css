@@ -1,0 +1,21 @@
+.exFrame{display:block;position:relative;width:100%;aspect-ratio:16/9;background-repeat:no-repeat;background-size:200.8% 201%;overflow:hidden;font-family:"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.exFrame>svg{display:block;width:100%;height:100%;max-width:none;max-height:none}
+#cards .EX .art:has(>.exFrame){aspect-ratio:16/9}
+.EX .txStudy>div,.EX .typeInfo>div,.exCompare #studyPair>div{min-width:0}
+.exPreview{display:block;position:relative;cursor:zoom-in;width:100%;margin-bottom:6px}
+.exPreview>svg{position:absolute;right:8px;bottom:8px;background:#101010a8;color:white;padding:5px;width:30px;height:30px;border-radius:3px}
+.exZoom{width:min(94vw,142dvh);margin:0}
+.exZoom figcaption{color:white}
+.EX .drawingControls{gap:8px;flex-wrap:wrap}
+.EX .drawingControls button{font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+.EX [data-action=exPlay]{color:white;background:var(--ink);min-width:143px}
+.EX #exRead{min-height:3.3em}
+.EX .spSource p{margin-top:8px}
+.EX .spActions b{font-size:11px}
+#studyPair .exFrame{max-width:100%}
+@media(max-width:580px){
+.exCompare .ptPick{grid-template-columns:repeat(2,minmax(0,1fr))}
+.EX .drawingControls button{font-size:13px;padding-inline:7px}
+.EX .drawingControls [data-action=exPlay]{min-width:125px}
+.exCompare #studyPair :is(p,b,small,a,h4){font-size:13px;overflow-wrap:anywhere}
+}
